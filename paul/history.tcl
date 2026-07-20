@@ -2,34 +2,11 @@
 #' ---
 #' title: paul::history 
 #' author: Detlef Groth, University of Potsdam, Germany
-#' date: 2025-02-25
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' date: 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
-#  Created By    : Dr. Detlef Groth
-#  Created       : Mon Nov 5 07:21:48 2018
-#  Last Modified : <250225.1047>
-#
 #' ## NAME
 #'
 #' **paul::history** - an oo class history command.

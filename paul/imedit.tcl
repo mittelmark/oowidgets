@@ -2,32 +2,10 @@
 #' ---
 #' title: paul::imedit documentation
 #' author: Detlef Groth, University of Potsdam, Germany
-#' Date : <250222.0936>
-#' tcl:
-#'   eval: 1
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' date: 2027-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' lappend auto_path .
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'
@@ -52,6 +30,7 @@
 #' 
 #' ```{.tcl eval=true echo=false results="hide"}
 #' lappend auto_path [file join [file dirname [info script]] ..]
+#' lappend auto_path .
 #' ```
 #' 
 #' ```
@@ -482,7 +461,7 @@ oowidgets::widget ::paul::ImEdit {
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2025  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
+#' Copyright (c) 2025-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE
 #'

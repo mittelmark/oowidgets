@@ -1,29 +1,10 @@
 #' ---
 #' title: paul::notebook - extended notebook tab management
 #' author: Detlef Groth, Schwielowsee, Germany
-#' Date : <241223.1238>
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' date: 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'
@@ -36,35 +17,35 @@
 #' package require paul
 #' ```
 #' 
-#' > ```{.tcl}
+#' ```{.tcl eval=false}
 #' package require paul
 #' paul::notebook pathName ?-option value ...?
 #' pathName add PAGE args
 #' pack pathName
-#' > ```
+#' ```
 #' 
 #' ## COMMAND
 #' 
 #' <a name="notebook"></a>**paul::notebook** *pathName ?args?*
 #' 
-#' > Creates a `ttk::notebook` with extended tab management facilities. 
-#'   You can use right click context menu do rename tabs, move tabs to the left
-#'   or right,
+#' Creates a `ttk::notebook` with extended tab management facilities. 
+#' You can use right click context menu do rename tabs, move tabs to the left
+#' or right,
 #'
 #' ## OPTIONS
 #' 
-#' > All options of a standard `ttk::notebook` widget are supported. In addition the following options are added:
+#' All options of a standard `ttk::notebook` widget are supported. In addition the following options are added:
 #' 
-#' > - __-closecmd__ _cmdname_  - Invokes the given command _cmdname_ if a notebook page is closed,
-#'        the given widget path is appended as argument to the command.
-#'   - __-createcmd__ _cmdname_ - Invokes the given command _cmdname_ if a new page is created,
-#'        the pathname of the notebook and the page index are added as arguments to the script call. 
-#'   - __-movecmd__ _cmdname_ - Invokes the given command _cmdname_ if a notebook page is moved,
-#'        the given widget path, the page index amd the direction is appended as argument to the command.
-#'   - __-raisecmd__ _cmdname_ - Invokes the given command _cmdname_ if a notebook page is raised,
-#'        the given widget path and the page index is appended as argument to the command.
-#'   - __-renamecmd__ _cmdname_ - Invokes the given command _cmdname_ if a page is renamed,
-#'        the given widget path is appended as argument to the command.
+#' - __-closecmd__ _cmdname_  - Invokes the given command _cmdname_ if a notebook page is closed,
+#'      the given widget path is appended as argument to the command.
+#' - __-createcmd__ _cmdname_ - Invokes the given command _cmdname_ if a new page is created,
+#'      the pathname of the notebook and the page index are added as arguments to the script call. 
+#' - __-movecmd__ _cmdname_ - Invokes the given command _cmdname_ if a notebook page is moved,
+#'      the given widget path, the page index amd the direction is appended as argument to the command.
+#' - __-raisecmd__ _cmdname_ - Invokes the given command _cmdname_ if a notebook page is raised,
+#'      the given widget path and the page index is appended as argument to the command.
+#' - __-renamecmd__ _cmdname_ - Invokes the given command _cmdname_ if a page is renamed,
+#'      the given widget path is appended as argument to the command.
 #' 
 #' ## METHODS
 #' 
@@ -72,19 +53,19 @@
 #' 
 #' ## KEY BINDINGS
 #' 
-#' > The following key bindings are added by default:
+#' The following key bindings are added by default:
 #' 
-#' > - _F2_ - popup for moving and renaming tabs
-#'   - _Button-3_ - popup for moving and renaming tabs
-#'   - _Ctrl-Shift-Left_ - move current tab to the left
-#'   - _Ctrl-Shift-Right_ - move current tab to the right
-#'   - _Ctrl-w_ - close current tab
-#'   - _Ctrl-t_ - create new tab
+#'  - _F2_ - popup for moving and renaming tabs
+#'  - _Button-3_ - popup for moving and renaming tabs
+#'  - _Ctrl-Shift-Left_ - move current tab to the left
+#'  - _Ctrl-Shift-Right_ - move current tab to the right
+#'  - _Ctrl-w_ - close current tab
+#'  - _Ctrl-t_ - create new tab
 #' 
 #' 
 #' ## EXAMPLE
 #'
-#' > ```{.tcl eval=true results="hide"}
+#' ```{.tcl eval=true results="hide"}
 #' package require paul
 #' pack [paul::notebook .nb -side top -fill both -expand true]
 #'      ### child tab widgets
@@ -96,7 +77,7 @@
 #'      pack .nb.f2.lb -side top -fill both -expand true -anchor center -padx 20 -pady 20
 #' .nb select .nb.f2
 #' ttk::notebook::enableTraversal .nb
-#' > ``` 
+#' ``` 
 #' 
 
 package require oowidgets
@@ -225,7 +206,7 @@ oowidgets::widget ::paul::notebook {
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2019-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
+#' Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE
 #'

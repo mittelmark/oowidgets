@@ -1,29 +1,10 @@
 #' ---
 #' title: paul::basegui base class for building Tk applications
 #' author: Detlef Groth, University of Potsdam, Germany
-#' Date : 2025-02-22
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' Date : 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'
@@ -104,47 +85,49 @@ oo::class create ::paul::basegui {
     #' 
     #' The **paul::basegui** command supports the following public methods to be used
     #' within inheriting applications to extend the basic application.
+    #' 
     #' Alternatively widgets can be added to existing applications as well.
-    #' > The following methods are available if argument _-toplevel_ was given as true:
-    #' 
-    #' >  - [about](#about) - display an About message box
-    #'    - [addStatusBar](#addStatusBar) - display a statusbar at the application bottom
-    #'    - [autoscroll](#autoscroll) - add scrollbars to widgets which autohide if not required
-    #'    - [balloon](#balloon) - mouse hover ballon for widgets
-    #'    - [cballoon](#cballoon) - mouse hover ballon for canvas items
-    #'    - [center](#center) - center a window
-    #'    - [cget](#cget) - retrieve application options
-    #'    - [configure](#configure) - configure application options
-    #'    - [console](#console) - display a simple Tcl console
-    #'    - [exit](#exit) - finish the application with message box
-    #'    - [fontDecrease](#fontDecrease) - globally decrease all font sizes
-    #'    - [fontIncrease](#fontIncrease) - globally increase all font sizes
-    #'    - [fontSizeBind](#fontSizeBind) - bind keys for font size changes
-    #'    - [getFrame](#getFrame) - get the main application frame
-    #'    - [getMenu](#getMenu) - get or and insert a menu entry 
-    #'    - [message](#message) - display message in statusbar
-    #'    - [pngSize](#pngSize) - width and height of a PNG image
-    #'    - [pngWrite](#pngWrite) - write a simple PNG image
-    #'    - [progress](#progress) - set a progressbar value in the statusbar
-    #'    - [setAppname](#setAppname) - set the application title
-    #'    - [splash](#splash) - display an application splash window
-    #'    - [status](#status) - sets message and value for the statusbar
-    #'    - [timer](#timer) - benchmarking tool
-    #' 
-    #' > The following methods are available if argument _-toplevel_ was given as false:
+    #' The following methods are available if argument _-toplevel_ was given as true:
     #'
-    #'    - [autoscroll](#autoscroll) - add scrollbars to widgets which autohide if not required
-    #'    - [balloon](#balloon) - mouse hover ballon for widgets
-    #'    - [cballoon](#cballoon) - mouse hover ballon for canvas items
-    #'    - [center](#center) - center a window
-    #'    - [console](#console) - display a simple Tcl console
-    #'    - [fontDecrease](#fontDecrease) - globally decrease all font sizes
-    #'    - [fontIncrease](#fontIncrease) - globally increase all font sizes
-    #'    - [fontSizeBind](#fontSizeBind) - bind keys for font size changes
-    #'    - [pngSize](#pngSize) - width and height of a PNG image
-    #'    - [pngWrite](#pngWrite) - write a simple PNG image
-    #'    - [splash](#splash) - display an application splash window
-    #'    - [timer](#timer) - benchmarking tool
+    #' 
+    #' - [about](#about) - display an About message box
+    #' - [addStatusBar](#addStatusBar) - display a statusbar at the application bottom
+    #' - [autoscroll](#autoscroll) - add scrollbars to widgets which autohide if not required
+    #' - [balloon](#balloon) - mouse hover ballon for widgets
+    #' - [cballoon](#cballoon) - mouse hover ballon for canvas items
+    #' - [center](#center) - center a window
+    #' - [cget](#cget) - retrieve application options
+    #' - [configure](#configure) - configure application options
+    #' - [console](#console) - display a simple Tcl console
+    #' - [exit](#exit) - finish the application with message box
+    #' - [fontDecrease](#fontDecrease) - globally decrease all font sizes
+    #' - [fontIncrease](#fontIncrease) - globally increase all font sizes
+    #' - [fontSizeBind](#fontSizeBind) - bind keys for font size changes
+    #' - [getFrame](#getFrame) - get the main application frame
+    #' - [getMenu](#getMenu) - get or and insert a menu entry 
+    #' - [message](#message) - display message in statusbar
+    #' - [pngSize](#pngSize) - width and height of a PNG image
+    #' - [pngWrite](#pngWrite) - write a simple PNG image
+    #' - [progress](#progress) - set a progressbar value in the statusbar
+    #' - [setAppname](#setAppname) - set the application title
+    #' - [splash](#splash) - display an application splash window
+    #' - [status](#status) - sets message and value for the statusbar
+    #' - [timer](#timer) - benchmarking tool
+    #' 
+    #' The following methods are available if argument _-toplevel_ was given as false:
+    #'
+    #' - [autoscroll](#autoscroll) - add scrollbars to widgets which autohide if not required
+    #' - [balloon](#balloon) - mouse hover ballon for widgets
+    #' - [cballoon](#cballoon) - mouse hover ballon for canvas items
+    #' - [center](#center) - center a window
+    #' - [console](#console) - display a simple Tcl console
+    #' - [fontDecrease](#fontDecrease) - globally decrease all font sizes
+    #' - [fontIncrease](#fontIncrease) - globally increase all font sizes
+    #' - [fontSizeBind](#fontSizeBind) - bind keys for font size changes
+    #' - [pngSize](#pngSize) - width and height of a PNG image
+    #' - [pngWrite](#pngWrite) - write a simple PNG image
+    #' - [splash](#splash) - display an application splash window
+    #' - [timer](#timer) - benchmarking tool
     #'
     variable var
     variable gui
@@ -515,6 +498,8 @@ oo::class create ::paul::basegui {
     #'
     #' 
     #' ```{.tcl}
+    #' catch { foreach child [winfo children .] { destroy $child } }
+    #' catch {rename $app ""}
     #' set app [::paul::basegui new -style clam]
     #' set fmenu [$app getMenu "File"]
     #' $fmenu insert 0 command -label Open -underline 0 -command { puts Opening }
@@ -578,6 +563,7 @@ oo::class create ::paul::basegui {
     #' > Example:
     #'
     #' ```{.tcl eval=true}
+    #' catch { foreach child [winfo children .] { destroy $child } }
     #' set app [::paul::basegui new -style clam]
     #' if {[file exists test.png]} {
     #'    puts [$app pngSize test.png]
@@ -865,7 +851,7 @@ oo::class create ::paul::basegui {
 #'
 #' ## <a name='copyright'>COPYRIGHT</a>
 #'
-#' Copyright (c) 2019-2025  Detlef Groth, University of Potsdam Germany E-mail: dgroth(at)uni(minus)potsdam(dot)de
+#' Copyright (c) 2019-2026  Detlef Groth, University of Potsdam Germany E-mail: dgroth(at)uni(minus)potsdam(dot)de
 #'
 #' ## <a name='license'>LICENSE</a>
 #' 
@@ -903,7 +889,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp basegui $argv0]} {
         puts "\n    -------------------------------------"
         puts "     The paul::basegui class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
+        puts "Copyright (c) 2019-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::basegui class provides a basic application framework for"
         puts "                       building Tk applications."

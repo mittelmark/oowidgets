@@ -4,46 +4,9 @@ package provide oowidgets 0.6.0
 #' ---
 #' title: package oowidgets - create megawidgets using TclOO
 #' author: Detlef Groth, University of Potsdam, Germany
-#' date: 2025-02-17
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'
-#'     body { 
-#'       margin: 0 auto;
-#'       padding-left: 50px;
-#'       padding-right: 50px;
-#'       padding-top: 50px;
-#'       padding-bottom: 50px;
-#'       hyphens: auto;
-#'       max-width: 1000px; 
-#'     }
-#'     pre { background: rgb(250,229,211); padding: 8px; }
-#'     pre.sourceCode, pre.tcl { 
-#'         background: #eeeeee; 
-#'         padding: 8px;
-#'         font-size: 95%;
-#'     }
-#'     #TOC li {
-#'         list-style: square;
-#'     }
-#'     .code-title {
-#'       background: #dddddd;
-#'       padding: 8px;
-#'     } 
-#'     </style>
-#'     ```
+#' date: 2026-07-20
 #' ---
 #' 
-#'
 #' ## NAME 
 #' 
 #' `oowidgets` - package to create megawidgets using TclOO
@@ -379,9 +342,8 @@ proc oowidgets::widget {name body} {
 #'
 #' ## LICENSE
 #'
-#' Copyright 2023-2025 Detlef Groth, University of Potsdam, Germany
+#' Copyright 2023-2026 Detlef Groth, University of Potsdam, Germany
 #' 
-
 #' Redistribution and use in source and binary forms, with or without
 #' modification, are permitted provided that the following conditions are met: 
 #' 

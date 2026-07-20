@@ -1,29 +1,10 @@
 #' ---
 #' title: paul::dlabel - label with dynamic font size
 #' author: Detlef Groth, Schwielowsee, Germany
-#' Date : <241223.1236>
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' date : 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'

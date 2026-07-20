@@ -1,33 +1,14 @@
 #' ---
 #' title: paul::rotext - readonly text widget 
 #' author: Detlef Groth, Schwielowsee, Germany
-#' Date : <250219.1133>
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' date: 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'
-#' > **paul::rotext** - read only text widget
+#' **paul::rotext** - read only text widget
 #'
 #' ## <a name='synopsis'></a> SYNOPSIS
 #' 
@@ -36,38 +17,38 @@
 #' package require paul
 #' ```
 #' 
-#' > ```{.tcl}
+#' ```{.tcl eval=FALSE}
 #' package require paul
 #' paul::rotext pathName ?-option value ...?
 #' pathName ins TEXT
 #' pack pathName
-#' > ```
+#' ```
 #' 
 #' ## COMMAND
 #' 
 #' <a name="rotext"></a>**paul::rotext** *pathName*
 #' 
-#' > Creates a `tk::text` widget which is readonly, text can be only inserted and deleted using the `ins` and `del` methods but not the
-#'   using 'insert' or 'delete' and as well not with the users keybord.
+#' Creates a `tk::text` widget which is readonly, text can be only inserted and deleted using the `ins` and `del` methods but not the
+#' using 'insert' or 'delete' and as well not with the users keybord.
 #'
 #' ## OPTIONS
 #' 
-#' > All options of a standard `tk::text` widget are supported.
+#' All options of a standard `tk::text` widget are supported.
 #' 
 #' ## METHODS
 #' 
-#' > All methods of a standard tk::text are supported except for 'insert' and 'delete' which are replaced by 'ins' and 'del'.
+#' All methods of a standard tk::text are supported except for 'insert' and 'delete' which are replaced by 'ins' and 'del'.
 #' 
 #' ## EXAMPLE
 #'
-#' > ```{.tcl eval=true}
+#' ```{.tcl eval=true}
 #' package require paul
 #' wm title . DGApp
 #' paul::rotext .text
 #' .text ins end "This is some readonly text\nYou can't edit the text!"
 #' pack .text -side top -fill both -expand true
 #' wm geometry . 400x300+0+0
-#' > ```
+#' ```
 #' 
 
 package require oowidgets
@@ -101,7 +82,7 @@ namespace eval ::paul { }
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2021-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
+#' Copyright (c) 2021-2026  Detlef Groth, University of Potsdam
 #' 
 #' ## <a name='license'></a>LICENSE
 #'
@@ -134,7 +115,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp rotext $argv0]} {
         puts "\n    -------------------------------------"
         puts "     The paul::rotext class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::rotext class provides a read only text widget"
         puts "                   with all standard options and methods of a text widget."

@@ -5,23 +5,22 @@ default:
 	#htmlark tutorial.html -o temp.html
 	#mv temp.html tutorial.html
 manual:
-	pantcl oowidgets/oowidgets.tcl oowidgets/oowidgets.html --css "mini.css" --no-pandoc
+	mndoc oowidgets/oowidgets.tcl temp.tmd && tmdoc temp.tmd - | mndoc - oowidgets/oowidgets.html --css tmdoc.css
 
 paul-manual:
-	pandoc paul/header.md -o paul/header.html 	
-	pantcl paul/basegui.tcl paul/basegui.html --css mini.css --no-pandoc
-	pantcl paul/cbmixins.tcl paul/cbmixins.html --css mini.css --no-pandoc	
-	pantcl paul/dlabel.tcl paul/dlabel.html --css mini.css --no-pandoc
-	pantcl paul/history.tcl paul/history.html --css mini.css --no-pandoc	
-	pantcl paul/htext.tcl paul/htext.html --css mini.css --no-pandoc	
-	pantcl paul/imedit.tcl paul/imedit.html --css mini.css --no-pandoc	
-	pantcl paul/labentry.tcl paul/labentry.html --css mini.css --no-pandoc
-	pantcl paul/rotext.tcl paul/rotext.html --css mini.css --no-pandoc
-	pantcl paul/notebook.tcl paul/notebook.html --css mini.css --no-pandoc
-	pantcl paul/statusbar.tcl paul/statusbar.html --css mini.css --no-pandoc
-	pantcl paul/txmixins.tcl paul/txmixins.html --css mini.css --no-pandoc
-	pantcl paul/tvmixins.tcl paul/tvmixins.html --css mini.css --no-pandoc	
-	rm paul/header.html
+	#mndoc paul/header.md paul/header.html 	
+	mndoc paul/basegui.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/basegui.html --css tmdoc.css
+	mndoc paul/cbmixins.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/cbmixins.html --css tmdoc.css	
+	mndoc paul/dlabel.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/dlabel.html --css tmdoc.css		
+	mndoc paul/history.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/history.html --css tmdoc.css		
+	mndoc paul/htext.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/htext.html --css tmdoc.css		
+	mndoc paul/imedit.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/imedit.html --css tmdoc.css			
+	mndoc paul/labentry.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/labentry.html --css tmdoc.css				
+	mndoc paul/rotext.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/rotext.html --css tmdoc.css				
+	mndoc paul/notebook.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/notebook.html --css tmdoc.css						
+	mndoc paul/statusbar.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/statusbar.html --css tmdoc.css						
+	mndoc paul/tvmixins.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/tvmixins.html --css tmdoc.css						
+	mndoc paul/txmixins.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/txmixins.html --css tmdoc.css						
 
 paul-demo:
 	TCLLIBPATH=. $(TCLSH) paul/basegui.tcl --demo

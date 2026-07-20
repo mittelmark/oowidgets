@@ -2,29 +2,10 @@
 #' ---
 #' title: paul::statusbar documentation
 #' author: Detlef Groth, Schwielowsee, Germany
-#' Date : <250210.0849>
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' date: 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'
@@ -168,6 +149,7 @@ oowidgets::widget ::paul::Statusbar {
 #' ## <a name='example'></a>EXAMPLE
 #' 
 #' ```{.tcl eval=true results="hide"}
+#' lappend auto_path .
 #' package require paul
 #' wm title . DGApp
 #' pack [text .txt] -side top -fill both -expand yes
@@ -206,7 +188,7 @@ oowidgets::widget ::paul::Statusbar {
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2019-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
+#' Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE
 #'
