@@ -1,7 +1,7 @@
 TCLSH=tclsh
 default:
 	#pandoc tutorial.md -o tutorial.html --filter pantcl -s --toc
-	pantcl tutorial.md tutorial.html --css mini.css --no-pandoc
+	tmdoc tutorial.md - | mndoc - tutorial.html --css tmdoc.css
 	#htmlark tutorial.html -o temp.html
 	#mv temp.html tutorial.html
 manual:

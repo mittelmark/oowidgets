@@ -1,5 +1,5 @@
 package require Tk 8.6-
-package provide oowidgets 0.5.0
+package provide oowidgets 0.6.0
 
 #' ---
 #' title: package oowidgets - create megawidgets using TclOO
@@ -227,13 +227,21 @@ oo::class create ::oowidgets::BaseWidget {
           return [$widget configure {*}$nargs]
       } 
       method mixin {args} {
+          if {[lindex $args 0] eq "-append"} {
+              oo::objdefine [self] mixin {*}$args
+              return
+          }
           set flag false
           array set mixinargs [list]
           set mixins [list]
           foreach arg $args {
               if {[regexp {^-} $arg]} {
-                  lappend mixinargs($mix) $arg
-                  set flag true
+                  if {$arg eq "-append"} {
+                      continue
+                  } else {
+                      lappend mixinargs($mix) $arg
+                      set flag true
+                  }
               } elseif {$flag} {
                   lappend mixinargs($mix) $arg
                   set flag false

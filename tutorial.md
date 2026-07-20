@@ -396,12 +396,12 @@ We can add as well add more than one mixin. Let's create a mixin class _mx::Lips
 ```{.tcl}
 oo::class create ::mx::Lipsum {
     method lipsum {{n 1}} {
-        return [string repeat [regsub -all {^ +} {
+        return [string repeat [regsub -all {  +} {
             Lorem ipsum dolor sit amet, consetetur sadipscing elitr,
             sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,
             sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. 
             Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
-        }] $n]    
+        } ""] $n]
     }
 }   
 oo::objdefine $txt mixin -append ::mx::Lipsum 
@@ -456,7 +456,8 @@ mixins                look                here
 Let's finally add the lipsum method to the .tvs command using `oo::objdefine`:
 
 ```{.tcl eval=true}
-oo::objdefine .tvs mixin mx::Lipsum
+
+.tvs mixin -append mx::Lipsum
 puts [info object methods .tvs -all]
 puts [.tvs lipsum]
 ```

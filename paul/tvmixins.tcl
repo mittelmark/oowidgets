@@ -35,6 +35,7 @@
 #' > - [paul::tvband](#tvband) - adding stripes to treeview widget
 #' > - [paul::tvedit](#tvedit) - editable cells for a treeview widget
 #' > - [paul::tvfilebrowser](#tvfilebrowser) - file browser widget
+#' > - [paul::tvoutliner](#tvoutliner) - a tree widget with icon support and click action support
 #' > - [paul::tvksearch](#tvksearch) - bind home and end as well as typing navigation
 #' > - [paul::tvsortable](#tvsortable) - a sortable treeview
 #' > - [paul::tvtooltip](#tvtooltip) - tool tips for the treeviewwidget
@@ -569,6 +570,128 @@ catch { rename ::paul::tvfilebrowser {} }
     }
     unexport fbReturn fbOnClick
     
+}
+
+#'
+#' <a name="tvoutliner"> </a>
+#' *pathName mixin* **tvoutliner** *?-option value ...?*
+#' 
+#' > Creates and configures the mixin *paul::tvoutliner* for a *tkoo::treeview* using the Tk window id _pathName_ and the given *options*. 
+#'
+#' > The following options are available:
+#'
+#' > - *-filename fileName* - the fileName for which the mixin displays the outline, default empty string.
+#' - *-browsecmd cmdName* - command to be executed if the users double clicks on a row item or presses the Return key. 
+#'    The widgets *pathName*, the current configured filename and the attached line numberrow index are 
+#'    appended to the *cmdName* as arguments, default to empty string.
+#' - *-level1image imgName* - image(s) to be displayed for the first level entries, can be a single or a list of two images, default are standard folder icons, closed and opened.
+#' - *-level2image imgName* - images(s) to be displayed for the first level entries, can be a single or a list of two images, default is standard folder icons, closed and opened.
+#' 
+#' > The following method(s) is(are) available:
+#' 
+#' > - *outlineUpdate fileName* - update the outline with the given filename *paul::tvoutliner* widget.
+#' 
+#' > Example:
+#'
+#' ```{.tcl eval=true}
+#' # demo: tvoutliner
+#' package require paul
+#' proc onClick {fname l} {
+#'   puts "Clicked for file '$fname' and line number '$l'"
+#' }
+#' set tv [tkoo::treeview .tv3]
+#' oo::objdefine $tv mixin paul::tvoutliner
+#' $tv tvoutliner -browsecmd onClick -filename [info script]
+#' pack $tv -side top -fill both -expand yes
+#' ```
+
+catch { rename ::paul::tvoutliner {} }
+
+::oo::class create ::paul::tvoutliner {
+    variable lastKeyTime
+    variable lastKey 
+    method tvoutliner {args} {
+        ttk::style configure Treeview.Item -padding {1 1 1 1}
+        set lastKey ""
+        my option -filename ""
+        my option -level1image ::paul::fileImg
+        my option -level2image ::paul::fileImg
+        my option -browsecmd ""
+        set win [my widget]
+        $win configure -columns [list Item Line] -show [list tree headings]
+        $win heading Item -text Item -anchor w
+        $win heading Line -text Line -anchor w
+        $win column Item -width 100 
+        $win column Line -width 6
+        $win column #0 -width 35 -anchor w -stretch false
+        bind $win <Double-1> [mymethod fbOnClick %W %x %y]
+        bind $win <Return> [mymethod fbReturn %W]
+        bind $win <Key-BackSpace> [mymethod browseDir ..]
+        $win tag configure hilight -foreground blue
+        set LastKeyTime [clock seconds]
+        my configure {*}$args
+        if {[my cget -filename] ne ""} {
+            my loadOutline [my cget -filename]
+        }
+    }
+    method fbReturn {w} {
+        set win [my widget]
+        set row [$win selection]
+        $win tag remove hilight
+        $win tag add hilight $row 
+        set fname [lindex [$win item $row -values] 0]
+        if {[file exists $fname]} {
+            my browseDir $fname
+        }  else {
+            if {[my cget -browsecmd] ne ""} {
+                [my cget -browsecmd] $fname
+            }
+        }
+    }
+    method fbOnClick {w x y} {
+        set win [my widget]
+        set row [$win identify item $x $y]
+        $win tag remove hilight
+        $win tag add hilight $row 
+        set fname [lindex [$win item $row -values] 0]
+        set lnr   [lindex [$win item $row -values] 1]
+        if {[file exists $fname]} {
+            if {[my cget -browsecmd] ne ""} {
+                [my cget -browsecmd] $fname $lnr
+            }
+        }
+
+    }
+    method loadOutline {fname} {
+        set win [my widget]
+        if {[llength [$win children {}]] > 0} {
+            $win delete [$win children {}]
+        }
+        if [catch {open $filename r} infh] {
+            puts stderr "Cannot open $filename: $infh"
+            exit
+        } else {
+            #file operations
+            if {[file extension $fname eq ".md"]} {
+                set n 0
+                while {[gets $infh line] >= 0} {
+                    incr n
+                    if {[regexp {^## +(.+) *$} $line -> txt]} {
+                        $win insert {} end -values [list $txt $n] -image [lindex [my cget -folder1image] 0]
+                    }
+                }
+                close $infh
+            }
+        } 
+        close $infh
+        $win focus [lindex [$win children {}] 0]
+        $win selection set  [lindex [$win children {}] 0]
+        focus -force $win
+        foreach header [$win cget -columns] {
+            $win heading $header -image ::paul::arrowBlank
+        }
+    }
+    unexport fbReturn fbOnClick
 }
 
 #'
