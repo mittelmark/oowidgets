@@ -8,7 +8,7 @@ manual:
 	mndoc oowidgets/oowidgets.tcl temp.tmd && tmdoc temp.tmd - | mndoc - oowidgets/oowidgets.html --css tmdoc.css
 
 paul-manual:
-	#mndoc paul/header.md paul/header.html 	
+	mndoc paul/header.md paul/header.html 	
 	mndoc paul/basegui.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/basegui.html --css tmdoc.css
 	mndoc paul/cbmixins.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/cbmixins.html --css tmdoc.css	
 	mndoc paul/dlabel.tcl temp.tmd && tmdoc temp.tmd - | mndoc - paul/dlabel.html --css tmdoc.css		

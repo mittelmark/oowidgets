@@ -1,29 +1,10 @@
 #' ---
 #' title: paul::tx - mixins for the tk::text widget
 #' author: Detlef Groth, Schwielowsee, Germany
-#' Date : 2024-02-20
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' Date : 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'
@@ -83,13 +64,15 @@
 #' 
 #' <a name="txautorep"></a>**paul::txautorep** -  *oo::objdefine pathName mixin paul::txautorep*
 #' 
-#' Adds abbreviation support to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
+#' > Adds abbreviation support to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
 #' The widget indents every new line based on the initial indention of the previous line.
 #' Based on code in the Wiki page https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.
 #'
-#' Example:
+#' > Example:
 #' 
+#' >
 #' ```{.tcl eval=true}
+#' # demo: txautorep
 #' package require paul
 #' set txt [tkoo::text .txta -background salmon]
 #' oo::objdefine $txt mixin ::paul::txautorep
@@ -156,6 +139,7 @@ catch { rename ::paul::txautorep {} }
 #' 
 #' > Example:
 #' 
+#' > 
 #' ```{.tcl eval=true}
 #' # demo: txblocksel
 #' catch { destroy .txt}
@@ -233,7 +217,7 @@ catch { rename ::paul::txblocksel {} }
 
 #' <a name="txfileproc"></a>**paul::txfileproc** -  *oo::objdefine pathName mixin paul::txfileproc*
 #' 
-#' Adds methods to load and save the content of the text widget from and to files. The following methods are available
+#' > Adds methods to load and save the content of the text widget from and to files. The following methods are available:
 #' 
 
 
@@ -253,8 +237,9 @@ catch { rename ::paul::txfileproc {} }
     #'   - _filetypes_ - the default file type list for opening and saving files
     #'   - _filename_ - the file to load per default, if the string new is given, will create a new empty file 
     #'
-    #' Example:
+    #' > Example:
     #' 
+    #' > 
     #' ```{.tcl eval=true}
     #' package require paul
     #' set txt [tkoo::text .txtfp -background salmon]
@@ -508,12 +493,13 @@ catch { rename ::paul::txfileproc {} }
 #'
 #' <a name="txindent"></a>**paul::txindent** -  *oo::objdefine pathName mixin paul::txindent*
 #' 
-#' Adds indenting capabilities to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
+#' > Adds indenting capabilities to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
 #' The widget indents every new line based on the initial indention of the previous line.
 #' Based on code in the Wiki page https://wiki.tcl-lang.org/page/auto-indent started by Richard Suchenwirth.
 #'
-#' Example:
+#' >Example:
 #' 
+#' > 
 #' ```{.tcl eval=true}
 #' package require paul
 #' set txt [tkoo::text .txti -background skyblue]
@@ -556,14 +542,15 @@ catch { rename ::paul::txindent {} }
 #'
 #' <a name="txmatching"></a>**paul::txmatching** -  *oo::objdefine pathName mixin paul::txmatching*
 #' 
-#' Adds a matching parenthesis, brackets or braces behaviour.
+#' > Adds a matching parenthesis, brackets or braces behaviour.
 #' If the user enters an unmatched parenthesis, bracket or brace it is highlighted,
 #' if the matching closing character is entered it the region between these two characters
 #' is shortly highlighted and thereafter the higlighting is removed.
 #' Based on code in the Wiki page https://wiki.tcl-lang.org/page/Tk+Text+Window+Brace+Parenthesis%2C+and+Bracket+Matching
 #'
-#' Example:
+#' > Example:
 #' 
+#' > 
 #' ```{.tcl eval=true}
 #' package require paul
 #' set txt [tkoo::text .txtm -background salmon -font "Courier 18"]
@@ -775,6 +762,7 @@ catch { rename ::paul::txmatching {} }
 #'
 #' > Example:
 #' 
+#' > 
 #' ```{.tcl eval=true}
 #' # demo: txpopup
 #' set tvp [tkoo::text .tvp -undo true]
@@ -960,6 +948,7 @@ catch { rename ::paul::txpopup {} }
 #' 
 #' > Example:
 #' 
+#' > 
 #' ```{.tcl eval=true}
 #' # demo: txtemplate
 #' set tvt [tkoo::text .tvt -undo true]
@@ -1035,13 +1024,14 @@ catch { rename ::paul::txtemplate {} }
 #'
 #' <a name="txunicode"></a>**paul::txunicode** -  *oo::objdefine pathName mixin paul::txunicode*
 #' 
-#' Adds the capability to enter Unicode symbols to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
+#' > Adds the capability to enter Unicode symbols to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
 #' If the user presses the default Keystroke Control-u he/she can enter after typing the four Unicode numbers
 #' Unicode characters.
 #' Based on code in the Wiki page https://wiki.tcl-lang.org/page/Entering+Unicode+characters+in+a+widget
 #'
-#' Example:
+#' > Example:
 #' 
+#' > 
 #' ```{.tcl eval=true}
 #' package require paul
 #' set txt [tkoo::text .txtu -background grey80 -font "Courier 18"]
@@ -1124,7 +1114,7 @@ if {false} {
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2021-2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
+#' Copyright (c) 2021-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE 
 #'
@@ -1161,7 +1151,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp txmixins $argv0]} 
         puts "\n    -------------------------------------"
         puts "     The paul::txmixins class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::txmixins class provides widget"
         puts "                   mixins to be added to the default tk::text widget."

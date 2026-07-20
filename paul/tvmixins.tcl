@@ -2,44 +2,25 @@
 #' ---
 #' title: paul::tv - mixins for the ttk::treeview widget
 #' author: Detlef Groth, Schwielowsee, Germany
-#' Date : 2025-02-16
-#' header-includes: 
-#' - | 
-#'     ```{=html}
-#'     <style>
-#'     html {
-#'       line-height: 1.2;
-#'       font-family: Georgia, serif;
-#'       font-size: 16px;
-#'       color: #1a1a1a;
-#'       background-color: #fdfdfd;
-#'     }
-#'     body { max-width: 1000px; }
-#'     pre#license {
-#'       background: #fdfdfd;
-#'     }
-#'     </style>
-#'     ```
+#' date: 2026-07-20
 #' ---
 #' 
-#' ```{.tcl eval=true echo=false results="asis"}
-#' include paul/header.html
-#' ```
+#' `include paul/header.md`
 #' 
 #' ## NAME
 #'
-#' > **paul::tv** - oo::class mixins for the ttk::treeview widget
+#' **paul::tv** - oo::class mixins for the ttk::treeview widget
 #' 
-#' > The following mixins are implemented:
+#' The following mixins are implemented:
 #' 
-#' > - [paul::tvband](#tvband) - adding stripes to treeview widget
-#' > - [paul::tvedit](#tvedit) - editable cells for a treeview widget
-#' > - [paul::tvfilebrowser](#tvfilebrowser) - file browser widget
-#' > - [paul::tvoutliner](#tvoutliner) - a tree widget with icon support and click action support
-#' > - [paul::tvksearch](#tvksearch) - bind home and end as well as typing navigation
-#' > - [paul::tvsortable](#tvsortable) - a sortable treeview
-#' > - [paul::tvtooltip](#tvtooltip) - tool tips for the treeviewwidget
-#' > - [paul::tvtree](#tvtree) - a tree widget with icon support
+#' - [paul::tvband](#tvband) - adding stripes to treeview widget
+#' - [paul::tvedit](#tvedit) - editable cells for a treeview widget
+#' - [paul::tvfilebrowser](#tvfilebrowser) - file browser widget
+#' - [paul::tvoutliner](#tvoutliner) - a tree widget with icon support and click action support
+#' - [paul::tvksearch](#tvksearch) - bind home and end as well as typing navigation
+#' - [paul::tvsortable](#tvsortable) - a sortable treeview
+#' - [paul::tvtooltip](#tvtooltip) - tool tips for the treeviewwidget
+#' - [paul::tvtree](#tvtree) - a tree widget with icon support
 #'
 #' ## <a name='synopsis'></a> SYNOPSIS
 #' 
@@ -47,7 +28,8 @@
 #' lappend auto_path .
 #' ```
 #' 
-#' ```
+#' > 
+#' ```{tcl eval=false}
 #' package require paul
 #' set tv [tkoo::treeview pathName ?option value ...?
 #' $tv mixin mixiname ?-option value ... mixinname -option value ...?
@@ -56,6 +38,7 @@
 #' 
 #' ## <a name='example'></a> EXAMPLE
 #'
+#' > 
 #' ```{.tcl eval=true}
 #' package require paul
 #' proc onClick {fname} {
@@ -106,8 +89,8 @@
 #' > Creates and configures the mixin *paul::tvband* for a *tkoo::treeview* using the Tk window id _pathName_ and the given *options*. 
 #'
 #' > Please note that this adaptor might have performace issues and that the 
-#'   *ttk::treeview* widget of Tk 8.7 / 9.0
-#'   probably will have a configure option *-striped* and *-stripedbackgroundcolor* which can replace this adaptor.
+#' *ttk::treeview* widget of Tk 8.7 / 9.0
+#' probably will have a configure option *-striped* and *-stripedbackgroundcolor* which can replace this adaptor.
 #'
 #' > The following option is available:
 #'
@@ -115,7 +98,8 @@
 #' 
 #' > Example:
 #' 
-#' ```
+#' > 
+#' ```{tcl eval=false}
 #' # demo: tvband
 #' set tvband [tkoo::treeview .tv4 -columns [list A B C] -show headings]
 #' $tvband mixin paul::tvband
@@ -185,21 +169,21 @@ catch { rename ::paul::tvband {} }
 
 #'
 #' <a name="tvedit"> </a>
-#' *pathName mixin* **paul::tvedit* *?-option value ...?*
+#' *pathName mixin* **paul::tvedit** *?-option value ...?*
 #' 
 #' > Creates and configures the mixin *paul::tvedit* for a *tkoo::treeview* widget using the Tk window id _pathName_ and the given *options*. 
-#'   This widget adaptor allows to do in place edits of the text within the ttk::treeview widget. The code is largly based on the wiki code in [Inplace edit in ttk::treeview](https://wiki.tcl-lang.org/page/Inplace+edit+in+ttk%3A%3Atreeview). Note: Currently only tabular, non hierarchical *ttk::treeview* widget's can be edited.
+#' This widget adaptor allows to do in place edits of the text within the ttk::treeview widget. The code is largly based on the wiki code in [Inplace edit in ttk::treeview](https://wiki.tcl-lang.org/page/Inplace+edit+in+ttk%3A%3Atreeview). Note: Currently only tabular, non hierarchical *ttk::treeview* widget's can be edited.
 #'
 #' > The following optiosn are available:
 #'
-#' The following options are available:
+#' > The following options are available:
 #'
 #' > - *-edittypes* *list*  - list of key values pairs where the key is the colummn name and 
 #'       the values are pssible data types or lists of available values. The following data types are available
-#'   1. *bool* provides a boolean value selection of true and false using a check box
-#'   1. *int* a integer range of values must be given as: *int [list start end]*
-#'   1. *list* list of possible values must be given with the values such as: *list [list A B C D E]*
-#'   1. the default if no type is provided for a column name is a text entry with free text edition available
+#'    1. *bool* provides a boolean value selection of true and false using a check box
+#'    1. *int* a integer range of values must be given as: *int [list start end]*
+#'    1. *list* list of possible values must be given with the values such as: *list [list A B C D E]*
+#'    1. the default if no type is provided for a column name is a text entry with free text edition available
 #' 
 #' > - *-editdefault* *type* the default edit is a entry text field, if you set this to an empty string only columns listed in the *-edittypes* options can be edited.
 #' 
@@ -208,7 +192,7 @@ catch { rename ::paul::tvband {} }
 #' 
 #' > The widget provides the follwing events:
 #' 
-#' >  - <<*TreeviewEditEnd*\>> which is fired if a entry in the *ttk::treeview* widget
+#' > - <<*TreeviewEditEnd*\>> which is fired if a entry in the *ttk::treeview* widget
 #'     is changed.  The following event symbols are available: *%d* a list of the row index and the column name which was changed, *%W* (widget).
 #' 
 #' > Bindings:
@@ -219,9 +203,10 @@ catch { rename ::paul::tvband {} }
 #' - *<KeyPress-Tab>* - switch to the next edit field
 #' - *<KeyPress-Shift-Tab>* - switch to the previous edit field
 #' 
-#' > Example:
+#'  > Example:
 #' 
-#' ```
+#' > 
+#' ```{tcl eval=false}
 #' # demo: tvedit
 #' proc editDone {args} {
 #'       puts "done: $args"
@@ -459,6 +444,7 @@ catch { rename ::paul::tvedit {} }
 #' 
 #' > Example:
 #'
+#' >
 #' ```{.tcl eval=true}
 #' # demo: tvfilebrowser
 #' package require paul
@@ -553,7 +539,10 @@ catch { rename ::paul::tvfilebrowser {} }
                                         [clock format [file mtime [file tail $dir]] -format "%Y-%m-%d %H:%M"]] -image ::paul::clsdFolderImg
         }
         
-        foreach file [lsort -dictionary [glob -types f -nocomplain [file join [my cget -directory] *]]] {
+       foreach file [lsort -dictionary [glob -types f -nocomplain [file join [my cget -directory] *]]] {
+           if {[regexp {~.~} $file]} {
+               continue
+           }
             if {[regexp [my cget -filepattern] $file]} {
                 $win insert {} end -values [list [file tail $file] \
                                             [format "%3.2fMb" [expr {([file size $file] /1024.0)/1024.0}]] \
@@ -593,17 +582,19 @@ catch { rename ::paul::tvfilebrowser {} }
 #' 
 #' > Example:
 #'
-#' ```{.tcl eval=true}
+#' > 
+#' ```{.tcl eval=false}
 #' # demo: tvoutliner
 #' package require paul
 #' proc onClick {fname l} {
 #'   puts "Clicked for file '$fname' and line number '$l'"
 #' }
-#' set tv [tkoo::treeview .tv3]
+#' set tv [tkoo::treeview .tv4]
 #' oo::objdefine $tv mixin paul::tvoutliner
-#' $tv tvoutliner -browsecmd onClick -filename [info script]
+#' $tv tvoutliner -browsecmd onClick -filename test.md
 #' pack $tv -side top -fill both -expand yes
 #' ```
+
 
 catch { rename ::paul::tvoutliner {} }
 
@@ -626,7 +617,6 @@ catch { rename ::paul::tvoutliner {} }
         $win column #0 -width 35 -anchor w -stretch false
         bind $win <Double-1> [mymethod fbOnClick %W %x %y]
         bind $win <Return> [mymethod fbReturn %W]
-        bind $win <Key-BackSpace> [mymethod browseDir ..]
         $win tag configure hilight -foreground blue
         set LastKeyTime [clock seconds]
         my configure {*}$args
@@ -639,12 +629,11 @@ catch { rename ::paul::tvoutliner {} }
         set row [$win selection]
         $win tag remove hilight
         $win tag add hilight $row 
-        set fname [lindex [$win item $row -values] 0]
-        if {[file exists $fname]} {
-            my browseDir $fname
-        }  else {
+        set section [lindex [$win item $row -values] 0]
+        set lnr [lindex [$win item $row -values] 1]
+        if {[file exists [my cget -filename]]} {
             if {[my cget -browsecmd] ne ""} {
-                [my cget -browsecmd] $fname
+                [my cget -browsecmd] [my cget -filename] $lnr
             }
         }
     }
@@ -653,7 +642,8 @@ catch { rename ::paul::tvoutliner {} }
         set row [$win identify item $x $y]
         $win tag remove hilight
         $win tag add hilight $row 
-        set fname [lindex [$win item $row -values] 0]
+        set section [lindex [$win item $row -values] 0]
+        set fname [my cget -filename]
         set lnr   [lindex [$win item $row -values] 1]
         if {[file exists $fname]} {
             if {[my cget -browsecmd] ne ""} {
@@ -667,23 +657,22 @@ catch { rename ::paul::tvoutliner {} }
         if {[llength [$win children {}]] > 0} {
             $win delete [$win children {}]
         }
-        if [catch {open $filename r} infh] {
-            puts stderr "Cannot open $filename: $infh"
+        if [catch {open $fname r} infh] {
+            puts stderr "Cannot open $fname: $infh"
             exit
         } else {
             #file operations
-            if {[file extension $fname eq ".md"]} {
+            if {[file extension $fname] eq ".md"} {
                 set n 0
                 while {[gets $infh line] >= 0} {
                     incr n
                     if {[regexp {^## +(.+) *$} $line -> txt]} {
-                        $win insert {} end -values [list $txt $n] -image [lindex [my cget -folder1image] 0]
+                        $win insert {} end -values [list $txt $n] -image [lindex [my cget -level1image] 0]
                     }
                 }
                 close $infh
             }
         } 
-        close $infh
         $win focus [lindex [$win children {}] 0]
         $win selection set  [lindex [$win children {}] 0]
         focus -force $win
@@ -707,7 +696,8 @@ catch { rename ::paul::tvoutliner {} }
 #'
 #' > Example:
 #' 
-#' ```
+#' > 
+#' ```{tcl}
 #' # demo: tvksearch
 #' set tvk [tkoo::treeview .tvk]
 #' $tvk mixin paul::tvfilebrowser paul::tvksearch
@@ -715,7 +705,7 @@ catch { rename ::paul::tvoutliner {} }
 #' ```
 #' 
 # widget adaptor which allows forward searching in a ttk::treeview 
-# using the starting letters matchinf entries in column 1
+# using the starting letters matching entries in column 1
 # with typing beginning letters 
 # further has bindings of Home and End key
 catch { rename ::paul::tvksearch {} }
@@ -796,7 +786,8 @@ catch { rename ::paul::tvksearch {} }
 #' 
 #' > Example:
 #' 
-#' ```
+#' > 
+#' ```{tcl eval=false}
 #' # demo: tvsortable
 #' tkoo::treeview .tvs -columns [list A B C] -show headings
 #' .tvs mixin paul::tvsortable -sorttypes [list A real B real C integer]
@@ -965,7 +956,8 @@ catch { rename ::paul::tvsortable {} }
 #'
 #' > Example:
 #' 
-#' ```
+#' > 
+#' ```{tcl eval=FALSE}
 #' # demo: tvtooltip
 #' set tt [tkoo::treeview .fp2]
 #' $tt mixin ::paul::tvtooltip ::paul::tvfilebrowser \
@@ -1031,6 +1023,7 @@ catch { rename ::paul::tvtooltip {} }
 #'
 #' > Example:
 #' 
+#' > 
 #' ```{.tcl eval=true}
 #' # demo: tvtree
 #' set tree [tkoo::treeview .tree2 \
@@ -1115,7 +1108,7 @@ catch { rename ::paul::tvtree {} }
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2021-2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
+#' Copyright (c) 2021-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE 
 #'
@@ -1152,7 +1145,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp tvmixins $argv0]} 
         puts "\n    -------------------------------------"
         puts "     The paul::tvmixins class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2021-2025  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2021-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::txmixins class provides widget"
         puts "                   mixins to be added to the default tk::text widget."
