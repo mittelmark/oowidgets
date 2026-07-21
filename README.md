@@ -257,12 +257,22 @@ namespace eval ::test { }
 
 ## CHANGES
 
-- 2024-12-29 : 0.4.0 Making it Tcl 9 ready
+- 2026-07-XX : 0.6.0
+    - fix for mixin -append
+    - addng tvoutliner mixin
+    - starting tmedit example application - tmdoc support editor for literate programming
+    - switching documentation creation from pantcl to tmdoc
+- 2025-03-06:
+    - adding htext support
+    - adding file recent support using inifile for txfileproc mixin
+    - adding template example for paul::txtemplate
+    - adding history class for cbmixin
 - 2025-02-20 : 0.5.0
     - new public method mixin to add classes to the current object
     - new protected method option to create widget options
     - new paul widgets imedit, labentry and treeview mixins
     - sample application "Lisi - graphics made easy" to test the code extensively
+- 2024-12-29 : 0.4.0 Making it Tcl 9 ready
     
 ## TODO's
 
