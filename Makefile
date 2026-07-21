@@ -1,4 +1,6 @@
 TCLSH=tclsh
+TCLLIB=https://raw.githubusercontent.com/tcltk/tcllib/refs/heads/master/modules
+.PHONY: inifile
 default:
 	#pandoc tutorial.md -o tutorial.html --filter pantcl -s --toc
 	tmdoc tutorial.md - | mndoc - tutorial.html --css tmdoc.css
@@ -41,4 +43,12 @@ record:
 	byzanz-record --delay 4 --duration=13 --x=860 --y=40 --width=1065 \
 		--height=720 out.gif &  pandoc tutorial.md \
 		-o tutorial.html --filter pantcl -s
+
+inifile:
+	if [ ! -d $@ ] ; then mkdir -p $@ ;fi
+	for file in ini.tcl pkgIndex.tcl; do \
+		if [ ! -f $@/$$file ]; then \
+			wget -q $(TCLLIB)/$@/$$file -O $@/$$file; \
+		fi \
+	done
 
