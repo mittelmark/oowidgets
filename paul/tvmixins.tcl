@@ -609,9 +609,10 @@ catch { rename ::paul::tvoutliner {} }
         my option -level2image ::paul::fileImg
         my option -browsecmd ""
         set win [my widget]
-        $win configure -columns [list Item Line] -show [list tree headings]
-        $win heading Item -text Item -anchor w
-        $win heading Line -text Line -anchor w
+        $win configure -columns [list Item Line] -show tree
+
+        #$win heading Item -text Item -anchor w
+        #$win heading Line -text Line -anchor w
         $win column Item -width 100 
         $win column Line -width 6
         $win column #0 -width 35 -anchor w -stretch false
@@ -658,8 +659,8 @@ catch { rename ::paul::tvoutliner {} }
             $win delete [$win children {}]
         }
         if [catch {open $fname r} infh] {
-            puts stderr "Cannot open $fname: $infh"
-            exit
+            error "Cannot open $fname: $infh"
+            return
         } else {
             #file operations
             if {[file extension $fname] eq ".md"} {
@@ -676,9 +677,6 @@ catch { rename ::paul::tvoutliner {} }
         $win focus [lindex [$win children {}] 0]
         $win selection set  [lindex [$win children {}] 0]
         focus -force $win
-        foreach header [$win cget -columns] {
-            $win heading $header -image ::paul::arrowBlank
-        }
     }
     unexport fbReturn fbOnClick
 }

@@ -11,6 +11,7 @@ namespace eval ::tmedit {
     variable ini
     variable inifile
     variable txt
+    variable tout
     if {[info exists ::env(HOME)]} {
         set inifolder [file join $::env(HOME) .config tmedit]
     } else {
@@ -60,6 +61,8 @@ proc ::tmedit::file_changed {} {
     variable txt
     set file [$txt file_get]
     $txt configure -filename $file
+    $tout configure -filename $file
+    $tout loadOutline $filename
     wm title . "TMEdit - [file tail $file]"
 }
 proc ::tmedit::usage {app} {
@@ -92,22 +95,41 @@ proc ::tmedit::exit {} {
     ::ini::commit $ini
     ::ini::close $ini
 }
+proc ::tmedit::goto_line {fname line} {
+    variable txt
+    set t $txt
+    set idx "${line}.0"
+    $t mark set insert $idx        ; # move cursor
+    $t see $idx                    ; # scroll so idx is visible
+    $t yview [lindex [$t yview] 0] ; # optional: keeps view consistent
+    focus -force $t
+    puts "$fname $line"
+}
 proc ::tmedit::gui {args} { 
     variable txt
+    variable tout
     variable lastfiles
     set app [::paul::basegui new -style clam -onexit ::tmedit::exit]
     $app fontSizeBind ;# for Ctrl-plus / Ctrl-minus for fontsize"
     array set opts [list -filename ""]
     array set opts $args
     set f [$app getFrame]
-    set txt [tkoo::text $f.ie]
+    set pw [ttk::panedwindow $f.pw -orient horizontal]
+        
+    set txt [tkoo::text $pw.ie]
     oo::objdefine $txt mixin -append paul::txpopup
     oo::objdefine $txt mixin -append paul::txtemplate
     oo::objdefine $txt mixin -append paul::txfileproc
     $txt txpopup
     $txt txtemplate    
     $txt txfileproc -filetypes $::tmedit::types
-    pack $txt -side top -fill both -expand true -padx 5 -pady 5
+    set tout [tkoo::treeview $pw.tv]
+    $tout mixin -append ::paul::tvoutliner
+    $tout tvoutliner -browsecmd ::tmedit::goto_line
+    $pw add $tout
+    $pw add $txt
+    pack $pw -side left -fill both -expand true -padx 5 -pady 5
+    
     #$txt fileproc -filetypes $::lisi::types
     set mfile [$app getMenu File]
     $mfile insert 0 command -command [list $txt file_new] -label "New" -underline 0
@@ -128,6 +150,8 @@ proc ::tmedit::gui {args} {
         $txt insert 1.0 $content
     } else {
         $txt file_open $opts(-filename)
+        $tout configure -filename $opts(-filename)
+        $tout loadOutline $opts(-filename)
     }
     wm title . "TMEdit - $opts(-filename)"
     bind all <<FileChanged>> ::tmedit::file_changed
@@ -166,7 +190,7 @@ proc ::tmedit::main {argv} {
         usage $::argv0
     }
     if {![winfo exists .f]} {
-        gui -filename $filename -commandline $cmd
+        gui -filename $filename
         ## \u262F Yin Yang
         wm title . "Lisi - graphics made easy"
     }
