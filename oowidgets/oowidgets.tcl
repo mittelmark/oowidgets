@@ -33,7 +33,7 @@ if {![package vsatisfies [package provide Tcl] 8.7]} {
         list [uplevel 1 {namespace which my}] $method {*}$args
     
     }
-    # That is not yet in in Tcl 8.7?
+    # That is not yet in Tcl 9.0?
     proc ::oo::Helpers::myvar {varname} {
         return [uplevel 1 {namespace qualifiers [namespace which my]}]::$varname
     }
@@ -48,7 +48,7 @@ if {![package vsatisfies [package provide Tcl] 8.7]} {
 #    # Get the name of the current class
 #    #    set cls [lindex [info level -1] 1]
 #    #    puts $cls
-#    # Get its private “my” command
+#    # Get its private "my" command
 #    #    set my [info object namespace $cls]
 #    #    puts $my
 #    #    puts [info vars ${my}::*]
@@ -84,7 +84,7 @@ proc oowidgets::new name {
     }
     "
 }
-# the BaseWidget from which your MegaWidgest should inherit
+# the BaseWidget from which your MegaWidget should inherit
 oo::class create ::oowidgets::BaseWidget {
       variable parentOptions
       variable widgetOptions
@@ -153,7 +153,7 @@ oo::class create ::oowidgets::BaseWidget {
               } elseif {[info exists parentOptions($opt)]} {
                   return $parentOptions($opt)
               } else {
-                  return -code error "# unkown option"
+                  return -code error "# unknown option"
               }
           }
           
@@ -256,13 +256,9 @@ oo::class create ::oowidgets::BaseWidget {
 #' 
 #' >  The following new commands can be used inside the new class definition:
 #' 
-#' > - __callback__ METHODNAME ?args..?_ - alias for _mymmethod_, see below
-#'   - __myvar__ _VARNAME_ - return the fully qualified variable name, useful
-#'         useful for arguments requiring variable names, such as _-textvariable_
-#'   - __mymethod__ _METHODNAME ?args..?_ - formatting object methods to use them as callbacks,
-#'         for instance as arguments for _-command_
-#' 
-#' > Please note, that at least _callback/mymethod_ will be available in Tcl 8.7
+#' > - __callback__ _METHODNAME ?args...?_ - alias for _mymethod_, see below
+#'   - __myvar__ _VARNAME_ - return the fully qualified variable name, useful for arguments requiring variable names, such as _-textvariable_
+#'   - __mymethod__ _METHODNAME ?args...?_ - formatting object methods to use them as callbacks, for instance as arguments for _-command_
 #' 
 #' > Object methods:
 #' 
@@ -270,13 +266,13 @@ oo::class create ::oowidgets::BaseWidget {
 #' 
 #' > - __cget__ _-option_ - the usual cget method for every widget, returning the standard widget options or some new options for the widget
 #'   - __configure__ _?-option value ...?_ - the usual configure method for every widget working with default widget options and new options
-#'   - __mixin__ _CLASSNAME_ ?-option value ...? ?CLASSNAME -option value ...`- add one or more mixins to the current object delegating all arguments to a method with the same name as the CLASSNAME
+#'   - __mixin__ _CLASSNAME_ ?-option value ...? ?CLASSNAME -option value ...?_ - add one or more mixins to the current object delegating all arguments to a method with the same name as the CLASSNAME
 #'   - __widget__ - returns the widget path for the underlying widget
 #' 
 #' > The following protected object commands are implemented within the oowidgets base class and can be used only inside derived new class:
 #' 
 #' > - __install__ _basewidget path ?-option value ...?_ - the way to install a default widget with standard and new options
-#' > - __option__ _-option value_ - used in the constructor to create public accesible options
+#' > - __option__ _-option value_ - used in the constructor to create public accessible options
 #'   - __tkclass__  - returns the value of _[winfo class widgetPath]_ for the internal default widget, should be used inside mixins which should be working for different widget types
 #' 
 #' >  Example:
