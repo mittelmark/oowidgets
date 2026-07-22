@@ -14,8 +14,9 @@
 #' 
 #' > - [paul::txautorep](#txautorep) - abbreviation tool for text widgets
 #'   - [paul::txfileproc](#txfileproc) - file-save, file-new, file-open etc procedures for the text widget
+#'   - [paul::txhighlight](#txhighlight) - syntax highlighting for text widgets
 #'   - [paul::txindent](#txindent) - automatic indentation for text widgets
-#'   - [paul::txmatching](#txmatching) - hilight matching parenthesis, brackets or braces
+#'   - [paul::txmatching](#txmatching) - highlight matching parenthesis, brackets or braces
 #'   - [paul::txpopup](#txpopup) - text editor edit menu popup
 #'   - [paul::txtemplate](#txtemplate) - text editor file templates
 #'   - [paul::txunicode](#txunicode) - entering Unicode characters
@@ -86,6 +87,10 @@
 #' ```
 #' 
 
+namespace eval ::paul {
+    variable count
+    set count 1
+}
 catch { rename ::paul::txautorep {} }
 
 ::oo::class create ::paul::txautorep {
@@ -490,6 +495,274 @@ catch { rename ::paul::txfileproc {} }
         set lastfiles [linsert $lastfiles 0 $lastfile]
     }
 }
+#' <a name="txhighlight">**paul::txhighlight**</a> -  *oo::objdefine pathName mixin paul::txhighlight*
+#' 
+#' Adds methods to to use syntax highlight using the Tk window id _pathName_ and 
+#' the given *options*. The widgets supports text highlighting for different file
+#' types by providing tag names and regular expressions.
+#'
+#' __Example:__
+#' 
+#' ```{tcl eval=FALSE}
+#' # demo: txhighlight
+#' package require paul
+#' tkoo::text .top -borderwidth 5 -relief flat -font "{Dejavu Sans Mono} 14"
+#' .top mixin -append ::paul::txhighlight
+#' .top txhighlight
+#' .top addHighlights {{md header ^#.+}    
+#'                    {md comment ^>.+} 
+#'                    {md keyword _{1,2}[^_]+_{1,2}}  
+#'                    {md string {"[^"]+"}}}
+#' pack .top -side top -fill both -expand true ;#"  
+#' # create sample Markdown text and insert it
+#' .top insert end "# Header example\n\n"
+#' .top insert end "_keyword_ example\n"
+#' .top insert end "Some not highlighted text\n"
+#' .top insert end "> some markdown quote text\n\n"
+#' .top insert end "## Subheader\n\n"
+#' .top insert end "Some more standard text with two \"strings\" which are \"inside!\"" 
+#' .top insert end "\n\n## Tcl\n\nTcl be with you!\n\n## EOF\n\nThe End\n"
+#' .top insert 3.0 "\nSome text\nSome more text"
+#' .top mode md
+#'
+#' update idletasks
+#' after 2000
+#' update idletasks
+#' after 2000
+#' # switch to SQL highlight which is embedded per default
+#' .top delete 1.0 end
+#' .top insert end "select * from temp limit 10;\n -- a comment in SQL\ndrop table temp;\n"
+#' .top mode sql
+#' ```
+#'
+#' __Methods__
+
+catch { rename ::paul::txhighlight {} }
+
+::oo::class create ::paul::txhighlight {
+    variable lastfile 
+    variable lastmode 
+    variable modified
+    variable tags 
+    variable id
+    variable textw
+    variable options
+    #' - _cmdName_ - __txhighlight__ _?args?_ 
+    #' 
+    #' > Initialize the txhighlight mixin with the given arguments the following arguments are supported:
+    #'
+    #' > - _-mode_ - the highlight mode, can be sql, md (Markdown), py (Python) etc
+    #'   - _-highlightcommand_  *proc* - a possible command to be used for hilighting, default: empty string, i.e. none
+    #'   - _-highlights_ *list* - a nested list with highlights first element file type, second tag, third regular expression
+    #' 
+    #' > The following widget tags are created and can be used for highlighting and can be as well
+    #'   as well configured by the user to change the appearance:
+    #' 
+    #' > - *header, comment, highlight, keyword, operator, string, package, class, method, proc*
+    #' 
+    method txhighlight {args} {
+        array set options [list \
+            -mode "" \
+            -highlightcommand "" \
+            -highlights [list {tcl highlight "^(itcl|oo|snit)::\[a-zA-Z0-9 \]+"} \
+                         {tcl highlight "^ *(method|constructor|typeconstructor|destructor|typedestructor|proc) *\[a-zA-Z0-9 \]+"} \
+                         {tcl package "^ *(package|source).+"} \
+                         {tcl comment "^ *#.*"} \
+                         {tcl comment " ;#.+"} \
+                         {txt package "^!+.+"} \
+                         {txt comment "^ *.+\$"} \
+                         {sql string  {".+?"}} \
+                         {sql highlight {\m(asc|all|attach|begin|between|by|commit|create|database|desc|detach|distinct|drop|except|exists|filter|from|full|glob|group|having|if|in|index|inner|insert|intersect|into|is|isnull|join|like|limit|match|natural|not|notnull|on|or|order|order|outer|pragma|primary|range|regexp|right|select|table|temp|transaction|trigger|union|unique|update|using|view|where|with|without)\M}} \
+                         {sql comment "^ *--.+\$"} \
+                         ]]
+
+
+        set textw [my widget]
+        foreach {key val} $args {
+            set options($key) $val
+        }
+        $textw tag configure header -underline 0 -foreground "dark blue"
+        $textw tag configure highlight -foreground blue
+        $textw tag configure keyword -foreground blue
+        $textw tag configure operator -foreground blue        
+        $textw tag configure string -foreground magenta
+        $textw tag configure package -foreground "#aa6633"        
+        $textw tag configure class -foreground "#33cc99"        
+        $textw tag configure method -foreground "#33aa88"        
+        $textw tag configure proc -foreground "#33aa88"        
+        $textw tag configure comment -underline 0 -foreground "#999999"
+        bind $textw <KeyPress> [mymethod Keypress %K]
+        set id -1
+        set lastfile ""
+        set lastmode ""
+        set tags [list header comment highlight string package class method proc operator]
+        set modified false
+        #trace add execution $textw enter [mymethod textenter]        
+        trace add execution $textw leave [mymethod Textleave]
+    }
+    #' - _cmdName_ - __mode__ _value_ 
+    #' 
+    #' > Sets th current highlighting mode, usually based on afile extension like 'md', 'sql', 'tcl' etc.
+    #'   and updates the highlighting.
+    #' 
+    method mode {value} {
+        set options(-mode) $value
+        my doHighlights $options(-mode)
+        
+    }
+    method Textleave {args} {
+        if {[lindex $args 0 1] eq "insert"} {
+            #puts "current: [[lindex $args 0 0] index end]"
+            if {$id == -1} {
+                set id 0
+                after 1000 [mymethod updateHighlight]
+            }   
+        }
+    }   
+    method updateHighlight {} {
+        if {$options(-mode) ne ""} {
+            my doHighlights $options(-mode)
+            update
+        }   
+        set id -1
+    }   
+    method renewHilights {value}  {
+        set m [lindex [lindex $value 0] 0]
+        set idx [lsearch -index 0 -all -not $options(-highlights) $m]
+        set options(-highlights) [lmap a $idx { lindex $options(-highlights) $a } ]
+        # add new highlights
+        foreach val $value {
+            lappend options(-highlights) $val
+        }   
+    } 
+    #' - _cmdName_ - __addHighlights__ _value_ 
+    #' 
+    #' > Adds more highlightings after the intialization of the widget. Value is a nested list where 
+    #'   each list item has three elements, the first is the mode, the second is one of the 
+    #'   supported tags and the third is a regular expression on which text these tags
+    #'   should be applied.
+    #' 
+    method addHighlights {value} {
+        foreach val $value {
+            lappend options(-highlights) $val
+        }   
+    }
+    method Keypress {key} {
+        if {$key eq "Return" || $key eq "space" || ![regexp {[a-zA-Z0-9]} $key]} {
+            if {$lastmode ne ""} {
+                my doHighlights $lastmode
+            } else {
+                my doHighlights ""
+            }
+        }
+    }
+    #' - _cmdName_ - __doHighlights__ _mode_ 
+    #' 
+    #' > Do the actual highlighting for the given mode.
+    #' 
+    method doHighlights {{mode tcl}} {
+        if {$options(-highlightcommand) ne ""} {
+            $options(-highlightcommand) $text
+            return
+        }
+        if {$lastfile ne ""} {
+            set mode [string tolower [string range [file extension $lastfile] 1 end]]
+        } 
+        set lastmode $mode
+        set text $textw
+        foreach tag [$text tag names] {
+            if {[lsearch $tags $tag] != -1} {
+                $text tag remove $tag 1.0 end
+            }
+        }
+        
+        foreach tps $options(-highlights) {
+            foreach {tp tag regex} $tps {
+                if {$tp eq $mode} {
+                    ::paul::ForText $text -regexp -nocase $regex 1.0 end {
+                        $text tag add $tag matchStart matchEnd
+                    }
+                }
+            }
+        }
+    }
+    method isModified {} {
+        return [$textw edit modified]
+    }
+    
+
+}
+
+proc ::paul::ForText {w args} {
+    # initialize search command; we may add to it, depending on the
+    # arguments passed in...
+    set searchCommand [list $w search -count ::paul::count]
+    
+    # Poor man's switch detection
+    set i 0
+    while {[string match {-*} [set arg [lindex $args $i]]]} {
+        
+        if {[string match $arg* -regexp]} {
+            lappend searchCommand -regexp
+            incr i
+        } elseif {[string match $arg* -elide]} {
+            lappend searchCommand  -elide
+            incr i
+        } elseif {[string match $arg* -nocase]} {
+            lappend searchCommand  -nocase
+            incr i
+        } elseif {[string match $arg* -exact]} {
+            lappend searchCommand  -exact
+            incr i
+        } elseif {[string compare $arg --] == 0} {
+            incr i
+            break
+        } else {
+            return -code error "bad switch \"$arg\": must be\
+            --, -elide, -exact, -nocase or -regexp"
+        }
+    }
+    
+    # parse remaining arguments, and finish building search command
+    foreach {pattern start end script} [lrange $args $i end] {break}
+    lappend searchCommand $pattern matchEnd searchLimit
+    
+    # make sure these are of the canonical form
+    set start [$w index $start]
+    set end [$w index $end]
+    
+    # place marks in the text to keep track of where we've been
+    # and where we're going
+    $w mark set matchStart $start
+    $w mark set matchEnd $start
+    $w mark set searchLimit $end
+    
+    # default gravity is right, but we're setting it here just to
+    # be pedantic. It's critical that matchStart and matchEnd have
+    # left and right gravity, respectively, so that any text inserted
+    # by the caller duing the search won't normally (*) cause an infinite
+    # loop. 
+    # (*) If the script inserts text after the matchEnd mark, and the
+    # text that was added matches the pattern, madness will ensue.
+    $w mark gravity searchLimit right
+    $w mark gravity matchStart left
+    $w mark gravity matchEnd right
+    
+    # finally, the part that does useful work. Keep running the search
+    # command until we don't find anything else. Each time we find 
+    # something, adjust the marks and execute the script
+    while {1} {
+        #set cmd $searchCommand
+        set index [eval $searchCommand]
+        if {[string length $index] == 0} break
+        
+        $w mark set matchStart $index
+        $w mark set matchEnd  [$w index "$index + $::paul::count c"]
+        
+        uplevel $script
+    }
+}
+
 #'
 #' <a name="txindent"></a>**paul::txindent** -  *oo::objdefine pathName mixin paul::txindent*
 #' 
@@ -508,14 +781,14 @@ catch { rename ::paul::txfileproc {} }
 #' }
 #' $txt insert end "  * item 1\n  * item 2 (press return here)"
 #' oo::objdefine $txt mixin paul::txindent
-#' $txt indent
+#' $txt txindent
 #' pack $txt -side top -fill both -expand yes
 #' ```
 #' 
 
 catch { rename ::paul::txindent {} }
 ::oo::class create ::paul::txindent {
-    method indent {} {
+    method txindent {} {
         set w [my widget]
         bind $w <Return> "[mymethod iindent]; break"
     }
@@ -552,6 +825,7 @@ catch { rename ::paul::txindent {} }
 #' 
 #' > 
 #' ```{.tcl eval=true}
+#' # demo: txmatching
 #' package require paul
 #' set txt [tkoo::text .txtm -background salmon -font "Courier 18"]
 #' $txt insert  end "Start typing some text containing\n" 
@@ -1088,18 +1362,6 @@ catch { rename ::paul::txunicode {} }
 }
 
 
-if {false} {
-    package require Tk
-    package require oowidgets
-    package require tkoo
-
-    set txt [tkoo::text .t -background salmon]
-    oo::objdefine $txt mixin paul::txindent paul::txautorep 
-    $txt indent
-    pack $txt -side top -fill both -expand true
-    $txt autorep [list (TM) \u2122]
-}
-
 #' ## <a name='see'></a> SEE ALSO
 #'
 #' - [oowidgets](../oowidgets/oowidgets.html)
@@ -1122,6 +1384,19 @@ if {false} {
 #' include LICENSE
 #' ```
 
+if {false} {
+    package require Tk
+    text .top
+    .top insert end "Hello this is a new\n"
+    .top insert end "World!\n"
+    .top tag configure hello -foreground #1166ff
+    pack .top
+    ForText .top -regexp -nocase "^Hell.+" 1.0 end {
+        .top tag add hello matchStart matchEnd
+    }
+    set hello true
+    vwait ::hello
+}
 
 if {[info exists argv0] && $argv0 eq [info script] && [regexp txmixins $argv0]} {
     lappend auto_path [file join [file dirname [info script]] ..]

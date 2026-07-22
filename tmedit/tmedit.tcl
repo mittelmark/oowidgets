@@ -115,19 +115,22 @@ proc ::tmedit::gui {args} {
     array set opts $args
     set f [$app getFrame]
     set pw [ttk::panedwindow $f.pw -orient horizontal]
-        
-    set txt [tkoo::text $pw.ie]
-    oo::objdefine $txt mixin -append paul::txpopup
-    oo::objdefine $txt mixin -append paul::txtemplate
-    oo::objdefine $txt mixin -append paul::txfileproc
+    set ftext [ttk::frame $pw.f1]
+    set ftout [ttk::frame $pw.f2]
+    set txt [tkoo::text $ftext.ie]
+    $app autoscroll $txt
+    $txt mixin -append paul::txpopup
+    $txt mixin -append paul::txtemplate
+    $txt mixin -append paul::txfileproc
     $txt txpopup
     $txt txtemplate    
     $txt txfileproc -filetypes $::tmedit::types
-    set tout [tkoo::treeview $pw.tv]
+    set tout [tkoo::treeview $ftout.tv]
+    $app autoscroll $tout
     $tout mixin -append ::paul::tvoutliner
     $tout tvoutliner -browsecmd ::tmedit::goto_line
-    $pw add $tout
-    $pw add $txt
+    $pw add $ftout
+    $pw add $ftext
     pack $pw -side left -fill both -expand true -padx 5 -pady 5
     
     #$txt fileproc -filetypes $::lisi::types

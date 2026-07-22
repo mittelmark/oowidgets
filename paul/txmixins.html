@@ -28,7 +28,7 @@
     <div class="document-header">
 <h1 class="title">paul::tx - mixins for the tk::text widget</h1>
 <h2 class="author">Detlef Groth, Schwielowsee, Germany</h2>
-<h2 class="date">2026-07-20</h2>
+<h2 class="date">2026-07-22</h2>
     </div>
 
 <p><center>
@@ -56,8 +56,9 @@
 <ul>
 <li><a href="#txautorep">paul::txautorep</a> - abbreviation tool for text widgets</li>
 <li><a href="#txfileproc">paul::txfileproc</a> - file-save, file-new, file-open etc procedures for the text widget</li>
+<li><a href="#txhighlight">paul::txhighlight</a> - syntax highlighting for text widgets</li>
 <li><a href="#txindent">paul::txindent</a> - automatic indentation for text widgets</li>
-<li><a href="#txmatching">paul::txmatching</a> - hilight matching parenthesis, brackets or braces</li>
+<li><a href="#txmatching">paul::txmatching</a> - highlight matching parenthesis, brackets or braces</li>
 <li><a href="#txpopup">paul::txpopup</a> - text editor edit menu popup</li>
 <li><a href="#txtemplate">paul::txtemplate</a> - text editor file templates</li>
 <li><a href="#txunicode">paul::txunicode</a> - entering Unicode characters</li></ul>
@@ -95,6 +96,10 @@ $txt indent
 $txt txfileproc 
 $txt file_open
 pack $txt -side top -fill both -expand yes</code></pre>
+
+<pre class='code'><code class='tclerr'>bad option &quot;indent&quot;: must be bbox, cget, compare, configure, count, debug, delete, dlineinfo, dump, edit, get, image, index, insert, mark, peer, pendingsync, replace, scan, search, see, sync, tag, window, xview, or yview
+    while executing
+&quot;$txt indent&quot;</code></pre>
 
 <h2><a name='mixins'></a> MIXINS</h2>
 
@@ -278,6 +283,93 @@ pack $txt -side top -fill both -expand yes</code></pre>
 menu a File menu entry cascade of a Tk application</p>
 </blockquote>
 
+<p><a name="txhighlight"><strong>paul::txhighlight</strong></a> -  <em>oo::objdefine pathName mixin paul::txhighlight</em></p>
+
+<p>Adds methods to to use syntax highlight using the Tk window id <em>pathName</em> and 
+the given <em>options</em>. The widgets supports text highlighting for different file
+types by providing tag names and regular expressions.</p>
+
+<p><strong>Example:</strong></p>
+
+<pre class='code'><code class='tclcode'># demo: txhighlight
+package require paul
+tkoo::text .top -borderwidth 5 -relief flat -font &quot;{Dejavu Sans Mono} 14&quot;
+.top mixin -append ::paul::txhighlight
+.top txhighlight
+.top addHighlights {{md header ^#.+}    
+                   {md comment ^&gt;.+} 
+                   {md keyword _{1,2}[^_]+_{1,2}}  
+                   {md string {&quot;[^&quot;]+&quot;}}}
+pack .top -side top -fill both -expand true ;#&quot;  
+# create sample Markdown text and insert it
+.top insert end &quot;# Header example\n\n&quot;
+.top insert end &quot;_keyword_ example\n&quot;
+.top insert end &quot;Some not highlighted text\n&quot;
+.top insert end &quot;&gt; some markdown quote text\n\n&quot;
+.top insert end &quot;## Subheader\n\n&quot;
+.top insert end &quot;Some more standard text with two \&quot;strings\&quot; which are \&quot;inside!\&quot;&quot; 
+.top insert end &quot;\n\n## Tcl\n\nTcl be with you!\n\n## EOF\n\nThe End\n&quot;
+.top insert 3.0 &quot;\nSome text\nSome more text&quot;
+.top mode md
+
+update idletasks
+after 2000
+update idletasks
+after 2000
+# switch to SQL highlight which is embedded per default
+.top delete 1.0 end
+.top insert end &quot;select * from temp limit 10;\n -- a comment in SQL\ndrop table temp;\n&quot;
+.top mode sql</code></pre>
+
+<p><strong>Methods</strong>
+- <em>cmdName</em> - <strong>txhighlight</strong> <em>?args?</em></p>
+
+<blockquote>
+<p>Initialize the txhighlight mixin with the given arguments the following arguments are supported:</p>
+
+<ul>
+<li><em>-mode</em> - the highlight mode, can be sql, md (Markdown), py (Python) etc</li>
+<li><em>-highlightcommand</em>  <em>proc</em> - a possible command to be used for hilighting, default: empty string, i.e. none</li>
+<li><em>-highlights</em> <em>list</em> - a nested list with highlights first element file type, second tag, third regular expression
+</li></ul>
+
+<p>The following widget tags are created and can be used for highlighting and can be as well
+  as well configured by the user to change the appearance:</p>
+
+<ul>
+<li><em>header, comment, highlight, keyword, operator, string, package, class, method, proc</em></li></ul>
+
+
+</blockquote>
+
+<ul>
+<li><em>cmdName</em> - <strong>mode</strong> <em>value</em> 
+</li></ul>
+
+<blockquote>
+<p>Sets th current highlighting mode, usually based on afile extension like 'md', 'sql', 'tcl' etc.
+  and updates the highlighting.</p>
+</blockquote>
+
+<ul>
+<li><em>cmdName</em> - <strong>addHighlights</strong> <em>value</em> 
+</li></ul>
+
+<blockquote>
+<p>Adds more highlightings after the intialization of the widget. Value is a nested list where 
+  each list item has three elements, the first is the mode, the second is one of the 
+  supported tags and the third is a regular expression on which text these tags
+  should be applied.</p>
+</blockquote>
+
+<ul>
+<li><em>cmdName</em> - <strong>doHighlights</strong> <em>mode</em> 
+</li></ul>
+
+<blockquote>
+<p>Do the actual highlighting for the given mode.</p>
+</blockquote>
+
 <p><a name="txindent"></a><strong>paul::txindent</strong> -  <em>oo::objdefine pathName mixin paul::txindent</em></p>
 
 <blockquote>
@@ -294,7 +386,7 @@ foreach col [list A B C] {
 }
 $txt insert end &quot;  * item 1\n  * item 2 (press return here)&quot;
 oo::objdefine $txt mixin paul::txindent
-$txt indent
+$txt txindent
 pack $txt -side top -fill both -expand yes</code></pre>
 </blockquote>
 
@@ -309,7 +401,8 @@ Based on code in the Wiki page https://wiki.tcl-lang.org/page/Tk+Text+Window+Bra
 
 <p>Example:</p>
 
-<pre class='code'><code class='tclcode'>package require paul
+<pre class='code'><code class='tclcode'># demo: txmatching
+package require paul
 set txt [tkoo::text .txtm -background salmon -font &quot;Courier 18&quot;]
 $txt insert  end &quot;Start typing some text containing\n&quot; 
 $txt insert end &quot;* parenthesis ( and )\n&quot;
