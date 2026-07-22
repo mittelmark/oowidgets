@@ -22,15 +22,13 @@ Package for creating megawidgets using TclOO (WIP).
 
 **Usage:**
 
-```
+```tcl
 oowidgets::widget CLASSNAME CODE
 ```
 
-This will create a command classname where all letters are lower case. The
-classname must have at least one uppercase letter to distinguish it from the
-Tcl command name. Here an example:
+This creates a command name where all letters are lowercase. The class name (CLASSNAME) must contain at least one uppercase letter so it can be distinguished from a regular Tcl command name. Here is an example:
 
-```
+```tcl
 package require oowidgets
 namespace eval ::flash { }
 oowidgets::widget ::flash::Label {
@@ -52,59 +50,56 @@ oowidgets::widget ::flash::Label {
 }
 ```
 
-This widget can be then used for instance like this:
+This widget can then be used, for example, like this:
 
-```
+```tcl
 set fl [flash::label .fl -text "FlashLabel" -flashtime 50 -anchor center]
 pack $fl -side top -padx 10 -pady 10 -fill both -expand true
 $fl flash
 ```
 
-For more examples, including creating composite widgets, using mixins, see the [tutorial](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/tutorial.html)
+For more examples, including creating composite widgets and using mixins, see the [tutorial](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/tutorial.html).
 
-There is a sample project which uses `TclOO` and `oowidgets` to create mega widgets. Here commands delivered in a package paul to demonstrate the different programming concepts inheritance, composition and mixins:
+There is a sample project that uses TclOO and oowidgets to create megawidgets. The package `paul` demonstrates different programming concepts such as inheritance, composition and mixins.
 
-- [paul::basegui :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/basegui.html) - 
-  base class to build Tk applications, [code](paul/basegui.tcl) 
-- [paul::cbmixins :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/cbmixins.html) - 
-  mixin  classes  for the  `ttk::combobox`  to extend  its  functionality  like
-  filtering or history addition [code](paul/cbmixins.tcl) 
-- [paul::dlabel :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/dlabel.html) - 
-  using inheritance to create changed `ttk::label` with dynamic fontsize,  [code](paul/dlabel.tcl) 
-- [paul::history :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/history.html) - 
-  class to provide history facilities to applications,  [code](paul/history.tcl) 
-- [paul::htext :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/htext.html) - 
-  composite widget providing a simple hypertext text widget to add help to Tk applications,  [code](paul/htext.tcl) 
-- [paul::imedit :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/imedit.html) - 
-  show case using composition of composed widgets like `paul::labentry`, `tk.Text` and `ttk.Label` to create a larger megawidget,  [code](paul/imedit.tcl) 
-- [paul::labentry :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/labentry.html) - 
-   using composition to combine a `ttk::label` and and `ttk::entry` widget
-   [code](paul/labentry.tcl) 
-- [paul::notebook :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/notebook.html) - 
-   using inheritance to extend a `ttk::notebook` with new functionalities to label and to move tabs   [code](paul/notebook.tcl) 
-- [paul::rotext :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/rotext.html) - 
-  read only text widget, useful for help pages for instance  [code](paul/rotext.tcl) 
-- [paul::statusbar :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/statusbar.html) - 
-   composite widget based on a `ttk::frame`, a `ttk::label` and a `ttk::progessbar`,  
-   [code](paul/statusbar.tcl) 
-- [paul::txmixins :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/txmixins.html) - 
-   mixin classes for the `tk::text` widget to extend its functions  [code](paul/txmixins.tcl) 
-- [paul::tvmixins :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/tvmixins.html) - 
-   mixin classes for the `ttk::treeview` widget to extend its functions  [code](paul/tvmixins.tcl) 
+- [paul::basegui :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/basegui.html) -
+  base class to build Tk applications, [code](paul/basegui.tcl)
+- [paul::cbmixins :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/cbmixins.html) -
+  mixin classes for `ttk::combobox` to extend functionality (e.g., filtering, history), [code](paul/cbmixins.tcl)
+- [paul::dlabel :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/dlabel.html) -
+  using inheritance to create a `ttk::label` with dynamic font-size adaptation, [code](paul/dlabel.tcl)
+- [paul::history :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/history.html) -
+  class to provide history facilities to applications, [code](paul/history.tcl)
+- [paul::htext :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/htext.html) -
+  composite widget providing a simple hypertext text widget to add help to Tk applications, [code](paul/htext.tcl)
+- [paul::imedit :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/imedit.html) -
+  showcase using composition of widgets like `paul::labentry`, `tk.Text` and `ttk::label` to create a larger megawidget, [code](paul/imedit.tcl)
+- [paul::labentry :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/labentry.html) -
+  using composition to combine a `ttk::label` and a `ttk::entry` widget, [code](paul/labentry.tcl)
+- [paul::notebook :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/notebook.html) -
+  using inheritance to extend a `ttk::notebook` with new functionality to label and to move tabs, [code](paul/notebook.tcl)
+- [paul::rotext :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/rotext.html) -
+  read-only text widget, useful for help pages, [code](paul/rotext.tcl)
+- [paul::statusbar :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/statusbar.html) -
+  composite widget based on a `ttk::frame`, a `ttk::label` and a `ttk::progressbar`, [code](paul/statusbar.tcl)
+- [paul::txmixins :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/txmixins.html) -
+  mixin classes for the `tk::text` widget to extend its functions, [code](paul/txmixins.tcl)
+- [paul::tvmixins :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/tvmixins.html) -
+  mixin classes for the `ttk::treeview` widget to extend its functions, [code](paul/tvmixins.tcl)
 
-PS: package name inspired by some wiki code about creating megawidgets with TclOO from which a lot of code was "stolen" ...
+Note: the package name was inspired by wiki code demonstrating how to create megawidgets with TclOO; some code ideas were adapted from that example.
 
-**License:** BSD 
+**License:** BSD 3-Clause
 
 **Snit vs oowidgets**
 
-Here an example widget ins snit, the above mentioned `dlabel` a `ttk::label` with dynamic font-size adaptation, looks like this:
+Here is an example widget in Snit. The above-mentioned `dlabel` (a `ttk::label` with dynamic font-size adaptation) looks like this:
 
 ![](images/dlabel.png)
 
-Here the snit code:
+Here is the Snit code:
 
-```{.tcl}
+```tcl
 package require snit
 namespace eval dgw { }
 snit::widget  dgw::dlabel {
@@ -122,7 +117,7 @@ snit::widget  dgw::dlabel {
             set options(-font) $mfont
         }
         pack $label -side top -fill both -expand yes -padx 10 -pady 10
-        bind  $label <Configure> [mymethod ConfigureBinding %W %w %h] 
+        bind  $label <Configure> [mymethod ConfigureBinding %W %w %h]
     }
     method AdjustFont {width height} {
         set cw [font measure $options(-font) $options(-text)]
@@ -165,9 +160,9 @@ snit::widget  dgw::dlabel {
 }
 ```
 
-And here the oowidget code:
+And here the oowidgets code:
 
-```{.tcl}
+```tcl
 package require oowidgets
 namespace eval paul { }
 
@@ -179,7 +174,7 @@ oowidgets::widget ::paul::Dlabel {
               -text Default
         my configure {*}$args
         set label $path
-        bind  $label <Configure> [callback ConfigureBinding %W %w %h] 
+        bind  $label <Configure> [callback ConfigureBinding %W %w %h]
     }
     method AdjustFont {width height} {
         set cw [font measure [my cget -font] [my cget -text]]
@@ -222,31 +217,29 @@ oowidgets::widget ::paul::Dlabel {
 
 ```
 
-The main differences using `oowidgets`:
+The main differences when using `oowidgets`:
 
-- no hull widget, just direct install of ttk::label without a frame
-- snit: `$self configurelist $args` - oowidgets: `my configure {*}$args`
-- all methods and options are automatically delegated to this main widget as there is no hull widget
+- no hull widget; direct install of `ttk::label` without a frame
+- Snit: `$self configurelist $args` — oowidgets: `my configure {*}$args`
+- all methods and options are automatically delegated to the main widget as there is no hull widget
 - not using an options array but `my cget`
 
-Let's give an other example, the famous readonly text widget, 
-[here the snitcode](https://wiki.tcl-lang.org/page/Snit%27s+Not+Incr+Tcl) 
-from the dark old times when no OOP was in the Tcl core reimplemented with oowidgets:
+Here's another example: the read-only text widget. Below is the Snit code (from before OOP was in the Tcl core), reimplemented with oowidgets:
 
-```{.tcl}
+```tcl
 package require oowidgets
 namespace eval ::test { }
 ::oowidgets::widget ::test::Rotext {
     variable textw
     constructor {path args} {
-        # we need the real widget (underline at the end)
+        # we need the real widget (underscore suffix)
         set textw ${path}_
         # Create the text widget; turn off its insert cursor
         my install tk::text $path -insertwidth 0 -border 5 -relief flat
         my configure {*}$args
     }
     # Disable the text widget's insert and delete methods
-    # to make this readonly even if the user writes text.
+    # to make this read-only even if the user writes text.
     method insert {args} { } 
     method delete {args} { }
     # programmatically we can still insert and delete ...
@@ -259,14 +252,14 @@ namespace eval ::test { }
 
 - 2026-07-XX : 0.6.0
     - fix for mixin -append
-    - addng tvoutliner mixin
-    - starting tmedit example application - tmdoc support editor for literate programming
+    - adding tvoutliner mixin
+    - starting tmedit example application — tmDoc-based editor for literate programming
     - switching documentation creation from pantcl to tmdoc
 - 2025-03-06:
     - adding htext support
-    - adding file recent support using inifile for txfileproc mixin
-    - adding template example for paul::txtemplate
-    - adding history class for cbmixin
+    - adding file-recent support using inifile for txfileproc mixin
+    - adding a template example for paul::txtemplate
+    - adding history class for cbmixins
 - 2025-02-20 : 0.5.0
     - new public method mixin to add classes to the current object
     - new protected method option to create widget options
@@ -274,9 +267,9 @@ namespace eval ::test { }
     - sample application "Lisi - graphics made easy" to test the code extensively
 - 2024-12-29 : 0.4.0 Making it Tcl 9 ready
     
-## TODO's
+## TODO
 
 - delegate method?
 - component declaration?
-- snit compatibility?
+- Snit compatibility?
 - Tcl 9 check (done)
