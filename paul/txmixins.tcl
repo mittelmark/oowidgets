@@ -34,7 +34,7 @@
 #' set txt [tkoo::text pathName ?option value ...?
 #' oo::objdefine $txt mixin ?-append? Mixin ?Mixin ...?
 #' $txt mixin Mixin ?option value ... Mixin option value?
-#' pack $txt 
+#' pack $txt
 #' ```
 #' 
 #' ## <a name='example'></a> EXAMPLE
@@ -45,19 +45,19 @@
 #' oo::objdefine $txt mixin ::paul::txautorep
 #' $txt autorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
 #' $txt insert end "# Autorep Example\n\n"
-#' foreach col [list A B C] { 
+#' foreach col [list A B C] {
 #'    $txt insert  end "# Header $col\n\n   Some more text.\n\n"
 #' }
 #' $txt insert end "  * item 1\n  * item 2\n  * Write (DG) and press enter\n  * "
 #' pack $txt -side top -fill both -expand yes
 #' set txt [tkoo::text .txty -background skyblue]
-#' foreach col [list A B C] { 
+#' foreach col [list A B C] {
 #'    $txt insert  end "# Header $col\n\n## Indent example\n\n"
 #' }
 #' $txt insert end "  * item 1\n  * item 2 (press return here)"
 #' oo::objdefine $txt mixin paul::txindent paul::txfileproc
 #' $txt txindent
-#' $txt txfileproc 
+#' $txt txfileproc
 #' $txt file_open
 #' pack $txt -side top -fill both -expand yes
 #' ```
@@ -80,7 +80,7 @@
 #' oo::objdefine $txt mixin ::paul::txautorep
 #' $txt autorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
 #' $txt insert end "# Autorep Example\n\n"
-#' foreach col [list A B C] { 
+#' foreach col [list A B C] {
 #'    $txt insert  end "# Header $col\n\n   Some more text.\n\n"
 #' }
 #' $txt insert end "  * item 1\n  * item 2\n  * Write (DG) and press enter\n  * "
@@ -95,11 +95,11 @@ namespace eval ::paul {
 catch { rename ::paul::txautorep {} }
 
 ::oo::class create ::paul::txautorep {
-    variable automap 
+    variable automap
     method autorep {{abbrev ""}} {
         set w [my widget]
         set automap [list (DG) {Detlef Groth\nUniversity of Potsdam}]
-        array set opts $abbrev 
+        array set opts $abbrev
         foreach key [array names opts] {
             lappend automap $key
             lappend automap $opts($key)
@@ -120,16 +120,15 @@ catch { rename ::paul::txautorep {} }
     }
 }
 
-# dgw::txblocksel docu { 
 #' 
 #' <a name="txblocksel"> </a>
 #' <a name="txblocksel"></a>**paul::txblocksel** -  *oo::objdefine pathName mixin paul::txblocksel*
 #' 
-#' > Creates and configures the mixin *paul::txblocksel* for an text editor 
-#'   created with the *tkoo::text* widget command using the Tk window id 
-#'   _pathName_ and the given *options*. 
+#' > Creates and configures the mixin *paul::txblocksel* for an text editor
+#'   created with the *tkoo::text* widget command using the Tk window id
+#'   _pathName_ and the given *options*.
 #'
-#' > The text widget supports the block selection of text using 
+#' > The text widget supports the block selection of text using
 #'   The Control-key together with left mouse down and cursor movement for selecting the text.
 #' 
 #' > So the steps are:
@@ -141,11 +140,11 @@ catch { rename ::paul::txautorep {} }
 #' > This mixin widget code is just an adaption from the Wiki code written by Martin Eder here:
 #'   [Simple Block Selection for Text Widget](https://wiki.tcl-lang.org/page/Simple+Block+Selection+for+Text+Widget).
 #' 
-#' > The widget mixin currently has no options and public methods which should be used. 
+#' > The widget mixin currently has no options and public methods which should be used.
 #' 
 #' > Example:
 #' 
-#' > 
+#' >
 #' ```{.tcl eval=true}
 #' # demo: txblocksel
 #' catch { destroy .txt}
@@ -157,12 +156,12 @@ catch { rename ::paul::txautorep {} }
 #' .txt tag configure hint -foreground #1166ff
 #' .txt tag add hint 1.0 8.end
 #' .txt insert end "\n\nBlock selection!\n\n"
-#' foreach col [list A B C] { 
+#' foreach col [list A B C] {
 #'    .txt insert end "# Header $col\n\nSome text\n\n"
 #'    .txt insert end "Hello"
 #'    .txt insert end "\n\n"
 #' }
-#' .txt configure -borderwidth 10 -relief flat 
+#' .txt configure -borderwidth 10 -relief flat
 #' pack .txt -side top -fill both -expand yes -padx 5 -pady 5
 #' pack [tk::text .txt2] -side top -fill both -expand yes -padx 5 -pady 5
 #' ```
@@ -177,12 +176,12 @@ catch { rename ::paul::txblocksel {} }
     method txblocksel {args} {
         set win [my widget]
         set spos "1"
-        ## using Text will use this on all text widgets of the 
+        ## using Text will use this on all text widgets of the
         ## application, using $win seems to fail on Ctrl-x and
         ## Ctrl-c for whatever reason
         bind $win <Control-ButtonPress-1> [mymethod Mouse_down %W %x %y]
         bind $win <Control-Button1-Motion> [mymethod Block_sel %W %x %y]
-        ## using uppercase X and C to avoid clashes with 
+        ## using uppercase X and C to avoid clashes with
         ## CUA's C-x and C-c
         bind Text <Control-Key-X>  [mymethod Copy_blocksel %W 1]
         bind Text <Control-Key-C> [mymethod Copy_blocksel %W 0]
@@ -203,7 +202,6 @@ catch { rename ::paul::txblocksel {} }
         if {$wid eq $win} {
             set starttag [$wid index end]
             set mseltxt ""
-            
             while {[set curmtag [$wid tag prevrange sel $starttag]] != ""} {
                 set msta [lindex $curmtag 0]
                 set msto [lindex $curmtag 1]
@@ -217,7 +215,6 @@ catch { rename ::paul::txblocksel {} }
             }
         }
     }
-    
 }
 
 
@@ -235,14 +232,14 @@ catch { rename ::paul::txfileproc {} }
     variable options
     variable win
     variable recentmenu
-    #' - _cmdName_ - __txfileproc__ _?args?_ 
+    #' - _cmdName_ - __txfileproc__ _?args?_
     #' 
     #' > initialize the txfileproc mixin with the given arguments the following arguments are supported:
     #'
     #' > - _filecallback_ - the command  executed if a file is loaded or saved, default: empty string
     #'   - _filerecentcommand_ - the command to be executed for opening a recent file, default: empty string, so just file is opened
     #'   - _filetypes_ - the default file type list for opening and saving files
-    #'   - _filename_ - the file to load per default, if the string new is given, will create a new empty file 
+    #'   - _filename_ - the file to load per default, if the string new is given, will create a new empty file
     #'
     #' > Example:
     #' 
@@ -273,7 +270,7 @@ catch { rename ::paul::txfileproc {} }
         set lastfiles [list]
         bind $win <Destroy> [mymethod file_exit]
     }
-    #' - _cmdName_ - **file_exit** 
+    #' - _cmdName_ - **file_exit**
     #' 
     #' > Asks the user to save the file if it was modified in the text widget.
     #'   then exits the application.
@@ -293,7 +290,7 @@ catch { rename ::paul::txfileproc {} }
                 }
                 cancel { return }
             }
-        } 
+        }
         #exit 0
     }
     #' - _cmdName_ - **file_get**
@@ -305,8 +302,8 @@ catch { rename ::paul::txfileproc {} }
     }
     #' - _cmdName_ - **file_new**
     #' 
-#' > Creates a new empty file. If the current file was modified the 
-#'   user is asked to save the file before loading a new file.
+    #' > Creates a new empty file. If the current file was modified the 
+    #'   user is asked to save the file before loading a new file.
     #'
     method file_new {} {
         if {[$win edit modified]} {
@@ -317,8 +314,8 @@ catch { rename ::paul::txfileproc {} }
                 }
                 cancel { return }
             }
-        } 
-        $win delete 1.0 end       
+        }
+        $win delete 1.0 end
         set lastfile "new"
         if {$options(-filecallback) ne ""} {
             {*}$options(-filecallback) new $lastfile
@@ -341,7 +338,7 @@ catch { rename ::paul::txfileproc {} }
                 }
                 cancel { return }
             }
-        } 
+        }
         if {$filename eq ""} {
             set ftypes $options(-filetypes)
             if {$lastfile ne "" && $lastfile ne "new"} {
@@ -390,7 +387,6 @@ catch { rename ::paul::txfileproc {} }
             return $t
         }
     }
-    
     #' - _cmdName_ - **file_save**
     #' 
     #' > Saves  the content of the text widget into the currently loaded file.
@@ -417,7 +413,7 @@ catch { rename ::paul::txfileproc {} }
                 {*}$options(-filecallback) save $lastfile
             }
             my PushFile
-            event generate $win <<FileSaved>> 
+            event generate $win <<FileSaved>>
         }
         return $file
     }
@@ -444,7 +440,7 @@ catch { rename ::paul::txfileproc {} }
         }
         return $filename
     }
-    #' - _cmdName_ - **menu_file_recent** 
+    #' - _cmdName_ - **menu_file_recent**
     #' 
     #' > Creates a recent file menu at the .recent hierarchy.
     #'
@@ -456,7 +452,7 @@ catch { rename ::paul::txfileproc {} }
             for {set i 1} {$i < 11} {incr i 1} {
                 $recentmenu add command -label "$i ..." -underline 0  -state disabled
             }
-        } 
+        }
         my UpdateFileRecent
     }
     method UpdateFileRecent {} {
@@ -475,21 +471,20 @@ catch { rename ::paul::txfileproc {} }
                 } else {
                     $recentmenu entryconfigure [expr {$i-1}] -label "$i [file tail $file]" -underline $und  \
                           -state active -command [list $options(-filerecentcommand) $file]
-                    
                 }
             } else {
                 $recentmenu entryconfigure [expr {$i-1}] -label "$i ..." -underline $und  \
                       -state disabled
             }
         }
-    } 
-    #' - _cmdName_ - **getFileRecentMenu** 
+    }
+    #' - _cmdName_ - **getFileRecentMenu**
     #' 
     #' > Returns the file recent menu path, can be used to integrate the file recent
     #' menu a File menu entry cascade of a Tk application
     #'
     method getFileRecentMenu { } {
-        my menu_file_recent 
+        my menu_file_recent
         return $recentmenu
     }
     method PushFile {} {
@@ -512,18 +507,18 @@ catch { rename ::paul::txfileproc {} }
 #' tkoo::text .top -borderwidth 5 -relief flat -font "{Dejavu Sans Mono} 14"
 #' .top mixin -append ::paul::txhighlight
 #' .top txhighlight
-#' .top addHighlights {{md header ^#.+}    
-#'                    {md comment ^>.+} 
-#'                    {md keyword _{1,2}[^_]+_{1,2}}  
+#' .top addHighlights {{md header ^#.+}
+#'                    {md comment ^>.+}
+#'                    {md keyword _{1,2}[^_]+_{1,2}}
 #'                    {md string {"[^"]+"}}}
-#' pack .top -side top -fill both -expand true ;#"  
+#' pack .top -side top -fill both -expand true ;#"
 #' # create sample Markdown text and insert it
 #' .top insert end "# Header example\n\n"
 #' .top insert end "_keyword_ example\n"
 #' .top insert end "Some not highlighted text\n"
 #' .top insert end "> some markdown quote text\n\n"
 #' .top insert end "## Subheader\n\n"
-#' .top insert end "Some more standard text with two \"strings\" which are \"inside!\"" 
+#' .top insert end "Some more standard text with two \"strings\" which are \"inside!\""
 #' .top insert end "\n\n## Tcl\n\nTcl be with you!\n\n## EOF\n\nThe End\n"
 #' .top insert 3.0 "\nSome text\nSome more text"
 #' .top mode md
@@ -544,14 +539,14 @@ catch { rename ::paul::txfileproc {} }
 catch { rename ::paul::txhighlight {} }
 
 ::oo::class create ::paul::txhighlight {
-    variable lastfile 
-    variable lastmode 
+    variable lastfile
+    variable lastmode
     variable modified
-    variable tags 
+    variable tags
     variable id
     variable textw
     variable options
-    #' - _cmdName_ - __txhighlight__ _?args?_ 
+    #' - _cmdName_ - __txhighlight__ _?args?_
     #' 
     #' > Initialize the txhighlight mixin with the given arguments the following arguments are supported:
     #'
@@ -588,12 +583,12 @@ catch { rename ::paul::txhighlight {} }
         $textw tag configure header -underline 0 -foreground "dark blue"
         $textw tag configure highlight -foreground blue
         $textw tag configure keyword -foreground blue
-        $textw tag configure operator -foreground blue        
+        $textw tag configure operator -foreground blue
         $textw tag configure string -foreground magenta
-        $textw tag configure package -foreground "#aa6633"        
-        $textw tag configure class -foreground "#33cc99"        
-        $textw tag configure method -foreground "#33aa88"        
-        $textw tag configure proc -foreground "#33aa88"        
+        $textw tag configure package -foreground "#aa6633"
+        $textw tag configure class -foreground "#33cc99"
+        $textw tag configure method -foreground "#33aa88"
+        $textw tag configure proc -foreground "#33aa88"
         $textw tag configure comment -underline 0 -foreground "#999999"
         bind $textw <KeyPress> [mymethod Keypress %K]
         set id -1
@@ -601,10 +596,10 @@ catch { rename ::paul::txhighlight {} }
         set lastmode ""
         set tags [list header comment highlight string package class method proc operator]
         set modified false
-        #trace add execution $textw enter [mymethod textenter]        
+        #trace add execution $textw enter [mymethod textenter]
         trace add execution $textw leave [mymethod Textleave]
     }
-    #' - _cmdName_ - __mode__ _value_ 
+    #' - _cmdName_ - __mode__ _value_
     #' 
     #' > Sets the current highlighting mode, usually based on a file extension like 'md', 'sql', 'tcl' etc.
     #'   and updates the highlighting.
@@ -612,7 +607,6 @@ catch { rename ::paul::txhighlight {} }
     method mode {value} {
         set options(-mode) $value
         my doHighlights $options(-mode)
-        
     }
     method Textleave {args} {
         if {[lindex $args 0 1] eq "insert"} {
@@ -620,16 +614,16 @@ catch { rename ::paul::txhighlight {} }
             if {$id == -1} {
                 set id 0
                 after 1000 [mymethod updateHighlight]
-            }   
+            }
         }
-    }   
+    }
     method updateHighlight {} {
         if {$options(-mode) ne ""} {
             my doHighlights $options(-mode)
             update
-        }   
+        }
         set id -1
-    }   
+    }
     method renewHilights {value}  {
         set m [lindex [lindex $value 0] 0]
         set idx [lsearch -index 0 -all -not $options(-highlights) $m]
@@ -637,9 +631,9 @@ catch { rename ::paul::txhighlight {} }
         # add new highlights
         foreach val $value {
             lappend options(-highlights) $val
-        }   
-    } 
-    #' - _cmdName_ - __addHighlights__ _value_ 
+        }
+    }
+    #' - _cmdName_ - __addHighlights__ _value_
     #' 
     #' > Adds more highlightings after the intialization of the widget. Value is a nested list where 
     #'   each list item has three elements, the first is the mode, the second is one of the 
@@ -649,7 +643,7 @@ catch { rename ::paul::txhighlight {} }
     method addHighlights {value} {
         foreach val $value {
             lappend options(-highlights) $val
-        }   
+        }
     }
     method Keypress {key} {
         if {$key eq "Return" || $key eq "space" || ![regexp {[a-zA-Z0-9]} $key]} {
@@ -660,7 +654,7 @@ catch { rename ::paul::txhighlight {} }
             }
         }
     }
-    #' - _cmdName_ - __doHighlights__ _mode_ 
+    #' - _cmdName_ - __doHighlights__ _mode_
     #' 
     #' > Do the actual highlighting for the given mode.
     #' 
@@ -672,14 +666,13 @@ catch { rename ::paul::txhighlight {} }
         }
         if {$lastfile ne ""} {
             set mode [string tolower [string range [file extension $lastfile] 1 end]]
-        } 
+        }
         set lastmode $mode
         foreach tag [$text tag names] {
             if {[lsearch $tags $tag] != -1} {
                 $text tag remove $tag 1.0 end
             }
         }
-        
         foreach tps $options(-highlights) {
             foreach {tp tag regex} $tps {
                 if {$tp eq $mode} {
@@ -693,19 +686,15 @@ catch { rename ::paul::txhighlight {} }
     method isModified {} {
         return [$textw edit modified]
     }
-    
-
 }
 
 proc ::paul::ForText {w args} {
     # initialize search command; we may add to it, depending on the
     # arguments passed in...
     set searchCommand [list $w search -count ::paul::count]
-    
     # Poor man's switch detection
     set i 0
     while {[string match {-*} [set arg [lindex $args $i]]]} {
-        
         if {[string match $arg* -regexp]} {
             lappend searchCommand -regexp
             incr i
@@ -726,11 +715,9 @@ proc ::paul::ForText {w args} {
             --, -elide, -exact, -nocase or -regexp"
         }
     }
-    
     # parse remaining arguments, and finish building search command
     foreach {pattern start end script} [lrange $args $i end] {break}
     lappend searchCommand $pattern matchEnd searchLimit
-    
     # make sure these are of the canonical form
     set start [$w index $start]
     set end [$w index $end]
@@ -759,10 +746,8 @@ proc ::paul::ForText {w args} {
         #set cmd $searchCommand
         set index [eval $searchCommand]
         if {[string length $index] == 0} break
-        
         $w mark set matchStart $index
         $w mark set matchEnd  [$w index "$index + $::paul::count c"]
-        
         uplevel $script
     }
 }
@@ -832,7 +817,7 @@ catch { rename ::paul::txindent {} }
 #' # demo: txmatching
 #' package require paul
 #' set txt [tkoo::text .txtm -background salmon -font "Courier 18"]
-#' $txt insert  end "Start typing some text containing\n" 
+#' $txt insert  end "Start typing some text containing\n"
 #' $txt insert end "* parenthesis ( and )\n"
 #' $txt insert end "* brackets    \[ and \]\n"
 #' $txt insert end "* braces      { and }\n\n"
@@ -851,9 +836,9 @@ catch { rename ::paul::txindent {} }
 namespace eval ::paul::matching {
     # return -1 if  idx1 if before idx2
     # return 1 if idx1 is after idx2
-    # return 0 if idx1 is same as idx2 
+    # return 0 if idx1 is same as idx2
     proc idxCompare { idx1 idx2 } {
-        if { "$idx1" eq "$idx2" } { return 0 } 
+        if { "$idx1" eq "$idx2" } { return 0 }
         lassign [split $idx1 . ] r1 col1
         lassign [split $idx2 . ] r2 col2
         if { $r1 < $r2 } { return -1; }
@@ -861,7 +846,6 @@ namespace eval ::paul::matching {
         if { $col1 < $col2 } { return -1; }
         return 1;
     }
-    
     
     proc markUnBalanced { w char matchChar tag2apply } {
         set matched {}
@@ -889,9 +873,9 @@ namespace eval ::paul::matching {
             set unmatchedEnd $matchIndexs
         } elseif { [llength $matchIndexs ] == 0 } {
             set unmatched $charIndexs
-        } elseif { [llength $charIndexs ] == 1 && [llength $matchIndexs ] == 1  } { 
+        } elseif { [llength $charIndexs ] == 1 && [llength $matchIndexs ] == 1  } {
             if { [idxCompare [lindex $charIndexs 0  ] [lindex $matchIndexs 0  ]  ] > 0 } {
-                set matchedEnd [lindex $matchIndexs 0  ] 
+                set matchedEnd [lindex $matchIndexs 0  ]
                 set unmatched [lindex $charIndexs 0  ]
             }
         } else {
@@ -924,15 +908,15 @@ namespace eval ::paul::matching {
     }
     proc genericHandler { w inputChar  char matchChar matchtag unmatchtag } {
         set matched  [ markUnBalanced $w $char $matchChar $unmatchtag ]
-        set idx "" 
+        set idx ""
         if { "$inputChar" eq $matchChar  ||  [$w get insert-1c insert ] eq $matchChar } {
             set idx [$w index insert-1c ]
         } elseif { [$w get insert insert+1c] eq $matchChar  } {
             set idx [$w index insert ]
-        } 
+        }
         if { $idx ne "" } {
             set matchpair [ lsearch -inline -index 1 $matched $idx ]
-            if { [llength $matchpair ] } { 
+            if { [llength $matchpair ] } {
                 $w tag add $matchtag {*}$matchpair+1c
                 after 1000 [list $w tag remove $matchtag {*}$matchpair+1c ]
             }
@@ -942,10 +926,10 @@ namespace eval ::paul::matching {
             set idx [$w index insert-1c ]
         } elseif { [$w get insert insert+1c] eq $char  } {
             set idx [$w index insert ]
-        } 
+        }
         if { $idx ne "" } {
             set matchpair [ lsearch -inline -index 0 $matched $idx ]
-            if { [llength $matchpair ] } { 
+            if { [llength $matchpair ] } {
                 $w tag add $matchtag {*}$matchpair+1c
                 after 1000 [list $w tag remove $matchtag {*}$matchpair+1c   ]
             }
@@ -1009,7 +993,6 @@ catch { rename ::paul::txmatching {} }
             ::paul::matching::handleBracket $w $a matchingBracket unmatchingBracket
         }
     }
-        
 }
 
 #' 
@@ -1047,12 +1030,12 @@ catch { rename ::paul::txmatching {} }
 #' $tvp mixin paul::txpopup
 #' $tvp insert end "\nHint\n\nPress right mouse click\n and see the"
 #' $tvp insert end "popup menu with context dependent active or inactive entries!\n\n"
-#' foreach col [list A B C] { 
+#' foreach col [list A B C] {
 #'    $tvp insert  end "# Header $col\n\nSome text\n\n"
 #'    $tvp insert end "Hello\n"
 #'    $tvp insert end "\n\n"
 #' }
-#' $tvp configure -borderwidth 10 -relief flat 
+#' $tvp configure -borderwidth 10 -relief flat
 #' pack $tvp -side top -fill both -expand yes -padx 5 -pady 5
 #' bind $tvp <Enter> { focus -force .tvp }
 #' ```
@@ -1099,7 +1082,7 @@ catch { rename ::paul::txpopup {} }
             }
             if {[$win edit canredo]} {
                 set stateredo active
-            } 
+            }
         }
         set sel [$win tag ranges sel]
         if {$sel ne ""} {
@@ -1132,7 +1115,7 @@ catch { rename ::paul::txpopup {} }
             if {[$win cget -undo]} {
                 incr n
                 $editmenu add command -label "Undo" -underline 0 -state $state \
-                      -command [mymethod TextUndo] -accelerator Ctrl+z 
+                      -command [mymethod TextUndo] -accelerator Ctrl+z
                 incr n
                 $editmenu add command -label "Redo" -underline 0 -state $state \
                       -command [mymethod TextRedo] -accelerator Ctrl+y
@@ -1163,7 +1146,6 @@ catch { rename ::paul::txpopup {} }
             }
             my UpdateMenu
         }
-        
     }
     method editMenu {} {
         my CreateMenu
@@ -1286,7 +1268,6 @@ catch { rename ::paul::txtemplate {} }
             }
             $templatemenu add command -label "Refresh Menu" -underline 0 -command [mymethod templateMenuRefresh]
         }
-        
     }
     method templateInsert {filename} {
         if {[catch {open $filename r} infh]} {
@@ -1346,7 +1327,6 @@ proc ::paul::unicode::handle_uc_key {widget key} {
     if {![info exists uc_keys($widget)]} {
         return
     }
-    
     upvar 0 uc_keys($widget) keys
     switch -glob -- [string toupper $key] {
         {[0-9A-F]} {
@@ -1360,8 +1340,8 @@ proc ::paul::unicode::handle_uc_key {widget key} {
         default {
             $widget insert insert $keys
             disable_unicode_entry $widget
-        }      
-    }        
+        }
+    }
 }
 
 catch { rename ::paul::txunicode {} }
@@ -1414,14 +1394,14 @@ if {false} {
 if {[info exists argv0] && $argv0 eq [info script] && [regexp txmixins $argv0]} {
     lappend auto_path [file join [file dirname [info script]] ..]
     package require paul
-    if {[llength $argv] == 1 && [lindex $argv 0] eq "--version"} {    
+    if {[llength $argv] == 1 && [lindex $argv 0] eq "--version"} {
         puts [package version paul]
         destroy .
     } elseif {[llength $argv] >= 1 && [lindex $argv 0] eq "--demo"} {
         set section ""
         if {[llength $argv] == 2} {
             set section [lindex $argv 1]
-        } 
+        }
         set code [::paul::getExampleCode [info script] $section]
         eval $code
     } elseif {[llength $argv] == 1 && [lindex $argv 0] eq "--code"} {

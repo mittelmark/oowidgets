@@ -5,7 +5,7 @@
 #  Author        : $Author$
 #  Created By    : MicroEmacs User
 #  Created       : 2025-02-06 06:12:50
-#  Last Modified : <250228.1019>
+#  Last Modified : <260725.0728>
 #
 #  Description	 :
 #
@@ -17,15 +17,9 @@
 #
 #  Copyright (c) 2025 MicroEmacs User.
 # 
-#  All Rights Reserved.
-# 
-#  This  document  may  not, in  whole  or in  part, be  copied,  photocopied,
-#  reproduced,  translated,  or  reduced to any  electronic  medium or machine
-#  readable form without prior written consent from MicroEmacs User.
-#
 ##############################################################################
 package require paul
-package provide lisi 0.0.2
+package provide lisi 0.0.3
 package require inifile
 
 namespace eval ::lisi { 
@@ -39,7 +33,7 @@ namespace eval ::lisi {
     if {[file exists $inifile]} {
         set ini [ini::open $inifile]
     } else {
-        if {[file isdirectory [file join $::env(HOME) .config lisi]]} {
+        if {![file isdirectory [file join $::env(HOME) .config lisi]]} {
             file mkdir [file join $::env(HOME) .config lisi]
             set out [open [file join $::env(HOME) .config lisi lisi.ini] w 0600]
             puts $out ""
