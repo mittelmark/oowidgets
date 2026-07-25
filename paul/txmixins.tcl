@@ -13,6 +13,7 @@
 #' > The following mixins are implemented:
 #' 
 #' > - [paul::txautorep](#txautorep) - abbreviation tool for text widgets
+#'   - [paul::txblocksel](#txblocksel) - block selection for text widgets
 #'   - [paul::txfileproc](#txfileproc) - file-save, file-new, file-open etc procedures for the text widget
 #'   - [paul::txhighlight](#txhighlight) - syntax highlighting for text widgets
 #'   - [paul::txindent](#txindent) - automatic indentation for text widgets
@@ -66,7 +67,7 @@
 #' <a name="txautorep"></a>**paul::txautorep** -  *oo::objdefine pathName mixin paul::txautorep*
 #' 
 #' > Adds abbreviation support to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
-#' The widget indents every new line based on the initial indention of the previous line.
+#' The widget replaces abbreviations typed by the user with their expanded forms based on a configurable mapping.
 #' Based on code in the Wiki page https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.
 #'
 #' > Example:
@@ -122,7 +123,7 @@ catch { rename ::paul::txautorep {} }
 # dgw::txblocksel docu { 
 #' 
 #' <a name="txblocksel"> </a>
-#' *pathName mixin* **txblocksel** *?-option value ...?*
+#' <a name="txblocksel"></a>**paul::txblocksel** -  *oo::objdefine pathName mixin paul::txblocksel*
 #' 
 #' > Creates and configures the mixin *paul::txblocksel* for an text editor 
 #'   created with the *tkoo::text* widget command using the Tk window id 
@@ -149,7 +150,7 @@ catch { rename ::paul::txautorep {} }
 #' # demo: txblocksel
 #' catch { destroy .txt}
 #' set txt [tkoo::text .txt -background salmon]
-#' $txt mixin ::paul::txblocksel
+#' oo::objdefine $txt mixin ::paul::txblocksel
 #' .txt insert end "\nHint:\n\n* Press Ctrl-Button-1 and then, by holding move the mouse\n"
 #' .txt insert end "to the bottom right.\n* For cut, copy and paste use Control-X, Control-C and Control-v.\n"
 #' .txt insert end "Please note the uppercase X and C and the lowercase v!\n"
@@ -178,7 +179,7 @@ catch { rename ::paul::txblocksel {} }
         set spos "1"
         ## using Text will use this on all text widgets of the 
         ## application, using $win seems to fail on Ctrl-x and
-        ## Ctrl-c for whatever resaon
+        ## Ctrl-c for whatever reason
         bind $win <Control-ButtonPress-1> [mymethod Mouse_down %W %x %y]
         bind $win <Control-Button1-Motion> [mymethod Block_sel %W %x %y]
         ## using uppercase X and C to avoid clashes with 
@@ -233,6 +234,7 @@ catch { rename ::paul::txfileproc {} }
     variable lastdir
     variable options
     variable win
+    variable recentmenu
     #' - _cmdName_ - __txfileproc__ _?args?_ 
     #' 
     #' > initialize the txfileproc mixin with the given arguments the following arguments are supported:
@@ -256,6 +258,7 @@ catch { rename ::paul::txfileproc {} }
     #' 
     method txfileproc {args} {
         set win [my widget]
+        set recentmenu $win.recent
         array set options [list -filecallback "" -filetypes { {{Text Files} {.txt}} {{All Files} {*.*}} } \
                            -filename new -filerecentcommand ""]
         foreach {key val} $args {
@@ -302,8 +305,8 @@ catch { rename ::paul::txfileproc {} }
     }
     #' - _cmdName_ - **file_new**
     #' 
-    #' > Creates a new emtpy file. If the current file was modified the 
-    #'   uuser is asked to save the file before loading a new file.
+#' > Creates a new empty file. If the current file was modified the 
+#'   user is asked to save the file before loading a new file.
     #'
     method file_new {} {
         if {[$win edit modified]} {
@@ -318,7 +321,7 @@ catch { rename ::paul::txfileproc {} }
         $win delete 1.0 end       
         set lastfile "new"
         if {$options(-filecallback) ne ""} {
-            eval $options(-filecallback) new $lastfile
+            {*}$options(-filecallback) new $lastfile
         }
         event generate $win <<FileChanged>>
         return "new"
@@ -334,7 +337,7 @@ catch { rename ::paul::txfileproc {} }
             set answer [tk_messageBox -title "File modified!" -message "Do you want to save changes?" -type yesnocancel -icon question]
             switch -- $answer  {
                 yes  {
-                    $self file_save
+                    my file_save
                 }
                 cancel { return }
             }
@@ -351,7 +354,7 @@ catch { rename ::paul::txfileproc {} }
             set filename [tk_getOpenFile -filetypes $ftypes -initialdir $lastdir]
         }
         if {$filename ne ""} {
-            if [catch {open $filename r} infh] {
+            if {[catch {open $filename r} infh]} {
                 tk_messageBox -title "Info!" -icon info -message "Cannot open $filename: $infh" -type ok
             } else {
                 $win delete 1.0 end
@@ -363,7 +366,7 @@ catch { rename ::paul::txfileproc {} }
                 set lastdir [file dirname $filename]
                 $win edit modified false
                 if {$options(-filecallback) ne ""} {
-                    eval $options(-filecallback) open $lastfile
+                    {*}$options(-filecallback) open $lastfile
                 }
                 my PushFile
                 event generate $win <<FileChanged>>
@@ -411,7 +414,7 @@ catch { rename ::paul::txfileproc {} }
             set lastdir [file dirname $lastfile]
             $win edit modified false
             if {$options(-filecallback) ne ""} {
-                eval $options(-filecallback) save $lastfile
+                {*}$options(-filecallback) save $lastfile
             }
             my PushFile
             event generate $win <<FileSaved>> 
@@ -425,7 +428,7 @@ catch { rename ::paul::txfileproc {} }
     method file_save_as {{initialfile ""}} {
         unset -nocomplain savefile
         set filename [tk_getSaveFile -filetypes $options(-filetypes) -initialdir $lastdir -initialfile $initialfile]
-        if {$filename != ""} {
+        if {$filename ne ""} {
             set out [open $filename w 0600]
             puts $out [$win get 1.0 end]
             close $out
@@ -433,7 +436,7 @@ catch { rename ::paul::txfileproc {} }
             set lastdir [file dirname $filename]
             $win edit modified false
             if {$options(-filecallback) ne ""} {
-                eval $options(-filecallback) saveas $lastfile
+                {*}$options(-filecallback) saveas $lastfile
             }
             my PushFile
             event generate $win <<FileChanged>>
@@ -448,10 +451,10 @@ catch { rename ::paul::txfileproc {} }
 
     method menu_file_recent { } {
         set files [my file_recent]
-        if {![winfo exists .recent]} {
-            menu .recent -tearoff false -postcommand [mymethod UpdateFileRecent]
+        if {![winfo exists $recentmenu]} {
+            menu $recentmenu -tearoff false -postcommand [mymethod UpdateFileRecent]
             for {set i 1} {$i < 11} {incr i 1} {
-                .recent add command -label "$i ..." -underline 0  -state disabled
+                $recentmenu add command -label "$i ..." -underline 0  -state disabled
             }
         } 
         my UpdateFileRecent
@@ -467,15 +470,15 @@ catch { rename ::paul::txfileproc {} }
             if {[llength $files] >= $i} {
                 set file [lindex $files [expr {$i-1}]]
                 if {$options(-filerecentcommand) eq ""} {
-                    .recent entryconfigure [expr {$i-1}] -label "$i [file tail $file]" -underline $und  \
+                    $recentmenu entryconfigure [expr {$i-1}] -label "$i [file tail $file]" -underline $und  \
                           -state active -command [mymethod file_open $file]
                 } else {
-                    .recent entryconfigure [expr {$i-1}] -label "$i [file tail $file]" -underline $und  \
+                    $recentmenu entryconfigure [expr {$i-1}] -label "$i [file tail $file]" -underline $und  \
                           -state active -command [list $options(-filerecentcommand) $file]
                     
                 }
             } else {
-                .recent entryconfigure [expr {$i-1}] -label "$i ..." -underline $und  \
+                $recentmenu entryconfigure [expr {$i-1}] -label "$i ..." -underline $und  \
                       -state disabled
             }
         }
@@ -487,7 +490,7 @@ catch { rename ::paul::txfileproc {} }
     #'
     method getFileRecentMenu { } {
         my menu_file_recent 
-        return .recent
+        return $recentmenu
     }
     method PushFile {} {
         my variable lastfiles
@@ -495,7 +498,7 @@ catch { rename ::paul::txfileproc {} }
         set lastfiles [linsert $lastfiles 0 $lastfile]
     }
 }
-#' <a name="txhighlight">**paul::txhighlight**</a> -  *oo::objdefine pathName mixin paul::txhighlight*
+#' <a name="txhighlight"></a>**paul::txhighlight** -  *oo::objdefine pathName mixin paul::txhighlight*
 #' 
 #' Adds methods to to use syntax highlight using the Tk window id _pathName_ and 
 #' the given *options*. The widgets supports text highlighting for different file
@@ -553,7 +556,7 @@ catch { rename ::paul::txhighlight {} }
     #' > Initialize the txhighlight mixin with the given arguments the following arguments are supported:
     #'
     #' > - _-mode_ - the highlight mode, can be sql, md (Markdown), py (Python) etc
-    #'   - _-highlightcommand_  *proc* - a possible command to be used for hilighting, default: empty string, i.e. none
+    #'   - _-highlightcommand_  *proc* - a possible command to be used for highlighting, default: empty string, i.e. none
     #'   - _-highlights_ *list* - a nested list with highlights first element file type, second tag, third regular expression
     #' 
     #' > The following widget tags are created and can be used for highlighting and can be as well
@@ -603,7 +606,7 @@ catch { rename ::paul::txhighlight {} }
     }
     #' - _cmdName_ - __mode__ _value_ 
     #' 
-    #' > Sets th current highlighting mode, usually based on afile extension like 'md', 'sql', 'tcl' etc.
+    #' > Sets the current highlighting mode, usually based on a file extension like 'md', 'sql', 'tcl' etc.
     #'   and updates the highlighting.
     #' 
     method mode {value} {
@@ -662,6 +665,7 @@ catch { rename ::paul::txhighlight {} }
     #' > Do the actual highlighting for the given mode.
     #' 
     method doHighlights {{mode tcl}} {
+        set text $textw
         if {$options(-highlightcommand) ne ""} {
             $options(-highlightcommand) $text
             return
@@ -670,7 +674,6 @@ catch { rename ::paul::txhighlight {} }
             set mode [string tolower [string range [file extension $lastfile] 1 end]]
         } 
         set lastmode $mode
-        set text $textw
         foreach tag [$text tag names] {
             if {[lsearch $tags $tag] != -1} {
                 $text tag remove $tag 1.0 end
@@ -886,9 +889,9 @@ namespace eval ::paul::matching {
             set unmatchedEnd $matchIndexs
         } elseif { [llength $matchIndexs ] == 0 } {
             set unmatched $charIndexs
-        } elseif { [llength $charIndexs ] == 1 && [llength $matchIndexs ] == 0  } { 
-            if { [idxCompare [lindex $charIndexs 0  ] [lindex $matchIndexs0  ]  ] > 0 } {
-                set matchedEnd [lindex $matchIndexs0  ] 
+        } elseif { [llength $charIndexs ] == 1 && [llength $matchIndexs ] == 1  } { 
+            if { [idxCompare [lindex $charIndexs 0  ] [lindex $matchIndexs 0  ]  ] > 0 } {
+                set matchedEnd [lindex $matchIndexs 0  ] 
                 set unmatched [lindex $charIndexs 0  ]
             }
         } else {
@@ -1026,7 +1029,7 @@ catch { rename ::paul::txmatching {} }
 #'
 #' > - *-redokey* *sequence* - the key sequence to redo an operation, default: *Control-y*
 #'   - *-popupkey* *sequence* - the key sequence to open the popup, usually right mouse click, so default: *Button-3*
-#'   - *-toolcommand*  *procname* - the name of a procedure which is called when the tool command is exectued, default emtpy string, none
+#'   - *-toolcommand*  *procname* - the name of a procedure which is called when the tool command is executed, default empty string, none
 #' 
 #' > The following public method is available:
 #' 
@@ -1061,8 +1064,10 @@ catch { rename ::paul::txpopup {} }
     variable win
     variable n
     variable options
+    variable editmenu
     method txpopup {args} {
         set win [my widget]
+        set editmenu $win.editormenu
         array set options [list -toolcommand ""]
         bind $win <Button-3>   [mymethod editMenu]
         bind $win <Control-y>   [mymethod TextRedo]
@@ -1070,17 +1075,18 @@ catch { rename ::paul::txpopup {} }
     }
     method register {w} {
         set win $w
+        set editmenu $win.editormenu
         array set options [list -toolcommand ""]
-        bind $win <Button-3>   [mymethod Menu]
+        bind $win <Button-3>   [mymethod editMenu]
         bind $win <Control-y>   [mymethod TextRedo]
         my CreateMenu
     }
     
     method getEditMenu { } {
-        if {![winfo exists .editormenu]} {
+        if {![winfo exists $editmenu]} {
             my CreateMenu
         }
-        return .editormenu
+        return $editmenu
     }
     #[$app getMenu main] insert 2 cascade -label "Edit" -menu [$t getEditMenu] -underline 0
     method UpdateMenu { } {
@@ -1100,60 +1106,60 @@ catch { rename ::paul::txpopup {} }
             set state active
         }
         for {set i 0} {$i < $n} {incr i 1} {
-            if {[.editormenu type $i] eq "command"} {
-                if {[.editormenu entrycget $i -label] in [list "Cut" "Copy" "Delete"]} {
-                    .editormenu entryconfigure $i -state $state
+            if {[$editmenu type $i] eq "command"} {
+                if {[$editmenu entrycget $i -label] in [list "Cut" "Copy" "Delete"]} {
+                    $editmenu entryconfigure $i -state $state
                 }
-                if {[.editormenu entrycget $i -label] eq "Undo"} {
-                    .editormenu entryconfigure $i -state $stateundo
+                if {[$editmenu entrycget $i -label] eq "Undo"} {
+                    $editmenu entryconfigure $i -state $stateundo
                 }
-                if {[.editormenu entrycget $i -label] eq "Redo"} {
-                    .editormenu entryconfigure $i -state $stateredo
+                if {[$editmenu entrycget $i -label] eq "Redo"} {
+                    $editmenu entryconfigure $i -state $stateredo
                 }
 
             }
         }
     }
     method CreateMenu {} {
-        if {[winfo exists .editormenu]} {
-            set n [.editormenu index end]
+        if {[winfo exists $editmenu]} {
+            set n [$editmenu index end]
             my UpdateMenu
         } else {
             set n 0
-            catch {destroy .editormenu}
-            menu .editormenu -tearoff 0 -postcommand [mymethod UpdateMenu]
+            catch {destroy $editmenu}
+            menu $editmenu -tearoff 0 -postcommand [mymethod UpdateMenu]
             set state active
             if {[$win cget -undo]} {
                 incr n
-                .editormenu add command -label "Undo" -underline 0 -state $state \
+                $editmenu add command -label "Undo" -underline 0 -state $state \
                       -command [mymethod TextUndo] -accelerator Ctrl+z 
                 incr n
-                .editormenu add command -label "Redo" -underline 0 -state $state \
+                $editmenu add command -label "Redo" -underline 0 -state $state \
                       -command [mymethod TextRedo] -accelerator Ctrl+y
-                .editormenu add separator
+                $editmenu add separator
             }
             incr n
-            .editormenu add command -label "Cut" -underline 2 -state $state \
+            $editmenu add command -label "Cut" -underline 2 -state $state \
                   -command [list tk_textCut $win] -accelerator Ctrl+x
             incr n
-            .editormenu add command -label "Copy" -underline 0 -state $state \
+            $editmenu add command -label "Copy" -underline 0 -state $state \
                   -command [list tk_textCopy $win] -accelerator Ctrl+c
             incr n
-            .editormenu add command -label "Paste" -underline 0 \
+            $editmenu add command -label "Paste" -underline 0 \
                   -command [list tk_textPaste $win] -accelerator Ctrl+v
             incr n
-            .editormenu add command -label "Delete" -underline 2 -state $state \
+            $editmenu add command -label "Delete" -underline 2 -state $state \
                   -command [mymethod DeleteText $win] -accelerator Del
             incr n
-            .editormenu add separator
+            $editmenu add separator
             incr n
-            .editormenu add command -label "Select All" -underline 7 \
+            $editmenu add command -label "Select All" -underline 7 \
                   -command [list $win tag add sel 1.0 end] -accelerator Ctrl+/
             if {$options(-toolcommand) ne ""} {
                 incr n
-                .editormenu add separator
+                $editmenu add separator
                 incr n
-                my AddTool ;#[list -toolcommand $options(-toolcommand) -accelerator $options(-accelerator) -label $options(-toollabel)]
+                my AddTool
             }
             my UpdateMenu
         }
@@ -1161,7 +1167,7 @@ catch { rename ::paul::txpopup {} }
     }
     method editMenu {} {
         my CreateMenu
-        tk_popup .editormenu [winfo pointerx .] [winfo pointery .]
+        tk_popup $editmenu [winfo pointerx .] [winfo pointery .]
     }
     method TextRedo { } {
         catch {
@@ -1175,7 +1181,7 @@ catch { rename ::paul::txpopup {} }
     }
     method DeleteText {w} {
         set cuttexts [selection own]
-        if {$cuttexts != "" } {
+        if {$cuttexts ne "" } {
             catch {
                 $cuttexts delete sel.first sel.last
                 selection clear
@@ -1183,7 +1189,11 @@ catch { rename ::paul::txpopup {} }
         }
     }
     method AddTool {} {
-        puts not-yet
+        if {$options(-toolcommand) ne ""} {
+            $editmenu add command -label "Tool" -underline 0 \
+                  -command $options(-toolcommand) -accelerator Ctrl+t
+            incr n
+        }
     }
 
 
@@ -1200,7 +1210,7 @@ catch { rename ::paul::txpopup {} }
 #' 
 #' > The text widget then text insertion by using the files in a given folder
 #'   as text snippets, files can be as well placed within subdirectories of this
-#'   main folder creating additional sub menues.
+#'   main folder creating additional submenus.
 #'   see below for an example.
 #'
 #' > The following options are available:
@@ -1216,8 +1226,8 @@ catch { rename ::paul::txpopup {} }
 #' > - *getTemplateMenu* - returns the path to the template menu, this can be used to
 #'     embed the menu into a sub menu of the main menu bar
 #'   - *templateInsert* *filename* - inserts the given filename at the current
-#'     cursor position, this function is usually called via the appropiate menu entry
-#'   - *templateMenu* - show the popup menu, per default the Ctrl-Button-3 key is bound to display the popop
+#'     cursor position, this function is usually called via the appropriate menu entry
+#'   - *templateMenu* - show the popup menu, per default the Ctrl-Button-3 key is bound to display the popup
 #'   - *templateMenuRefresh* - refreshes the menu, useful if you add or remove
 #'     files with your template directory
 #' 
@@ -1239,8 +1249,10 @@ catch { rename ::paul::txtemplate {} }
 
 ::oo::class create ::paul::txtemplate {
     variable win
+    variable templatemenu
     method txtemplate {args} {
         set win [my widget]
+        set templatemenu $win.templatemenu
         my option -templatedir [file join $::paul::packagefolder templates]
         my option -keybinding Control-Button-3
         my configure {*}$args
@@ -1249,35 +1261,35 @@ catch { rename ::paul::txtemplate {} }
         my CreateTemplateMenu
     }
     method getTemplateMenu { } {
-        if {![winfo exists .templatemenu]} {
+        if {![winfo exists $templatemenu]} {
             my CreateTemplateMenu
         }
-        return .templatemenu
+        return $templatemenu
     }
     method CreateTemplateMenu {} {
-        if {[winfo exists .templatemenu]} {
+        if {[winfo exists $templatemenu]} {
             return
         } else {
-            catch {destroy .templatemenu}
-            menu .templatemenu -tearoff 0;# -postcommand [mymethod UpdateMenu]
+            catch {destroy $templatemenu}
+            menu $templatemenu -tearoff 0;# -postcommand [mymethod UpdateMenu]
             foreach dir [glob -nocomplain -types d -directory [my cget -templatedir] *] {
                 set d [file tail $dir]
-                menu .templatemenu.$d -tearoff 0
-                set mnu .templatemenu.$d
-                .templatemenu add cascade -menu $mnu -label $d -underline 0
+                menu $templatemenu.$d -tearoff 0
+                set mnu $templatemenu.$d
+                $templatemenu add cascade -menu $mnu -label $d -underline 0
                 foreach file [glob -nocomplain -types f -directory ${dir} {*.*[a-z]}] {
                     $mnu add command -label [file tail $file] -underline 0 -command [mymethod templateInsert $file]
                 }
             }
             foreach file [glob -nocomplain -types f [my cget -templatedir]*] {
-                .templatemenu add command -label [file tail $file] -underline 0 -command [mymethod templateInsert $file]
+                $templatemenu add command -label [file tail $file] -underline 0 -command [mymethod templateInsert $file]
             }
-            .templatemenu add command -label "Refresh Menu" -underline 0 -command [mymethod templateMenuRefresh]
+            $templatemenu add command -label "Refresh Menu" -underline 0 -command [mymethod templateMenuRefresh]
         }
         
     }
     method templateInsert {filename} {
-        if [catch {open $filename r} infh] {
+        if {[catch {open $filename r} infh]} {
             return -code error "Cannot open $filename: $infh"
         } else {
             set cnt [read $infh]
@@ -1287,10 +1299,10 @@ catch { rename ::paul::txtemplate {} }
     }
     method templateMenu {} {
         my CreateTemplateMenu
-        tk_popup .templatemenu [winfo pointerx .] [winfo pointery .]
+        tk_popup $templatemenu [winfo pointerx .] [winfo pointery .]
     }
     method templateMenuRefresh {} {
-        destroy .templatemenu
+        destroy $templatemenu
         my CreateTemplateMenu
     }
 }
@@ -1310,7 +1322,7 @@ catch { rename ::paul::txtemplate {} }
 #' ```{.tcl eval=true}
 #' package require paul
 #' set txt [tkoo::text .txtu -background grey80 -font "Courier 18"]
-#' $txt insert  end "Press Ctrl-Shift-u and then therafter 4 numbers like 2602\n\n"
+#' $txt insert  end "Press Ctrl-Shift-u and then thereafter 4 numbers like 2602\n\n"
 #' oo::objdefine $txt mixin paul::txunicode
 #' $txt unicode Control-Key-U
 #' pack $txt -side top -fill both -expand yes
@@ -1372,7 +1384,7 @@ catch { rename ::paul::txunicode {} }
 #'
 #' The **paul::tx** mixins were assembled together by Detlef Groth, University of Potsdam, Germany.
 #' A lot of code was taken from the [Tclers Wiki](https://wiki.tcl-lang.org/)
-#' and made usuable in real applications
+#' and made usable in real applications
 #' by myself by reorganizing the code and fixing possible issues.
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
