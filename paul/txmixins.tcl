@@ -3,32 +3,34 @@
 #' author: Detlef Groth, Schwielowsee, Germany
 #' Date : 2026-07-20
 #' ---
-#' 
+#'
 #' `include paul/header.md`
-#' 
+#'
 #' ## NAME
 #'
 #' > **paul::tx** - oo::class mixins for the tk::text widget
-#' 
+#'
 #' > The following mixins are implemented:
-#' 
+#'
 #' > - [paul::txautorep](#txautorep) - abbreviation tool for text widgets
 #'   - [paul::txblocksel](#txblocksel) - block selection for text widgets
-#'   - [paul::txfileproc](#txfileproc) - file-save, file-new, file-open etc procedures for the text widget
+#'   - [paul::txfileproc](#txfileproc) - file-save, file-new, file-open etc
+#'      procedures for the text widget
 #'   - [paul::txhighlight](#txhighlight) - syntax highlighting for text widgets
 #'   - [paul::txindent](#txindent) - automatic indentation for text widgets
-#'   - [paul::txmatching](#txmatching) - highlight matching parenthesis, brackets or braces
+#'   - [paul::txmatching](#txmatching) - highlight matching parenthesis,
+#'     brackets or braces
 #'   - [paul::txpopup](#txpopup) - text editor edit menu popup
 #'   - [paul::txtemplate](#txtemplate) - text editor file templates
 #'   - [paul::txunicode](#txunicode) - entering Unicode characters
 #'
 #' ## <a name='synopsis'></a> SYNOPSIS
-#' 
+#'
 #' ```{.tcl eval=true echo=false results="hide"}
 #' lappend auto_path .
 #' #package require paul
 #' ```
-#' 
+#'
 #' ```
 #' package require paul
 #' set txt [tkoo::text pathName ?option value ...?
@@ -36,7 +38,7 @@
 #' $txt mixin Mixin ?option value ... Mixin option value?
 #' pack $txt
 #' ```
-#' 
+#'
 #' ## <a name='example'></a> EXAMPLE
 #'
 #' ```{.tcl eval=true}
@@ -63,15 +65,18 @@
 #' ```
 #'
 #' ## <a name='mixins'></a> MIXINS
-#' 
-#' <a name="txautorep"></a>**paul::txautorep** -  *oo::objdefine pathName mixin paul::txautorep*
-#' 
-#' > Adds abbreviation support to an existing *tkoo::text* widget, which is a wrapper for the *tk::text* widget using the Tk window id _pathName_ .
-#' The widget replaces abbreviations typed by the user with their expanded forms based on a configurable mapping.
-#' Based on code in the Wiki page https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.
+#'
+#' <a name="txautorep"></a>**paul::txautorep** -  *oo::objdefine pathName
+#'   mixin paul::txautorep*
+#'
+#' > Adds abbreviation support to an existing *tkoo::text* widget, which is a
+#' wrapper for the *tk::text* widget using the Tk window id _pathName_.
+#' The widget replaces abbreviations typed by the user with their expanded forms
+#' based on a configurable mapping. Based on code in the Wiki page
+#' https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.
 #'
 #' > Example:
-#' 
+#'
 #' >
 #' ```{.tcl eval=true}
 #' # demo: txautorep
@@ -86,7 +91,7 @@
 #' $txt insert end "  * item 1\n  * item 2\n  * Write (DG) and press enter\n  * "
 #' pack $txt -side top -fill both -expand yes
 #' ```
-#' 
+#'
 
 namespace eval ::paul {
     variable count
