@@ -28,7 +28,7 @@
     <div class="document-header">
 <h1 class="title">paul::imedit documentation</h1>
 <h2 class="author">Detlef Groth, University of Potsdam, Germany</h2>
-<h2 class="date">2027-07-20</h2>
+<h2 class="date">2026-07-20</h2>
     </div>
 
 <p><center>
@@ -49,7 +49,7 @@
 <h2>NAME</h2>
 
 <p><strong>paul::imedit</strong> - imedit widget for Tk applications based on a paul::labentry for entering
-a command line to create an image, tk::text to write the image cde commands and ttk::label
+a command line to create an image, tk::text to write the image code commands and ttk::label
 to display the image.</p>
 
 <h2><a name='toc'></a>Table of Contents</h2>
@@ -81,7 +81,7 @@ pathName label configure options</code></pre>
 <p><strong>paul::imedit</strong> - is a composite widget consisting of a <a href="labentry.html">paul::labentry</a> to 
 allow the user to enter a command line command to create an image using a terminal tool like
 GraphViz dot, PlantUML etc, a <a href="https://www.tcl-lang.org/man/tcl8.6/TkCmd/text.htm">tk::text</a> 
-widget to enter the graphics creation code and a <a href="https://www.tcl-lang.org/man/tcl8.6/TkCmd/ttk_label.htm">[ttk::label</a>
+widget to enter the graphics creation code and a <a href="https://www.tcl-lang.org/man/tcl8.6/TkCmd/ttk_label.htm">ttk::label</a>
 widget to display that image. It is a proof of principle widget that paul widgets can be used as
 component of megawidgets, so that we can build megawidgets based on other megawidgets.</p>
 
@@ -106,7 +106,7 @@ are delegated to the original widgets. In addition to the default options the fo
 are added :</p>
 
 <ul>
-<li><strong>-commandline</strong> - the text which should be aded to the entry widget as the command line and which is executed if the 
+<li><strong>-commandline</strong> - the text which should be added to the entry widget as the command line and which is executed if the 
   code in the text widget is saved</li>
 <li><strong>-filename</strong> - the file which should be opened into the text widget to be edited by the user</li>
 <li><strong>-filetypes</strong> - the filetypes used for the file open and file save dialogs, default to dot, pml, txt and all files.</li>
@@ -144,7 +144,7 @@ all the commands of its component widgets.</p>
 <p><em>pathName</em> <strong>file_new</strong></p>
 
 <blockquote>
-<p>Creates a new emtpy file, the internal filename will be configured to new.</p>
+<p>Creates a new empty file, the internal filename will be configured to new.</p>
 </blockquote>
 
 <p><em>pathName</em> <strong>file_open</strong> <em>?filename?</em></p>
@@ -160,11 +160,11 @@ all the commands of its component widgets.</p>
 <p>Saves the current file.</p>
 </blockquote>
 
-<p><em>pathName</em> <strong>file_save_as</strong> <em>?intialfile?</em></p>
+<p><em>pathName</em> <strong>file_save_as</strong> <em>?initialfile?</em></p>
 
 <blockquote>
 <p>Ask for a new filename and save the content of the text widget to it.
-  If intialfile argument is given sets this as the default for saving.</p>
+  If initialfile argument is given sets this as the default for saving.</p>
 </blockquote>
 
 <p><em>pathName</em> <strong>image_display</strong> <em>imgfile</em></p>
@@ -183,17 +183,17 @@ all the commands of its component widgets.</p>
 <p><em>pathName</em> <strong>labentry</strong> <em>?args?</em></p>
 
 <blockquote>
-<p>Delegates all given methods to the internal pauL::labentry widget, if no argument is
+<p>Delegates all given methods to the internal paul::labentry widget, if no argument is
   given returns the widget itself</p>
 </blockquote>
 
 <p><em>pathName</em> <strong>optfile_init</strong></p>
 
 <blockquote>
-<p>Initializes a folder imedit into the user configuation folder, on Unix usually .config
+<p>Initializes a folder imedit into the user configuration folder, on Unix usually .config
   where for every file extension .dot, .pml, .r, .pik, .sgf etc an file with the extension
  opt is created. These files contain the default command line argument for the given
- file type. Users can place there own defaults in this folder.</p>
+ file type. Users can place their own defaults in this folder.</p>
 </blockquote>
 
 <p><em>pathName</em> <strong>optfile_read</strong> <em>?ext?</em></p>
@@ -201,7 +201,7 @@ all the commands of its component widgets.</p>
 <blockquote>
 <p>Reads for the current loaded file or for the given extension <em>ext</em> the default command line
   arguments and fills with this the entry widget. If no defaults are found for the current
-  file type it intializes to `your-command %i %o&quot;.</p>
+  file type it initializes to <code>your-command %i %o</code>.</p>
 </blockquote>
 
 <p><em>pathName</em> <strong>text</strong> <em>?args?</em></p>
@@ -232,7 +232,7 @@ update idletasks
 <li><a href="../oowidgets/oowidgets.html">oowidgets</a></li>
 <li><a href="labentry.html">paul::labentry</a></li>
 <li><a href="https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_entry.htm">ttk::entry</a></li>
-<li><a href="https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_entry.htm">ttk::label</a></li>
+<li><a href="https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_label.htm">ttk::label</a></li>
 <li><a href="https://www.tcl.tk/man/tcl8.6/TkCmd/text.htm">ttk::text</a>
 </li></ul>
 

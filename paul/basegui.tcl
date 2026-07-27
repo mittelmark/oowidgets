@@ -1,7 +1,7 @@
 #' ---
 #' title: paul::basegui base class for building Tk applications
 #' author: Detlef Groth, University of Potsdam, Germany
-#' Date : 2026-07-20
+#' Date: 2026-07-20
 #' ---
 #' 
 #' `include paul/header.md`
@@ -47,7 +47,7 @@ package require Tk
 
 #' ## <a name='description'>DESCRIPTION</a>
 #'
-#' The **paul::basegui** application class serves as building block for writing  Tk applications. 
+#' The **paul::basegui** application class serves as building block for writing Tk applications. 
 #' It can be used for new applications as starting point providing for instance a ready to use menubar, a mainframe,
 #' a statusbar and splash screen or facility to center a window on the screen. 
 #'
@@ -55,7 +55,7 @@ package require Tk
 #'
 #' **paul::basegui** *cmdName ?options?*
 #' 
-#' > Creates and configures a new paul::basegui application  using the main Tk window id _._ and the given *options*. 
+#' > Creates and configures a new paul::basegui application using the main Tk window id _._ and the given *options*. 
 #'  
 
 namespace eval paul { }
@@ -78,7 +78,7 @@ oo::class create ::paul::basegui {
     #' 
     #'   __-toplevel__ _bool_ 
     #' 
-    #'  > Should a new application toplevel being created, if ths is false you can just use some of these these methods metioned below within your 
+    #'  > Should a new application toplevel being created, if this is false you can just use some of the methods mentioned below within your 
     #'    own application, default: true.
     #' 
     #' ## <a name='method'>CLASS METHODS</a>
@@ -93,8 +93,8 @@ oo::class create ::paul::basegui {
     #' - [about](#about) - display an About message box
     #' - [addStatusBar](#addStatusBar) - display a statusbar at the application bottom
     #' - [autoscroll](#autoscroll) - add scrollbars to widgets which autohide if not required
-    #' - [balloon](#balloon) - mouse hover ballon for widgets
-    #' - [cballoon](#cballoon) - mouse hover ballon for canvas items
+#' - [balloon](#balloon) - mouse hover balloon for widgets
+#' - [cballoon](#cballoon) - mouse hover balloon for canvas items
     #' - [center](#center) - center a window
     #' - [cget](#cget) - retrieve application options
     #' - [configure](#configure) - configure application options
@@ -104,7 +104,7 @@ oo::class create ::paul::basegui {
     #' - [fontIncrease](#fontIncrease) - globally increase all font sizes
     #' - [fontSizeBind](#fontSizeBind) - bind keys for font size changes
     #' - [getFrame](#getFrame) - get the main application frame
-    #' - [getMenu](#getMenu) - get or and insert a menu entry 
+    #' - [getMenu](#getMenu) - get or insert a menu entry 
     #' - [message](#message) - display message in statusbar
     #' - [pngSize](#pngSize) - width and height of a PNG image
     #' - [pngWrite](#pngWrite) - write a simple PNG image
@@ -117,8 +117,8 @@ oo::class create ::paul::basegui {
     #' The following methods are available if argument _-toplevel_ was given as false:
     #'
     #' - [autoscroll](#autoscroll) - add scrollbars to widgets which autohide if not required
-    #' - [balloon](#balloon) - mouse hover ballon for widgets
-    #' - [cballoon](#cballoon) - mouse hover ballon for canvas items
+#' - [balloon](#balloon) - mouse hover balloon for widgets
+#' - [cballoon](#cballoon) - mouse hover balloon for canvas items
     #' - [center](#center) - center a window
     #' - [console](#console) - display a simple Tcl console
     #' - [fontDecrease](#fontDecrease) - globally decrease all font sizes
@@ -151,7 +151,7 @@ oo::class create ::paul::basegui {
         set var(appname) BaseGuiApp
         set var(author) "Detlef Groth"
         set var(revision) [package version paul]
-        set var(year) 2025
+        set var(year) 2026
         if {[info exists ::starkit::topdir]} {
             set var(helpfile) [file join $::starkit::topdir lib app-$var(appname) html-$var(appname) index.html]
             set var(iconfile) [file join $::starkit::topdir lib app-$var(appname) $var(appname).ico]
@@ -216,7 +216,7 @@ oo::class create ::paul::basegui {
     #' 
     #' > For the widget belonging to *pathname* add horizontal and vertical scrollbars, shown only when needed.
     #'   Please note, that the widget in *pathname* must be the only child of a `tk::frame` or a `ttk::frame` widget created already.
-    #'    The widget *pathname* is then managed by grid, don't pack or grid the widget in *pathname* yourself. Handle it's geometry
+    #'    The widget *pathname* is then managed by grid, don't pack or grid the widget in *pathname* yourself. Handle its geometry
     #'   via its parent frame. See the following example:
     #'
     #' ```{.tcl}
@@ -337,7 +337,7 @@ oo::class create ::paul::basegui {
     #' 
     #' > Query or modify the configuration options of the class. 
     method configure {args} {
-        if {[llength $args] = 0} {
+        if {[llength $args] == 0} {
             return [array get options]
         } else if {[llength $args] == 1} {
             set key $args
@@ -349,7 +349,7 @@ oo::class create ::paul::basegui {
             foreach key [array names opts] {
                 if {$key eq "-style"} {
                     if {$opts($key) ne ""} {
-                        ttk::style theme use $value
+                        ttk::style theme use $opts($key)
                     }
                 }
             }
@@ -422,12 +422,12 @@ oo::class create ::paul::basegui {
     #' <a name="exit"> </a>
     #' *cmdName* **exit** *?ask?*
     #' 
-    #' > Exit the application, if ask is true (default), displays a conformation message.
+    #' > Exit the application, if ask is true (default), displays a confirmation message.
     #' 
     method exit {{ask true}} {
         if {$ask} {
             set answer [tk_messageBox -title "Question!" -message "Really quit application ?" -type yesno -icon question]
-            if { $answer } {
+            if { $answer eq "yes" } {
                 if {$options(-onexit) ne ""} {
                     $options(-onexit)
                 }
@@ -440,7 +440,7 @@ oo::class create ::paul::basegui {
     #' <a name="fontDecrease"> </a>
     #' *cmdName* **fontDecrease** 
     #' 
-    #' > Decrease the font size for all widgets and menues by two pixels, usually you would 
+    #' > Decrease the font size for all widgets and menus by two pixels, usually you would 
     #'   use *fontSizeBind* to do this for instance using the Control-minus key combination.
     #' 
     method fontDecrease {} {
@@ -455,7 +455,7 @@ oo::class create ::paul::basegui {
     #' <a name="fontIncrease"> </a>
     #' *cmdName* **fontIncrease** 
     #' 
-    #' > Increase the font size for all widgets and menues by two pixels, usually you would 
+    #' > Increase the font size for all widgets and menus by two pixels, usually you would 
     #'   use *fontSizeBind* to do this for instance using the Control-plus key combinations.
     #' 
     method fontIncrease {} {
@@ -493,8 +493,8 @@ oo::class create ::paul::basegui {
     #' 
     #' > Returns the menu entry belonging to the given *menuName* or creates a new cascade with this *menuName* 
     #'   in the application menubar. 
-    #'   This function allows adding more menu points in inheriting applications or at a later point to the application.
-    #'   At creation time or therafter additional configuration options can be given such as *-underline 0* for instance. Here an example for inserting new menu points  
+#'   This function allows adding more menu points in inheriting applications or at a later point to the application.
+#'   At creation time or thereafter additional configuration options can be given such as *-underline 0* for instance. Here an example for inserting new menu points
     #'
     #' 
     #' ```{.tcl}
@@ -738,7 +738,7 @@ oo::class create ::paul::basegui {
 #' 
 #' ## <a name='example'>EXAMPLE</a>
 #'
-#' The following example demonstrates a few features for creating new standalone applications using the faciltities of 
+#' The following example demonstrates a few features for creating new standalone applications using the facilities of 
 #' of the *paul::basegui* snit type. The code can be executed directly using the *--demo* commandline switch.
 #' 
 #' ```{.tcl eval=true}
@@ -752,7 +752,7 @@ oo::class create ::paul::basegui {
 #' $app progress 10
 #' $app message "starting ..."
 #' after 1000
-#' $app status progressing... 50
+#' $app status "progressing..." 50
 #' after 1000
 #' $app status finished 100
 #' set f [$app getFrame]
@@ -872,7 +872,6 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp basegui $argv0]} {
             set section [lindex $argv 1]
         } 
         set code [::paul::getExampleCode [info script] $section]
-        puts "evaluating $code"
         eval $code
     } elseif {[llength $argv] == 1 && [lindex $argv 0] eq "--code"} {
         set code [::paul::getExampleCode [info script]]

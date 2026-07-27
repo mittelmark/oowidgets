@@ -68,7 +68,7 @@
 <blockquote>
 <pre class='code'><code class='tclcode'>package require paul
 set tv [tkoo::treeview pathName ?option value ...?
-$tv mixin mixiname ?-option value ... mixinname -option value ...?
+$tv mixin mixname ?-option value ...? mixinname -option value ...?
 pack $tv</code></pre>
 </blockquote>
 
@@ -123,7 +123,7 @@ bind $tree &lt;&lt;RowLeave&gt;&gt; { set ::msg &quot;  Leaving row %d&quot;}</c
 <blockquote>
 <p>Creates and configures the mixin <em>paul::tvband</em> for a <em>tkoo::treeview</em> using the Tk window id <em>pathName</em> and the given <em>options</em>.</p>
 
-<p>Please note that this adaptor might have performace issues and that the 
+<p>Please note that this adaptor might have performance issues and that the 
 <em>ttk::treeview</em> widget of Tk 8.7 / 9.0
 probably will have a configure option <em>-striped</em> and <em>-stripedbackgroundcolor</em> which can replace this adaptor.</p>
 
@@ -151,19 +151,17 @@ pack $tvband -side top -fill both -expand yes</code></pre>
 
 <blockquote>
 <p>Creates and configures the mixin <em>paul::tvedit</em> for a <em>tkoo::treeview</em> widget using the Tk window id <em>pathName</em> and the given <em>options</em>. 
-This widget adaptor allows to do in place edits of the text within the ttk::treeview widget. The code is largly based on the wiki code in <a href="https://wiki.tcl-lang.org/page/Inplace+edit+in+ttk%3A%3Atreeview">Inplace edit in ttk::treeview</a>. Note: Currently only tabular, non hierarchical <em>ttk::treeview</em> widget's can be edited.</p>
-
-<p>The following optiosn are available:</p>
+This widget adaptor allows to do in place edits of the text within the ttk::treeview widget. The code is largely based on the wiki code in <a href="https://wiki.tcl-lang.org/page/Inplace+edit+in+ttk%3A%3Atreeview">Inplace edit in ttk::treeview</a>. Note: Currently only tabular, non hierarchical <em>ttk::treeview</em> widget's can be edited.</p>
 
 <p>The following options are available:</p>
 
 <ul>
-<li><p><em>-edittypes</em> <em>list</em>  - list of key values pairs where the key is the colummn name and 
-  the values are pssible data types or lists of available values. The following data types are available</p><ol>
+<li><p><em>-edittypes</em> <em>list</em>  - list of key values pairs where the key is the column name and 
+  the values are possible data types or lists of available values. The following data types are available</p><ol>
 <li><em>bool</em> provides a boolean value selection of true and false using a check box</li>
 <li><em>int</em> a integer range of values must be given as: <em>int [list start end]</em></li>
 <li><em>list</em> list of possible values must be given with the values such as: <em>list [list A B C D E]</em></li>
-<li>the default if no type is provided for a column name is a text entry with free text edition available
+<li>the default if no type is provided for a column name is a text entry with free text editing available
 </li></ol>
 
 </li>
@@ -175,7 +173,7 @@ The widget path, the data type, the row id, the old and the new value are added 
 
 </li></ul>
 
-<p>The widget provides the follwing events:</p>
+<p>The widget provides the following events:</p>
 
 <ul>
 <li>&lt;&lt;<em>TreeviewEditEnd</em>>&gt; which is fired if a entry in the <em>ttk::treeview</em> widget
@@ -262,16 +260,16 @@ pack $tv -side top -fill both -expand yes</code></pre>
 <ul>
 <li><em>-filename fileName</em> - the fileName for which the mixin displays the outline, default empty string.</li>
 <li><em>-browsecmd cmdName</em> - command to be executed if the users double clicks on a row item or presses the Return key. 
-   The widgets <em>pathName</em>, the current configured filename and the attached line numberrow index are 
+   The widgets <em>pathName</em>, the current configured filename and the attached line number, row index are 
    appended to the <em>cmdName</em> as arguments, default to empty string.</li>
 <li><em>-level1image imgName</em> - image(s) to be displayed for the first level entries, can be a single or a list of two images, default are standard folder icons, closed and opened.</li>
-<li><em>-level2image imgName</em> - images(s) to be displayed for the first level entries, can be a single or a list of two images, default is standard folder icons, closed and opened.
+<li><em>-level2image imgName</em> - image(s) to be displayed for the first level entries, can be a single or a list of two images, default is standard folder icons, closed and opened.
 </li></ul>
 
 <p>The following method(s) is(are) available:</p>
 
 <ul>
-<li><em>outlineUpdate fileName</em> - update the outline with the given filename <em>paul::tvoutliner</em> widget.
+<li><em>outlineUpdate fileName</em> - update the outline with the given filename for the <em>paul::tvoutliner</em> widget.
 </li></ul>
 
 <p>Example:</p>
@@ -320,7 +318,7 @@ such as dictionary, ascii, real etc. Default: autocheck for dictionary or real.
 The values are given as a list of key-value pairs where the key is 
 the column name. In addition to the standard <em>lsort</em> options as well 
 the option <em>directory</em> can be given if the widget contains results of a 
-directory listening with filenames and directory names. 
+directory listing with filenames and directory names. 
 In this case the directories are always sorted above the filenames.
 </li></ul>
 
@@ -435,7 +433,7 @@ pack $tree -side top -fill both -expand true</code></pre>
 <h2><a name='authors'></a> AUTHOR</h2>
 
 <p>The <strong>paul::tv</strong> mixins were written by Detlef Groth, University of Potsdam, Germany.
-A lot of code was taken from the <a href="">Tclers Wiki</a> and made usuable in real applications
+A lot of code was taken from the <a href="https://wiki.tcl-lang.org">Tclers Wiki</a> and made usable in real applications
 by myself by reorganizing the code and fixing possible issues.</p>
 
 <h2><a name='copyright'></a>COPYRIGHT</h2>

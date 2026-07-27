@@ -41,7 +41,7 @@ oo::class create ::paul::Timer {
 proc ::paul::getLicense {filename} {
     set filename [file join [file dirname [info script]] LICENSE]
     set lic ""
-    if [catch {open $filename r} infh] {
+    if {[catch {open $filename r} infh]} {
         puts stderr "Cannot open $filename: $infh"
     } else {
         append lic [read $infh]
@@ -50,7 +50,7 @@ proc ::paul::getLicense {filename} {
     return $lic
 }
 proc ::paul::getMarkdown {filename} {
-    if [catch {open $filename r} infh] {
+    if {[catch {open $filename r} infh]} {
         puts stderr "Cannot open $filename: $infh"
         exit
     } else {
@@ -69,7 +69,7 @@ proc ::paul::getMarkdown {filename} {
             
     
 proc ::paul::getExampleCode {filename {section ""}} {
-    if [catch {open $filename r} infh] {
+    if {[catch {open $filename r} infh]} {
         puts stderr "Cannot open $filename: $infh"
         exit
     } else {

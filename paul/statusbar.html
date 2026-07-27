@@ -72,12 +72,12 @@ paul::statusbar pathName options
 pathName configure -textvariable varname
 pathName configure -variable varname
 pathName clear 
-pathname progress value
+pathName progress value
 pathName set message value</code></pre>
 
 <h2><a name='description'></a>DESCRIPTION</h2>
 
-<p><strong>paul::statusbar</strong> - is a composite widget consisiting of a ttk::label and a ttk::progressbar widget. 
+<p><strong>paul::statusbar</strong> - is a composite widget consisting of a ttk::label and a ttk::progressbar widget. 
 It should be normally packaged at the bottom of an application.
 The text and the numerical progress value can be displayed either directly 
 using the widget commands or via the <em>-textvariable</em> and <em>-variable</em> options which  will be given at initialization time, 
@@ -111,18 +111,17 @@ are delegated to the original widgets.</p>
 <p><strong>-variable</strong> <em>varname</em></p>
 
 <blockquote>
-<p>delegate the variable <em>varname</em> to the ttk::progressbar. Note that the maximum value is 100. 
-   So you have to calculate the</p>
+<p>delegate the variable <em>varname</em> to the ttk::progressbar. Note that the maximum value is 100.</p>
 </blockquote>
 
 <h2><a name='commands'></a>WIDGET COMMANDS</h2>
 
-<p>Each <strong>paul::statusbar</strong> widget supports its own as well via the <em>pathName label cmd</em> and <em>pathName progressbar cmd</em> syntax all the commands of its component widgets.</p>
+<p>Each <strong>paul::statusbar</strong> widget supports its own, as well as via the <em>pathName label cmd</em> and <em>pathName progressbar cmd</em> syntax, all the commands of its component widgets.</p>
 
 <p><em>pathName</em> <strong>clear</strong> <em>message ?value?</em></p>
 
 <blockquote>
-<p>Removes the message from the label and sets to progressbar to zero.</p>
+<p>Removes the message from the label and sets the progressbar to zero.</p>
 </blockquote>
 
 <p><em>pathName</em> <strong>label</strong> <em>cmd ?option value ...?</em></p>
@@ -156,7 +155,7 @@ pack [text .txt] -side top -fill both -expand yes
 set stb [paul::statusbar .stb]
 pack $stb -side top -expand false -fill x
 $stb progress 50
-$stb set Connecting....
+$stb set &quot;Connecting....&quot;
 after 1000
 $stb set &quot;Connected, logging in...&quot;
 $stb progress 50
