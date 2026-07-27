@@ -1345,7 +1345,6 @@ catch { rename ::paul::txtemplate {} }
 #'    $txt insert  end "\n## Section $col\n\nSome text for section $col.\n\n"
 #' }
 #' $txt configure -borderwidth 5 -relief flat
-#' pack $txt -side top -fill both -expand yes
 #' ```
 #'
 
@@ -1355,23 +1354,43 @@ catch { rename ::paul::txsplittext {} }
     variable peer
     variable pw
     variable pframe
+    variable textframe
     method txsplittext {args} {
         set win [my widget]
         set peer ""
         set pw ""
         set pframe ""
+        set textframe ""
         array set sopts [list -splitorientation vertical]
         foreach {key val} $args {
             set sopts($key) $val
         }
         set parent [winfo parent $win]
-        set fframe [ttk::frame $parent.splitfframe]
-        set pw [panedwindow $fframe.pw -opaqueresize true]
-        $pw add [winfo parent $win]
-        pack $pw -fill both -expand yes
-        bind $win <Control-x><Key-1> [mymethod splitText none]
-        bind $win <Control-x><Key-2> [mymethod splitText vertical]
-        bind $win <Control-x><Key-3> [mymethod splitText horizontal]
+        if {$parent eq "."} {
+            set pwname .[winfo name $win]_pw
+        } else {
+            set pwname ${parent}.pw_[winfo name $win]
+        }
+        set textframe $pwname.textfr
+        set pw [panedwindow $pwname -opaqueresize true]
+        ttk::frame $textframe
+        $pw add $textframe
+        set mgr [winfo manager $win]
+        if {$mgr eq "pack"} {
+            set info [pack configure $win]
+            pack $win -in $textframe {*}$info
+            pack $pw {*}$info
+        } elseif {$mgr eq "grid"} {
+            set info [grid configure $win]
+            grid $win -in $textframe {*}$info
+            grid $pw {*}$info
+        } else {
+            pack $win -in $textframe -fill both -expand yes
+            pack $pw -fill both -expand yes
+        }
+        bind $win <Control-x><Key-1> "[mymethod splitText none]; break"
+        bind $win <Control-x><Key-2> "[mymethod splitText vertical]; break"
+        bind $win <Control-x><Key-3> "[mymethod splitText horizontal]; break"
     }
     method splitText {orient} {
         if {$orient eq "none"} {
@@ -1385,13 +1404,13 @@ catch { rename ::paul::txsplittext {} }
             if {$peer eq ""} {
                 set pframe [ttk::frame $pw.pframe]
                 set peer [$win peer create $pframe.text]
+                pack $peer -fill both -expand yes
             }
             $pw configure -orient $orient
             if {[llength [$pw panes]] == 1} {
                 $pw add $pframe
             }
         }
-        return -code break
     }
 }
 
