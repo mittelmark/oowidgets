@@ -29,7 +29,7 @@
 #' <a name="notebook"></a>**paul::notebook** *pathName ?args?*
 #' 
 #' Creates a `ttk::notebook` with extended tab management facilities. 
-#' You can use right click context menu do rename tabs, move tabs to the left
+#' You can use right click context menu to rename tabs, move tabs to the left
 #' or right,
 #'
 #' ## OPTIONS
@@ -41,15 +41,15 @@
 #' - __-createcmd__ _cmdname_ - Invokes the given command _cmdname_ if a new page is created,
 #'      the pathname of the notebook and the page index are added as arguments to the script call. 
 #' - __-movecmd__ _cmdname_ - Invokes the given command _cmdname_ if a notebook page is moved,
-#'      the given widget path, the page index amd the direction is appended as argument to the command.
+#'      the given widget path, the page index and the direction is appended as argument to the command.
 #' - __-raisecmd__ _cmdname_ - Invokes the given command _cmdname_ if a notebook page is raised,
-#'      the given widget path and the page index is appended as argument to the command.
+#'      the given widget path and the page index are appended as argument to the command.
 #' - __-renamecmd__ _cmdname_ - Invokes the given command _cmdname_ if a page is renamed,
 #'      the given widget path is appended as argument to the command.
 #' 
 #' ## METHODS
 #' 
-#' > All methods of a standard `ttk:notebook` are supported, in addition the command `bind` is added.
+#' > All methods of a standard `ttk::notebook` are supported, in addition the command `bind` is added.
 #' 
 #' ## KEY BINDINGS
 #' 
@@ -131,7 +131,7 @@ oowidgets::widget ::paul::notebook {
     method tabClose {w} {
         set child [$w select]
         set answer [tk_messageBox -title "Question!" -message "Really close tab [$w tab $child -text] ?" -type yesno -icon question]
-        if { $answer } {
+        if { $answer eq "yes" } {
             $w forget $child
             destroy $child
             if {[my cget -closecmd] ne ""} {
@@ -171,9 +171,7 @@ oowidgets::widget ::paul::notebook {
     }
     unexport doTabRename
     method tabMove {dir w} {
-        #puts move$dir
         set idx [lsearch [$nb tabs] [$nb select]]
-        #puts $idx
         set current [$nb select]
         if {$dir eq "left"} {
             if {$idx > 0} {
@@ -191,7 +189,7 @@ oowidgets::widget ::paul::notebook {
         # how to break automatic switch??
         after 100 [list $nb select $current]
     }
-    unexport doTabRename
+    unexport tabMove
 }
 
 
@@ -238,7 +236,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp notebook $argv0]} 
         puts "\n    -------------------------------------"
         puts "     The paul::notebook class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::notebook class provides an extended notebook widget"
         puts "                   with improved tab handling."
