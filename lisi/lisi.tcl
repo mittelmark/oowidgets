@@ -99,7 +99,7 @@ proc ::lisi::help {app argv} {
     puts "  See https://github.com/mittelmark/oowidgets\n"
     usage $app
 }
-proc ::lisi::exit {} {
+proc ::lisi::save_and_exit {} {
     variable ini
     global ie
     set lastfiles [$ie text file_recent]
@@ -114,8 +114,8 @@ proc ::lisi::exit {} {
 proc ::lisi::gui {args} { 
     global ie
     variable lastfiles
-    set app [::paul::basegui new -style clam -onexit ::lisi::exit]
-    $app fontSizeBind ;# for Ctrl-plus / Ctrl-minus for fontsize"
+    set app [::paul::basegui new -style clam -onexit ::lisi::save_and_exit]
+    $app fontSizeBind ;# for Ctrl-plus / Ctrl-minus for fontsize
     array set opts [list -commandline "dot -Tpng %i -o %o" -filename ""]
     array set opts $args
     set f [$app getFrame]
@@ -175,7 +175,6 @@ proc ::lisi::gui_help {{topic ""}} {
     }
 }
 proc ::lisi::main {argv} {
-    variable defaults
     if {[llength $argv] == 0} {
         gui
         return
@@ -186,7 +185,7 @@ proc ::lisi::main {argv} {
     }
     set filename [lindex $argv 0]
     if {![file exists $filename]} {
-        puts "Error: File '$filename' does not exists!"
+        puts "Error: File '$filename' does not exist!"
         usage $::argv0
     }
     set optfile [file rootname $filename].opt

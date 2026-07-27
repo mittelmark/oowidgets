@@ -119,7 +119,7 @@ directed graphs. The usual command line for a graphviz dot file is:
 
      dot -Tpng %i -o%o
 
-where _%i_ stands for the current input file and ~%o~ for the output file. You
+where _%i_ stands for the current input file and _%o_ for the output file. You
 have to enter this line into the _ttk::entry_ field on top. At the bottom you can
 enter  some code for the graph you would  like to render as an image.  Here an
 example:

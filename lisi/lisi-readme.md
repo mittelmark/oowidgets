@@ -12,7 +12,7 @@ lisi INPUT-FILENAME ?CMD-LINE?
 
 Copy the file `lisi.tcl` as `lisi` to a folder belonging to your PATH variable
 and make the file `lisi`  executable using `chmod`. You need to have installed
-the packages `oowidgets` and `paul` as Tcl packages as well.
+the packages `oowidgets`, `paul` and `inifile` as Tcl packages as well.
 
 ## DESCRIPTION
 
