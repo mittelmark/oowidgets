@@ -2,17 +2,12 @@
 ## Table of Contents
 
 * __Lisi application__ 
-    - [Lisi](#Lisi) introduction
+    - [Lisi](#lisi) introduction
     - [Lisi Shortcuts](#shortcuts)
 * Filetypes
     - [GraphViz](#graphviz) graphics
     - [PlantUML](#plantuml) graphics
     - [GO Game](#gogame) board graphics
-
-![](test.png) some text ![](test.png)
-
-
-![](dummy.png)
 
 <a name="lisi"></a>
 ## Lisi - graphics made easy 
@@ -49,7 +44,7 @@ input file name without the file extension.
 Either the tools can be supported  directly or by using small wrapper  scripts
 which are required if the tool can't output  directly the PNG image format. If
 the default  output is svg I use usually  cairosvg to convert from svg to png.
-In simple cases for two required commands these commands can be conbined using
+In simple cases for two required commands these commands can be combined using
 a single(!) ampersand. See pikchr or abcm2ps for an example:
 
 
@@ -101,6 +96,16 @@ Back to [Table of Contents](#toc).
 ## Lisi Shortcuts
 
 Here are the application shortcuts:
+
+* **Ctrl+N** - New file
+* **Ctrl+O** - Open file
+* **Ctrl+S** - Save file
+* **Ctrl+Shift+S** - Save as
+* **Ctrl+Plus** - Increase font size
+* **Ctrl+Minus** - Decrease font size
+* **Alt+E** - Edit menu
+* **Alt+T** - Templates menu
+* **Alt+H** - Help menu
 
 Back to [Table of Contents](#toc).
 
@@ -162,4 +167,3 @@ inside of our _ttk::label_ widget. The command would then look like this:
       --width 500 --move-numbers=1
 
 Back to [Table of Contents](#toc).
-

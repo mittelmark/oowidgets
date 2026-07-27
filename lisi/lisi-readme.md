@@ -35,7 +35,7 @@ input file name without the file extension.
 Either the tools can be supported  directly or by using small wrapper  scripts
 which are required if the tool can't output  directly the PNG image format. If
 the default  output is svg I use usually  cairosvg to convert from svg to png.
-In simple cases for two required commands these commands can be conbined using
+In simple cases for two required commands these commands can be combined using
 a single(!) ampersand. See pikchr or abcm2ps for an example:
 
 - Diagram tools:
@@ -64,7 +64,7 @@ Some tools  can't  directly  provide  png files or are using even  webservices
 where the png file must be  downloaded  locally.  Here are some  examples  for
 wrapper    scripts.    
 
-Let's start with a command line application  which can oynl produce svg files.
+Let's start with a command line application  which can only produce svg files.
 We need to call a second application, called cairosvg to convert the svg file into
 a png file which is then displayed below of the editor window:
 
@@ -74,7 +74,7 @@ a png file which is then displayed below of the editor window:
 if [ -z $2 ]; then
     echo "Usage: abc2png ABCFILE PNGFILE"
 else
-    BN=`basename .abc`
+    BN=`basename $1 .abc`
     abcm2ps -qg $1 -O x ${@:3}
     mv x001.svg ${BN}.svg
     cairosvg ${BN}.svg -o $2

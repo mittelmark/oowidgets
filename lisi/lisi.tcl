@@ -59,7 +59,7 @@ namespace eval ::lisi {
     set lastfiles [list]
     
     set sections [ini::sections $ini]
-    if {"LAST" in $sections} {
+    if {[lsearch -exact $sections "LAST"] >= 0} {
         set lastdir [file dirname [ini::value $ini LAST FILE1 [file join [pwd] test.txt]]]
         for {set i 1} {$i < 11} {incr i 1} {
             if {[ini::exists $ini LAST FILE$i]} {
@@ -165,7 +165,7 @@ proc ::lisi::gui_help {{topic ""}} {
         toplevel .help
         wm title .help "Lisi - Help"
         paul::htext .help.ht
-        .help.ht file_read [file join [file rootname ${lisi}].md]
+        .help.ht file_read [file join [file dirname ${lisi}] lisi.md]
         pack .help.ht -side top -fill both -expand true
         pack [ttk::button .help.btn -text Dismiss -command [list destroy .help]] \
               -side top -fill x -expand false -padx 20 -pady 10
