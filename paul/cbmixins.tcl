@@ -2,14 +2,14 @@
 #' ---
 #' title: paul::cb - mixin(s) for the ttk::combobox
 #' author: Detlef Groth, University of Potsdam, Germany
-#' date : 2026-07-20
+#' date: 2026-07-20
 #' ---
 #' 
 #' `include paul/header.md`
 #' 
 #' ## NAME
 #'
-#' > **paul::cbnnn** - mixins for the ttk::combobox
+#' > **paul::cb** - mixins for the ttk::combobox
 #' 
 #' > The following mixins are implemented:
 #' 
@@ -37,7 +37,7 @@ namespace eval ::paul {}
 #' <a name="cbfilter"> </a> 
 #' *pathName mixin* **cbfilter** 
 #' 
-#' > Adds the mixin *paul::cbfilter* for a *tkoo::combombox* using the Tk window id _pathName_.
+#' > Adds the mixin *paul::cbfilter* for a *tkoo::combobox* using the Tk window id _pathName_.
 #'
 #' > This mixin filters the given values for the listbox by the already entered text and only
 #'   displays matching entries.
@@ -112,13 +112,13 @@ catch { rename ::paul::cbfilter {} }
 #' <a name="cbhistory"> </a> 
 #' *pathName mixin* **cbhistory** ?-option value ...?
 #' 
-#' > Adds the mixin *paul::cbhistory* for a *tkoo::combombox* using the Tk window id _pathName_.
+#' > Adds the mixin *paul::cbhistory* for a *tkoo::combobox* using the Tk window id _pathName_.
 #'
-#' > This mixin allows the user to add the currently edited item in the entry filed by pressing Ctrl-Enter.
+#' > This mixin allows the user to add the currently edited item in the entry field by pressing Ctrl-Enter.
 #' 
-#' > THe following options are supported:
+#' > The following options are supported:
 #' 
-#' > - _-sort BOOLEAN_ - should the entries in the listbox beeing sorted, default: false
+#' > - _-sort BOOLEAN_ - should the entries in the listbox being sorted, default: false
 #'   - _-historykey STRING_ - the key combination to add new entries, default: Control-Enter
 #'
 #' > Example:
@@ -196,12 +196,12 @@ catch { rename ::paul::cbhistory {} }
 #' ## <a name='authors'></a> AUTHOR
 #'
 #' The **paul::cb** mixin(s) were written by Detlef Groth, University of Potsdam, Germany.
-#' Much of the code was taken from the [Tclers Wiki](https://wiki.tcl-lang.org/) and made usuable in real applications
+#' Much of the code was taken from the [Tclers Wiki](https://wiki.tcl-lang.org/) and made usable in real applications
 #' by myself by reorganizing the code and fixing possible issues.
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2018-2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
+#' Copyright (c) 2018-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE 
 #'
@@ -238,7 +238,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp cbmixins $argv0]} 
         puts "\n    -------------------------------------"
         puts "     The paul::combobox widget for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2021-2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
+        puts "Copyright (c) 2021-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::combobox widget provides a ttk::combobox"
         puts "with a dropdown filter list."

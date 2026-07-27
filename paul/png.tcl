@@ -70,7 +70,7 @@ namespace eval PNG {
     }
     proc size {filename} {
         if {![file exists $filename]} {
-            error "Error: File $filename does not exists!"
+            error "Error: File $filename does not exist!"
         }
         if {[file size $filename] < 33} {
             error "File $filename not large enough to contain PNG header"

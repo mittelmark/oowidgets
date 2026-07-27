@@ -28,7 +28,7 @@
     <div class="document-header">
 <h1 class="title">paul::tx - mixins for the tk::text widget</h1>
 <h2 class="author">Detlef Groth, Schwielowsee, Germany</h2>
-<h2 class="date">2026-07-22</h2>
+<h2 class="date">2026-07-27</h2>
     </div>
 
 <p><center>
@@ -55,6 +55,7 @@
 
 <ul>
 <li><a href="#txautorep">paul::txautorep</a> - abbreviation tool for text widgets</li>
+<li><a href="#txblocksel">paul::txblocksel</a> - block selection for text widgets</li>
 <li><a href="#txfileproc">paul::txfileproc</a> - file-save, file-new, file-open etc procedures for the text widget</li>
 <li><a href="#txhighlight">paul::txhighlight</a> - syntax highlighting for text widgets</li>
 <li><a href="#txindent">paul::txindent</a> - automatic indentation for text widgets</li>
@@ -92,14 +93,10 @@ foreach col [list A B C] {
 }
 $txt insert end &quot;  * item 1\n  * item 2 (press return here)&quot;
 oo::objdefine $txt mixin paul::txindent paul::txfileproc
-$txt indent
+$txt txindent
 $txt txfileproc 
 $txt file_open
 pack $txt -side top -fill both -expand yes</code></pre>
-
-<pre class='code'><code class='tclerr'>bad option &quot;indent&quot;: must be bbox, cget, compare, configure, count, debug, delete, dlineinfo, dump, edit, get, image, index, insert, mark, peer, pendingsync, replace, scan, search, see, sync, tag, window, xview, or yview
-    while executing
-&quot;$txt indent&quot;</code></pre>
 
 <h2><a name='mixins'></a> MIXINS</h2>
 
@@ -107,7 +104,7 @@ pack $txt -side top -fill both -expand yes</code></pre>
 
 <blockquote>
 <p>Adds abbreviation support to an existing <em>tkoo::text</em> widget, which is a wrapper for the <em>tk::text</em> widget using the Tk window id <em>pathName</em> .
-The widget indents every new line based on the initial indention of the previous line.
+The widget replaces abbreviations typed by the user with their expanded forms based on a configurable mapping.
 Based on code in the Wiki page https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.</p>
 
 <p>Example:</p>
@@ -126,7 +123,7 @@ pack $txt -side top -fill both -expand yes</code></pre>
 </blockquote>
 
 <p><a name="txblocksel"> </a>
-<em>pathName mixin</em> <strong>txblocksel</strong> <em>?-option value ...?</em></p>
+<a name="txblocksel"></a><strong>paul::txblocksel</strong> -  <em>oo::objdefine pathName mixin paul::txblocksel</em></p>
 
 <blockquote>
 <p>Creates and configures the mixin <em>paul::txblocksel</em> for an text editor 
@@ -154,7 +151,7 @@ pack $txt -side top -fill both -expand yes</code></pre>
 <pre class='code'><code class='tclcode'># demo: txblocksel
 catch { destroy .txt}
 set txt [tkoo::text .txt -background salmon]
-$txt mixin ::paul::txblocksel
+oo::objdefine $txt mixin ::paul::txblocksel
 .txt insert end &quot;\nHint:\n\n* Press Ctrl-Button-1 and then, by holding move the mouse\n&quot;
 .txt insert end &quot;to the bottom right.\n* For cut, copy and paste use Control-X, Control-C and Control-v.\n&quot;
 .txt insert end &quot;Please note the uppercase X and C and the lowercase v!\n&quot;
@@ -225,8 +222,8 @@ pack $txt -side top -fill both -expand yes</code></pre>
 </li></ul>
 
 <blockquote>
-<p>Creates a new emtpy file. If the current file was modified the 
-  uuser is asked to save the file before loading a new file.</p>
+<p>Creates a new empty file. If the current file was modified the 
+  user is asked to save the file before loading a new file.</p>
 </blockquote>
 
 <ul>
@@ -283,7 +280,7 @@ pack $txt -side top -fill both -expand yes</code></pre>
 menu a File menu entry cascade of a Tk application</p>
 </blockquote>
 
-<p><a name="txhighlight"><strong>paul::txhighlight</strong></a> -  <em>oo::objdefine pathName mixin paul::txhighlight</em></p>
+<p><a name="txhighlight"></a><strong>paul::txhighlight</strong> -  <em>oo::objdefine pathName mixin paul::txhighlight</em></p>
 
 <p>Adds methods to to use syntax highlight using the Tk window id <em>pathName</em> and 
 the given <em>options</em>. The widgets supports text highlighting for different file
@@ -321,15 +318,18 @@ after 2000
 .top insert end &quot;select * from temp limit 10;\n -- a comment in SQL\ndrop table temp;\n&quot;
 .top mode sql</code></pre>
 
-<p><strong>Methods</strong>
-- <em>cmdName</em> - <strong>txhighlight</strong> <em>?args?</em></p>
+<p><strong>Methods</strong></p>
+
+<ul>
+<li><em>cmdName</em> - <strong>txhighlight</strong> <em>?args?</em> 
+</li></ul>
 
 <blockquote>
 <p>Initialize the txhighlight mixin with the given arguments the following arguments are supported:</p>
 
 <ul>
 <li><em>-mode</em> - the highlight mode, can be sql, md (Markdown), py (Python) etc</li>
-<li><em>-highlightcommand</em>  <em>proc</em> - a possible command to be used for hilighting, default: empty string, i.e. none</li>
+<li><em>-highlightcommand</em>  <em>proc</em> - a possible command to be used for highlighting, default: empty string, i.e. none</li>
 <li><em>-highlights</em> <em>list</em> - a nested list with highlights first element file type, second tag, third regular expression
 </li></ul>
 
@@ -347,7 +347,7 @@ after 2000
 </li></ul>
 
 <blockquote>
-<p>Sets th current highlighting mode, usually based on afile extension like 'md', 'sql', 'tcl' etc.
+<p>Sets the current highlighting mode, usually based on a file extension like 'md', 'sql', 'tcl' etc.
   and updates the highlighting.</p>
 </blockquote>
 
@@ -437,7 +437,7 @@ bind $txt &lt;KeyRelease&gt; +[list puts &quot;now pressed %K&quot;]</code></pre
 <ul>
 <li><em>-redokey</em> <em>sequence</em> - the key sequence to redo an operation, default: <em>Control-y</em></li>
 <li><em>-popupkey</em> <em>sequence</em> - the key sequence to open the popup, usually right mouse click, so default: <em>Button-3</em></li>
-<li><em>-toolcommand</em>  <em>procname</em> - the name of a procedure which is called when the tool command is exectued, default emtpy string, none
+<li><em>-toolcommand</em>  <em>procname</em> - the name of a procedure which is called when the tool command is executed, default empty string, none
 </li></ul>
 
 <p>The following public method is available:</p>
@@ -476,7 +476,7 @@ bind $tvp &lt;Enter&gt; { focus -force .tvp }</code></pre>
 
 <p>The text widget then text insertion by using the files in a given folder
   as text snippets, files can be as well placed within subdirectories of this
-  main folder creating additional sub menues.
+  main folder creating additional submenus.
   see below for an example.</p>
 
 <p>The following options are available:</p>
@@ -495,8 +495,8 @@ pressed should popup the template menu within the text widget
 <li><em>getTemplateMenu</em> - returns the path to the template menu, this can be used to
 embed the menu into a sub menu of the main menu bar</li>
 <li><em>templateInsert</em> <em>filename</em> - inserts the given filename at the current
-cursor position, this function is usually called via the appropiate menu entry</li>
-<li><em>templateMenu</em> - show the popup menu, per default the Ctrl-Button-3 key is bound to display the popop</li>
+cursor position, this function is usually called via the appropriate menu entry</li>
+<li><em>templateMenu</em> - show the popup menu, per default the Ctrl-Button-3 key is bound to display the popup</li>
 <li><em>templateMenuRefresh</em> - refreshes the menu, useful if you add or remove
 files with your template directory
 </li></ul>
@@ -525,7 +525,7 @@ Based on code in the Wiki page https://wiki.tcl-lang.org/page/Entering+Unicode+c
 
 <pre class='code'><code class='tclcode'>package require paul
 set txt [tkoo::text .txtu -background grey80 -font &quot;Courier 18&quot;]
-$txt insert  end &quot;Press Ctrl-Shift-u and then therafter 4 numbers like 2602\n\n&quot;
+$txt insert  end &quot;Press Ctrl-Shift-u and then thereafter 4 numbers like 2602\n\n&quot;
 oo::objdefine $txt mixin paul::txunicode
 $txt unicode Control-Key-U
 pack $txt -side top -fill both -expand yes</code></pre>
@@ -542,7 +542,7 @@ pack $txt -side top -fill both -expand yes</code></pre>
 
 <p>The <strong>paul::tx</strong> mixins were assembled together by Detlef Groth, University of Potsdam, Germany.
 A lot of code was taken from the <a href="https://wiki.tcl-lang.org/">Tclers Wiki</a>
-and made usuable in real applications
+and made usable in real applications
 by myself by reorganizing the code and fixing possible issues.</p>
 
 <h2><a name='copyright'></a>COPYRIGHT</h2>

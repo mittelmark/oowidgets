@@ -1,7 +1,7 @@
 #' ---
 #' title: paul::dlabel - label with dynamic font size
 #' author: Detlef Groth, Schwielowsee, Germany
-#' date : 2026-07-20
+#' date: 2026-07-20
 #' ---
 #' 
 #' `include paul/header.md`
@@ -114,11 +114,11 @@ oowidgets::widget  ::paul::Dlabel {
 #'
 #' ## <a name='authors'></a> AUTHOR
 #'
-#' The **paul::statusbar** widget was written by Detlef Groth, Schwielowsee, Germany.
+#' The **paul::dlabel** widget was written by Detlef Groth, Schwielowsee, Germany.
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2021-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
+#' Copyright (c) 2021-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE 
 #'
@@ -150,7 +150,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp dlabel $argv0]} {
         puts "\n    -------------------------------------"
         puts "     The paul::dlabel class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::dlabel class provides a label widget which resizes dynamically"
         puts "                   the font size based on the available space."
@@ -163,8 +163,8 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp dlabel $argv0]} {
         puts "        --license : printing the license to the terminal"
         puts "        --man     : printing the man page in pandoc markdown to the terminal"
         puts "\n\n      Hint: You can read the documentation like this:\n"
-        puts "         tclsh paul/basegui.tcl  --man | pandoc -f Markdown -t plain | less"
-        puts "         tclsh paul/basegui.tcl  --man | pandoc -f Markdown -t html | w3m -T text/html -"
+        puts "         tclsh paul/dlabel.tcl  --man | pandoc -f Markdown -t plain | less"
+        puts "         tclsh paul/dlabel.tcl  --man | pandoc -f Markdown -t html | w3m -T text/html -"
         puts ""
     }
 }

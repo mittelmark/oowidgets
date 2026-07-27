@@ -67,14 +67,12 @@ oo::class create ::paul::history {
     variable index -1
     variable history
     variable options
-    variable index
     constructor {args} {
         array set options [list -home ""]
         #puts $args
         array set options $args
         set history [list]
         set index -1
-        set history [list]
     }
     #' 
     #' ## <a name='commands'> </a>METHODS
@@ -140,27 +138,27 @@ oo::class create ::paul::history {
     }
     #' *cmd* **cget** *option*
     #' 
-    #' > Retrieves the given option value for the shistory type. Curently only the *-home* 
-    #'   option is available for *cget*.
-    #'
+#' > Retrieves the given option value for the history type. Currently only the *-home* 
+#'   option is available for *cget*.
+#'
     method cget {option} {
         if {[info exists options($option)]} {
             return $options($option)
         } else {
-            error "Error: option $option does not exists. Available options are [join ærray names options ,]"
+            error "Error: option $option does not exist. Available options are [join [array names options] ,]"
         }
     }
     #' *cmd* **configure** *option value ?option value ...?*
     #' 
-    #' > Configures the given option for the shistory type. 
-    #' Curently only the *-home* option is available for *configure*.
-    #'
+#' > Configures the given option for the history type. 
+#' Currently only the *-home* option is available for *configure*.
+#'
     method configure {args} {
         foreach {option value} {*}$args {
             if {[info exists options($option)]} {
                 set options($option) $value
             } else {
-                error "Error: option $option does not exists. Available options are [join ærray names options ,]"
+                error "Error: option $option does not exist. Available options are [join [array names options] ,]"
             }
         }
     }
@@ -182,7 +180,7 @@ oo::class create ::paul::history {
     }
     #' *cmd* **forward** 
     #' 
-    #' > Gos one step forward in history and returns the value there.
+    #' > Goes one step forward in history and returns the value there.
     #'
     method forward {} {
         # to check if possible
@@ -270,11 +268,11 @@ oo::class create ::paul::history {
 #'
 #' ## <a name='author'> </a>AUTHOR
 #'
-#' The **paul::history** class was written Detlef Groth, University of Potsdam, Germany.
+#' The **paul::history** class was written by Detlef Groth, University of Potsdam, Germany.
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2018-2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
+#' Copyright (c) 2018-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE 
 #'
@@ -311,7 +309,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp history $argv0]} {
         puts "\n    -------------------------------------"
         puts "     The paul::history class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2021-2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
+        puts "Copyright (c) 2021-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::history class provides a data structure to manage"
         puts "history entries."
@@ -328,45 +326,4 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp history $argv0]} {
         puts "         tclsh [info script]  --man | pandoc -f Markdown -t html | w3m -T text/html -"
         puts ""
     }
-}
-return
-if {[info exists argv0] && $argv0 eq [info script] && [regexp {shistory} $argv0]} {
-    set dpath dgtools
-    set pfile [file rootname [file tail [info script]]]
-    package require dgtools::dgtutils
-    if {[llength $argv] == 1 && [lindex $argv 0] eq "--version"} {    
-        puts [dgtools::getVersion [info script]]
-    } elseif {[llength $argv] == 1 && [lindex $argv 0] eq "--test"} {
-    } elseif {[llength $argv] == 1 && ([lindex $argv 0] eq "--license" || [lindex $argv 0] eq "--man" || [lindex $argv 0] eq "--html" || [lindex $argv 0] eq "--markdown")} {
-        dgtools::manual [lindex $argv 0] [info script]
-    } elseif {[llength $argv] == 1 && [lindex $argv 0] eq "--install"} {
-        dgtools::install [info script]
-    } else {
-        puts "\n    -------------------------------------"
-        puts "     The dgtools::[file rootname [file tail [info script]]] package for Tcl"
-        puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-20  Dr. Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
-        puts "License: MIT - License see manual page"
-        puts "\nThe dgtools::[file rootname [file tail [info script]]] package provides a list with text entries which can used as" 
-        puts "history data structure for programmers of the Tcl/Tk Programming language"
-        puts ""
-        puts "Usage: [info nameofexe] [info script] option\n"
-        puts "    Valid options are:\n"
-        puts "        --help    : printing out this help page"
-        puts "        --test    : running some test code"
-        puts "        --license : printing the license to the terminal"
-        puts "        --install : install shistory as Tcl module"        
-        puts "        --man     : printing the man page in pandoc markdown to the terminal"
-        puts "        --markdown: printing the man page in simple markdown to the terminal"
-        puts "        --html    : printing the man page in html code to the terminal"
-        puts "                    if the Markdown package from tcllib is available"
-        puts "        --version : printing the package version to the terminal"        
-        puts ""
-        puts "    The --man option can be used to generate the documentation pages as well with"
-        puts "    a command like: "
-        puts ""
-        puts "    tclsh [file tail [info script]] --man | pandoc -t html -s > temp.html\n"
-        
-    }
-
 }
