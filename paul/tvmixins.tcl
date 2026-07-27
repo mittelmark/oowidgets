@@ -32,7 +32,7 @@
 #' ```{tcl eval=false}
 #' package require paul
 #' set tv [tkoo::treeview pathName ?option value ...?
-#' $tv mixin mixiname ?-option value ... mixinname -option value ...?
+#' $tv mixin mixname ?-option value ...? mixinname -option value ...?
 #' pack $tv
 #' ```
 #' 
@@ -88,7 +88,7 @@
 #' 
 #' > Creates and configures the mixin *paul::tvband* for a *tkoo::treeview* using the Tk window id _pathName_ and the given *options*. 
 #'
-#' > Please note that this adaptor might have performace issues and that the 
+#' > Please note that this adaptor might have performance issues and that the 
 #' *ttk::treeview* widget of Tk 8.7 / 9.0
 #' probably will have a configure option *-striped* and *-stripedbackgroundcolor* which can replace this adaptor.
 #'
@@ -110,6 +110,7 @@
 #' }
 #' pack $tvband -side top -fill both -expand yes
 #' ```
+#'
 
 # widget adaptor which does a banding of the ttk::treeview 
 # widget automatically after each insert command
@@ -172,25 +173,23 @@ catch { rename ::paul::tvband {} }
 #' *pathName mixin* **paul::tvedit** *?-option value ...?*
 #' 
 #' > Creates and configures the mixin *paul::tvedit* for a *tkoo::treeview* widget using the Tk window id _pathName_ and the given *options*. 
-#' This widget adaptor allows to do in place edits of the text within the ttk::treeview widget. The code is largly based on the wiki code in [Inplace edit in ttk::treeview](https://wiki.tcl-lang.org/page/Inplace+edit+in+ttk%3A%3Atreeview). Note: Currently only tabular, non hierarchical *ttk::treeview* widget's can be edited.
-#'
-#' > The following optiosn are available:
+#' This widget adaptor allows to do in place edits of the text within the ttk::treeview widget. The code is largely based on the wiki code in [Inplace edit in ttk::treeview](https://wiki.tcl-lang.org/page/Inplace+edit+in+ttk%3A%3Atreeview). Note: Currently only tabular, non hierarchical *ttk::treeview* widget's can be edited.
 #'
 #' > The following options are available:
 #'
-#' > - *-edittypes* *list*  - list of key values pairs where the key is the colummn name and 
-#'       the values are pssible data types or lists of available values. The following data types are available
+#' > - *-edittypes* *list*  - list of key values pairs where the key is the column name and 
+#'       the values are possible data types or lists of available values. The following data types are available
 #'    1. *bool* provides a boolean value selection of true and false using a check box
 #'    1. *int* a integer range of values must be given as: *int [list start end]*
 #'    1. *list* list of possible values must be given with the values such as: *list [list A B C D E]*
-#'    1. the default if no type is provided for a column name is a text entry with free text edition available
+#'    1. the default if no type is provided for a column name is a text entry with free text editing available
 #' 
 #' > - *-editdefault* *type* the default edit is a entry text field, if you set this to an empty string only columns listed in the *-edittypes* options can be edited.
 #' 
 #' > - *-editendcmd* *commandName* the command to be executed after the value was changed. 
 #'     The widget path, the data type, the row id, the old and the new value are added as command arguments. This method can be used to validate the input as well and to perform some actions after the entry was edited.
 #' 
-#' > The widget provides the follwing events:
+#' > The widget provides the following events:
 #' 
 #' > - <<*TreeviewEditEnd*\>> which is fired if a entry in the *ttk::treeview* widget
 #'     is changed.  The following event symbols are available: *%d* a list of the row index and the column name which was changed, *%W* (widget).
@@ -274,12 +273,12 @@ catch { rename ::paul::tvedit {} }
                 }
             } else {
                 if {[my cget -editdefault] eq "entry"} {
-                    $win _inplaceEntry $win {*}$d
+                    my _inplaceEntry $win {*}$d
                 }
             }
-        } elseif {[lindex $d 0]=="list"} {
+        } elseif {[lindex $d 0] eq "list"} {
             # did not work yet
-            $win _inplaceEntryButton $win {*}$d [list set %$v "tree: $win, column,item=$d"]
+            my _inplaceEntryButton $win {*}$d [list set %$v "tree: $win, column,item=$d"]
         }
     }
     # check, if focus has changed
@@ -485,13 +484,12 @@ catch { rename ::paul::tvfilebrowser {} }
         $win heading Modified -text Modified -anchor w
         $win column Name -width 60 
         $win column Size -width 40
-        $win column Size -width 40
         $win column #0 -width 35 -anchor w -stretch false
         bind $win <Double-1> [mymethod fbOnClick %W %x %y]
         bind $win <Return> [mymethod fbReturn %W]
         bind $win <Key-BackSpace> [mymethod browseDir ..]
         $win tag configure hilight -foreground blue
-        set LastKeyTime [clock seconds]
+        set lastKeyTime [clock seconds]
         my browseDir [my cget -directory]
         my configure {*}$args
     }
@@ -571,14 +569,14 @@ catch { rename ::paul::tvfilebrowser {} }
 #'
 #' > - *-filename fileName* - the fileName for which the mixin displays the outline, default empty string.
 #' - *-browsecmd cmdName* - command to be executed if the users double clicks on a row item or presses the Return key. 
-#'    The widgets *pathName*, the current configured filename and the attached line numberrow index are 
+#'    The widgets *pathName*, the current configured filename and the attached line number, row index are 
 #'    appended to the *cmdName* as arguments, default to empty string.
 #' - *-level1image imgName* - image(s) to be displayed for the first level entries, can be a single or a list of two images, default are standard folder icons, closed and opened.
-#' - *-level2image imgName* - images(s) to be displayed for the first level entries, can be a single or a list of two images, default is standard folder icons, closed and opened.
+#' - *-level2image imgName* - image(s) to be displayed for the first level entries, can be a single or a list of two images, default is standard folder icons, closed and opened.
 #' 
 #' > The following method(s) is(are) available:
 #' 
-#' > - *outlineUpdate fileName* - update the outline with the given filename *paul::tvoutliner* widget.
+#' > - *outlineUpdate fileName* - update the outline with the given filename for the *paul::tvoutliner* widget.
 #' 
 #' > Example:
 #'
@@ -619,7 +617,7 @@ catch { rename ::paul::tvoutliner {} }
         bind $win <Double-1> [mymethod fbOnClick %W %x %y]
         bind $win <Return> [mymethod fbReturn %W]
         $win tag configure hilight -foreground blue
-        set LastKeyTime [clock seconds]
+        set lastKeyTime [clock seconds]
         my configure {*}$args
         if {[my cget -filename] ne ""} {
             my loadOutline [my cget -filename]
@@ -722,10 +720,10 @@ catch { rename ::paul::tvksearch {} }
         ## should be only called once
     }
     method SetSelection {index} {
-        my focus [lindex [my children {}] $index]
-        my selection set  [lindex [my children {}] $index]
+        $win focus [lindex [$win children {}] $index]
+        $win selection set  [lindex [$win children {}] $index]
         focus -force $win
-        my see [lindex [my selection] 0]
+        $win see [lindex [$win selection] 0]
     }
     method ListMatch {key} {
         if [regexp {[-A-Za-z0-9]} $key] {
@@ -738,7 +736,7 @@ catch { rename ::paul::tvksearch {} }
 
             set n 0
             foreach i [$win children {}] {
-                set name [lindex [$win item $i -value] 0]
+                set name [lindex [$win item $i -values] 0]
                 if [string match $ActualKey* $name] {
                     $win selection remove [$win selection]
                     $win focus $i 
@@ -770,7 +768,7 @@ catch { rename ::paul::tvksearch {} }
 #'     The values are given as a list of key-value pairs where the key is 
 #'     the column name. In addition to the standard *lsort* options as well 
 #'     the option *directory* can be given if the widget contains results of a 
-#'     directory listening with filenames and directory names. 
+#'     directory listing with filenames and directory names. 
 #'     In this case the directories are always sorted above the filenames.
 #' 
 #' > The following methods are available which should be used usually on internally:
@@ -900,8 +898,8 @@ catch { rename ::paul::tvsortable {} }
         }
         if {$hasDir && ($stype eq "real" || $stype eq "integer")} {
             set l  [lmap x $l { list [regsub -all {[^0-9\.]} [lindex $x 0] "0"] [lindex $x 1] [lindex $x 2] }]
-        } elseif {$stype eq "real" && $stype eq "integer"} {
-            set l  [lmap x $l { list [regsub -all {[^0-9]} [lindex $x 0] ""] [lindex $x 1] }]
+        } elseif {$stype eq "real" || $stype eq "integer"} {
+            set l  [lmap x $l { list [regsub -all {[^0-9\.]} [lindex $x 0] ""] [lindex $x 1] }]
         }
         #set idx [lsort -$stype -indices -index 0 $dir $l]
         if {$stype eq "directory"} {
@@ -921,7 +919,7 @@ catch { rename ::paul::tvsortable {} }
         foreach ccol [$win cget -columns] {
             incr idx
             set img ::paul::arrowBlank
-            if {$ccol == $col} {
+            if {$ccol eq $col} {
                 set img ::paul::arrow($direction)
             }
             $win heading $idx -image $img
@@ -1101,7 +1099,7 @@ catch { rename ::paul::tvtree {} }
 #' ## <a name='authors'></a> AUTHOR
 #'
 #' The **paul::tv** mixins were written by Detlef Groth, University of Potsdam, Germany.
-#' A lot of code was taken from the [Tclers Wiki]() and made usuable in real applications
+#' A lot of code was taken from the [Tclers Wiki](https://wiki.tcl-lang.org) and made usable in real applications
 #' by myself by reorganizing the code and fixing possible issues.
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
@@ -1145,8 +1143,8 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp tvmixins $argv0]} 
         puts "    -------------------------------------\n"
         puts "Copyright (c) 2021-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
-        puts "\nThe paul::txmixins class provides widget"
-        puts "                   mixins to be added to the default tk::text widget."
+        puts "\nThe paul::tvmixins class provides widget"
+        puts "                   mixins to be added to the default ttk::treeview widget."
         puts ""
         puts "Usage: [info nameofexe] [info script] option\n"
         puts "    Valid options are:\n"

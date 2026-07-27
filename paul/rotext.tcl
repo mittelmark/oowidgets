@@ -28,8 +28,8 @@
 #' 
 #' <a name="rotext"></a>**paul::rotext** *pathName*
 #' 
-#' Creates a `tk::text` widget which is readonly, text can be only inserted and deleted using the `ins` and `del` methods but not the
-#' using 'insert' or 'delete' and as well not with the users keybord.
+#' Creates a `tk::text` widget which is readonly, text can be only inserted and deleted using the `ins` and `del` methods
+#' but not using 'insert' or 'delete' methods, nor via the user's keyboard.
 #'
 #' ## OPTIONS
 #' 

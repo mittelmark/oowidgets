@@ -9,7 +9,7 @@
 #' 
 #' ## NAME
 #'
-#' **paul::labentry** - labendtry widget for Tk applications based on a ttk::label and a ttk::entryr widget.
+#' **paul::labentry** - labentry widget for Tk applications based on a ttk::label and a ttk::entry widget.
 #' This is a proof of principle example widget, kept as easy as possible.
 #'
 #' ## <a name='toc'></a>Table of Contents
@@ -41,10 +41,10 @@
 #'
 #' ## <a name='description'></a>DESCRIPTION
 #' 
-#' **paul::labentry** - is a composite widget consisiting of a ttk::label and a ttk::entry.
+#' **paul::labentry** - is a composite widget consisting of a ttk::label and a ttk::entry.
 #' It should serve as an illustration for a simple composite widget based on two widgets packed
-#' into a ttk::frame. It as well illustrated create new configure options, here --labeltext.
-#' which are delegated to one of the widgets and adding subwidget commands, here _label_ abd _entry_.
+#' into a ttk::frame. It as well illustrates how to create new configure options, here --labeltext,
+#' which are delegated to one of the widgets, as well as adding subwidget commands, here _label_ and _entry_.
 #' One of  the widgets is the main widget where all methods are delegated to.
 #'
 #' ## <a name='command'></a>COMMAND
@@ -134,7 +134,7 @@ oowidgets::widget ::paul::LabEntry {
 #'
 #' - [oowidgets](../oowidgets/oowidgets.html)
 #' - [ttk::entry](https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_entry.htm)
-#' - [ttk::label](https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_entry.htm)
+#' - [ttk::label](https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_label.htm)
 #'
 #' ## <a name='authors'></a>AUTHOR
 #'
@@ -142,7 +142,7 @@ oowidgets::widget ::paul::LabEntry {
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2019-2025  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
+#' Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE
 #'
@@ -174,10 +174,10 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp labentry $argv0]} 
         puts "\n    -------------------------------------"
         puts "     The paul::labentry class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-2025  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::labentry class provides a combined label and entry"
-        puts "                   widget usually used to label an antry widget with text on the left."
+        puts "                   widget usually used to label an entry widget with text on the left."
         puts ""
         puts "Usage: [info nameofexe] [info script] option\n"
         puts "    Valid options are:\n"

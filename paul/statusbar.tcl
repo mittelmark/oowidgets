@@ -36,13 +36,13 @@
 #' pathName configure -textvariable varname
 #' pathName configure -variable varname
 #' pathName clear 
-#' pathname progress value
+#' pathName progress value
 #' pathName set message value
 #' ```
 #'
 #' ## <a name='description'></a>DESCRIPTION
 #' 
-#' **paul::statusbar** - is a composite widget consisiting of a ttk::label and a ttk::progressbar widget. 
+#' **paul::statusbar** - is a composite widget consisting of a ttk::label and a ttk::progressbar widget. 
 #' It should be normally packaged at the bottom of an application.
 #' The text and the numerical progress value can be displayed either directly 
 #' using the widget commands or via the *-textvariable* and *-variable* options which  will be given at initialization time, 
@@ -77,8 +77,7 @@ oowidgets::widget ::paul::Statusbar {
     #' 
     #'   __-variable__ _varname_ 
     #' 
-    #'  > delegate the variable _varname_ to the ttk::progressbar. Note that the maximum value is 100. 
-    #'    So you have to calculate the
+#'  > delegate the variable _varname_ to the ttk::progressbar. Note that the maximum value is 100.
     variable pbar
     variable lab
     constructor {path args} {
@@ -92,11 +91,11 @@ oowidgets::widget ::paul::Statusbar {
     #' 
     #' ## <a name='commands'></a>WIDGET COMMANDS
     #' 
-    #' Each **paul::statusbar** widget supports its own as well via the *pathName label cmd* and *pathName progressbar cmd* syntax all the commands of its component widgets.
+    #' Each **paul::statusbar** widget supports its own, as well as via the *pathName label cmd* and *pathName progressbar cmd* syntax, all the commands of its component widgets.
     #' 
     #' *pathName* **clear** *message ?value?*
     #' 
-    #' > Removes the message from the label and sets to progressbar to zero.
+    #' > Removes the message from the label and sets the progressbar to zero.
     method clear {} {
         my set "" 0
         update idletasks
@@ -121,9 +120,9 @@ oowidgets::widget ::paul::Statusbar {
     #' 
     #' > Displays the given message and value. If the value is not given it
     #'   is set to zero.
-     method set {msg {value 0}} {
+    method set {msg {value 0}} {
         $lab configure -text $msg
-        if {$value > 0} {
+        if {$value != 0} {
             my progress $value
         }
         update idletasks
@@ -137,7 +136,7 @@ oowidgets::widget ::paul::Statusbar {
             foreach key [array names opts] {
                 if {$key in [list "-foreground" "-textvariable" "-text"]} {
                     $lab configure $key $opts($key)
-                } elseif {$key in [list "length" "-mode" "-value" "-maximum" "-variable"]} {
+                } elseif {$key in [list "-length" "-mode" "-value" "-maximum" "-variable"]} {
                     $pbar configure $key $opts($key)
                 }
             }
@@ -156,7 +155,7 @@ oowidgets::widget ::paul::Statusbar {
 #' set stb [paul::statusbar .stb]
 #' pack $stb -side top -expand false -fill x
 #' $stb progress 50
-#' $stb set Connecting....
+#' $stb set "Connecting...."
 #' after 1000
 #' $stb set "Connected, logging in..."
 #' $stb progress 50
@@ -219,7 +218,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp statusbar $argv0]}
         puts "\n    -------------------------------------"
         puts "     The paul::statusbar class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2019-2024  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2019-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::statusbar class provides a combined label and progressbar"
         puts "                   widget usually displayed at bottom of your application."
