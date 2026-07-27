@@ -22,6 +22,7 @@
 #'     brackets or braces
 #'   - [paul::txpopup](#txpopup) - text editor edit menu popup
 #'   - [paul::txtemplate](#txtemplate) - text editor file templates
+#'   - [paul::txsplittext](#txsplittext) - split text widget into two views using peer widgets
 #'   - [paul::txunicode](#txunicode) - entering Unicode characters
 #'
 #' ## <a name='synopsis'></a> SYNOPSIS
@@ -1290,6 +1291,107 @@ catch { rename ::paul::txtemplate {} }
     method templateMenuRefresh {} {
         destroy $templatemenu
         my CreateTemplateMenu
+    }
+}
+
+#' 
+#' <a name="txsplittext"> </a>
+#' *pathName mixin* **txsplittext** *?-option value ...?*
+#' 
+#' > Creates and configures the mixin *paul::txsplittext* for a text editor 
+#'   providing window splitting functionality for a *tkoo::text* object using the Tk window 
+#'   id _pathName_ and the given *options*. 
+#' 
+#' > The text widget can be split into two views using the Tk peer text widget facility.
+#'   The user can split the window vertically or horizontally by pressing
+#'   <Control-x> and thereafter either the key 2 (vertical split) or 3 (horizontal split).
+#'   Splitting can be undone by pressing <Control-x> and thereafter the key 1.
+#'   Both views show the same content and editing in one view updates the other immediately.
+#'
+#' > The following options are available:
+#'
+#' > - _-splitorientation_ _value_ - the initial orientation for splitting, 
+#'     can be either _vertical_ or _horizontal_, default: _vertical_
+#'
+#' > The following public method is available:
+#' 
+#' > - _txsplittext_ _?args?_ - initialize the split text mixin, the following arguments are supported:
+#'     - _-splitorientation_ _value_ - the initial orientation for splitting
+#'   - _splitText_ _orient_ - split the view, orient can be _vertical_, _horizontal_ or _none_ to undo splitting
+#'
+#' > Key bindings:
+#' 
+#' > - _Control-x 1_ - undo splitting (show single view)
+#'   - _Control-x 2_ - split the view vertically (side by side)
+#'   - _Control-x 3_ - split the view horizontally (top and bottom)
+#'
+#' > Example:
+#' 
+#' > 
+#' ```{.tcl eval=true}
+#' # demo: txsplittext
+#' package require paul
+#' set txt [tkoo::text .txts -background salmon -undo true]
+#' oo::objdefine $txt mixin paul::txsplittext
+#' $txt txsplittext
+#' $txt insert end "# Split Text Example\n\n"
+#' $txt insert end "This text widget can be split into two views.\n\n"
+#' $txt insert end "Try pressing:\n"
+#' $txt insert end "  * Control-x 2  for vertical split\n"
+#' $txt insert end "  * Control-x 3  for horizontal split\n"
+#' $txt insert end "  * Control-x 1  to undo splitting\n\n"
+#' $txt insert end "Both views show the same content and are synchronized.\n"
+#' foreach col [list A B C] {
+#'    $txt insert  end "\n## Section $col\n\nSome text for section $col.\n\n"
+#' }
+#' $txt configure -borderwidth 5 -relief flat
+#' pack $txt -side top -fill both -expand yes
+#' ```
+#'
+
+catch { rename ::paul::txsplittext {} }
+::oo::class create ::paul::txsplittext {
+    variable win
+    variable peer
+    variable pw
+    variable pframe
+    method txsplittext {args} {
+        set win [my widget]
+        set peer ""
+        set pw ""
+        set pframe ""
+        array set sopts [list -splitorientation vertical]
+        foreach {key val} $args {
+            set sopts($key) $val
+        }
+        set parent [winfo parent $win]
+        set fframe [ttk::frame $parent.splitfframe]
+        set pw [panedwindow $fframe.pw -opaqueresize true]
+        $pw add [winfo parent $win]
+        pack $pw -fill both -expand yes
+        bind $win <Control-x><Key-1> [mymethod splitText none]
+        bind $win <Control-x><Key-2> [mymethod splitText vertical]
+        bind $win <Control-x><Key-3> [mymethod splitText horizontal]
+    }
+    method splitText {orient} {
+        if {$orient eq "none"} {
+            if {$pw ne "" && [llength [$pw panes]] == 2} {
+                $pw forget $pframe
+                destroy $pframe
+                set peer ""
+                set pframe ""
+            }
+        } else {
+            if {$peer eq ""} {
+                set pframe [ttk::frame $pw.pframe]
+                set peer [$win peer create $pframe.text]
+            }
+            $pw configure -orient $orient
+            if {[llength [$pw panes]] == 1} {
+                $pw add $pframe
+            }
+        }
+        return -code break
     }
 }
 
