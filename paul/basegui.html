@@ -28,7 +28,7 @@
     <div class="document-header">
 <h1 class="title">paul::basegui base class for building Tk applications</h1>
 <h2 class="author">Detlef Groth, University of Potsdam, Germany</h2>
-<h2 class="date">2026-07-25</h2>
+<h2 class="date">2026-07-27</h2>
     </div>
 
 <p><center>
@@ -80,7 +80,7 @@ cmdName splash imgfile ?-delay milliseconds -message textmessage?
 cmdName status msg ?value?
 cmdName timer mode</code></pre><h2><a name='description'>DESCRIPTION</a></h2>
 
-<p>The <strong>paul::basegui</strong> application class serves as building block for writing  Tk applications. 
+<p>The <strong>paul::basegui</strong> application class serves as building block for writing Tk applications. 
 It can be used for new applications as starting point providing for instance a ready to use menubar, a mainframe,
 a statusbar and splash screen or facility to center a window on the screen.</p>
 
@@ -89,7 +89,7 @@ a statusbar and splash screen or facility to center a window on the screen.</p>
 <p><strong>paul::basegui</strong> <em>cmdName ?options?</em></p>
 
 <blockquote>
-<p>Creates and configures a new paul::basegui application  using the main Tk window id <em>.</em> and the given <em>options</em>.</p>
+<p>Creates and configures a new paul::basegui application using the main Tk window id <em>.</em> and the given <em>options</em>.</p>
 </blockquote>
 
 <h2><a name='options'>CLASS OPTIONS</a></h2>
@@ -112,7 +112,7 @@ a statusbar and splash screen or facility to center a window on the screen.</p>
 <p><strong>-toplevel</strong> <em>bool</em></p>
 
 <blockquote>
-<p>Should a new application toplevel being created, if ths is false you can just use some of these these methods metioned below within your 
+<p>Should a new application toplevel being created, if this is false you can just use some of the methods mentioned below within your 
    own application, default: true.</p>
 </blockquote>
 
@@ -128,8 +128,8 @@ The following methods are available if argument <em>-toplevel</em> was given as 
 <li><a href="#about">about</a> - display an About message box</li>
 <li><a href="#addStatusBar">addStatusBar</a> - display a statusbar at the application bottom</li>
 <li><a href="#autoscroll">autoscroll</a> - add scrollbars to widgets which autohide if not required</li>
-<li><a href="#balloon">balloon</a> - mouse hover ballon for widgets</li>
-<li><a href="#cballoon">cballoon</a> - mouse hover ballon for canvas items</li>
+<li><a href="#balloon">balloon</a> - mouse hover balloon for widgets</li>
+<li><a href="#cballoon">cballoon</a> - mouse hover balloon for canvas items</li>
 <li><a href="#center">center</a> - center a window</li>
 <li><a href="#cget">cget</a> - retrieve application options</li>
 <li><a href="#configure">configure</a> - configure application options</li>
@@ -139,7 +139,7 @@ The following methods are available if argument <em>-toplevel</em> was given as 
 <li><a href="#fontIncrease">fontIncrease</a> - globally increase all font sizes</li>
 <li><a href="#fontSizeBind">fontSizeBind</a> - bind keys for font size changes</li>
 <li><a href="#getFrame">getFrame</a> - get the main application frame</li>
-<li><a href="#getMenu">getMenu</a> - get or and insert a menu entry </li>
+<li><a href="#getMenu">getMenu</a> - get or insert a menu entry </li>
 <li><a href="#message">message</a> - display message in statusbar</li>
 <li><a href="#pngSize">pngSize</a> - width and height of a PNG image</li>
 <li><a href="#pngWrite">pngWrite</a> - write a simple PNG image</li>
@@ -154,8 +154,8 @@ The following methods are available if argument <em>-toplevel</em> was given as 
 
 <ul>
 <li><a href="#autoscroll">autoscroll</a> - add scrollbars to widgets which autohide if not required</li>
-<li><a href="#balloon">balloon</a> - mouse hover ballon for widgets</li>
-<li><a href="#cballoon">cballoon</a> - mouse hover ballon for canvas items</li>
+<li><a href="#balloon">balloon</a> - mouse hover balloon for widgets</li>
+<li><a href="#cballoon">cballoon</a> - mouse hover balloon for canvas items</li>
 <li><a href="#center">center</a> - center a window</li>
 <li><a href="#console">console</a> - display a simple Tcl console</li>
 <li><a href="#fontDecrease">fontDecrease</a> - globally decrease all font sizes</li>
@@ -188,7 +188,7 @@ If not called the statusbar will be invisible.</p>
 <blockquote>
 <p>For the widget belonging to <em>pathname</em> add horizontal and vertical scrollbars, shown only when needed.
   Please note, that the widget in <em>pathname</em> must be the only child of a <code>tk::frame</code> or a <code>ttk::frame</code> widget created already.
-   The widget <em>pathname</em> is then managed by grid, don't pack or grid the widget in <em>pathname</em> yourself. Handle it's geometry
+   The widget <em>pathname</em> is then managed by grid, don't pack or grid the widget in <em>pathname</em> yourself. Handle its geometry
   via its parent frame. See the following example:</p>
 </blockquote>
 
@@ -255,14 +255,14 @@ destroy .app</code></pre>
 <em>cmdName</em> <strong>exit</strong> <em>?ask?</em></p>
 
 <blockquote>
-<p>Exit the application, if ask is true (default), displays a conformation message.</p>
+<p>Exit the application, if ask is true (default), displays a confirmation message.</p>
 </blockquote>
 
 <p><a name="fontDecrease"> </a>
 <em>cmdName</em> <strong>fontDecrease</strong></p>
 
 <blockquote>
-<p>Decrease the font size for all widgets and menues by two pixels, usually you would 
+<p>Decrease the font size for all widgets and menus by two pixels, usually you would 
   use <em>fontSizeBind</em> to do this for instance using the Control-minus key combination.</p>
 </blockquote>
 
@@ -270,7 +270,7 @@ destroy .app</code></pre>
 <em>cmdName</em> <strong>fontIncrease</strong></p>
 
 <blockquote>
-<p>Increase the font size for all widgets and menues by two pixels, usually you would 
+<p>Increase the font size for all widgets and menus by two pixels, usually you would 
   use <em>fontSizeBind</em> to do this for instance using the Control-plus key combinations.</p>
 </blockquote>
 
@@ -295,7 +295,7 @@ destroy .app</code></pre>
 <p>Returns the menu entry belonging to the given <em>menuName</em> or creates a new cascade with this <em>menuName</em> 
   in the application menubar. 
   This function allows adding more menu points in inheriting applications or at a later point to the application.
-  At creation time or therafter additional configuration options can be given such as <em>-underline 0</em> for instance. Here an example for inserting new menu points</p>
+  At creation time or thereafter additional configuration options can be given such as <em>-underline 0</em> for instance. Here an example for inserting new menu points</p>
 </blockquote>
 
 <pre class='code'><code class='tclcode'>catch { foreach child [winfo children .] { destroy $child } }
@@ -440,7 +440,7 @@ The two modes are <em>reset</em> and <em>time</em>, the first measured time is i
 
 <h2><a name='example'>EXAMPLE</a></h2>
 
-<p>The following example demonstrates a few features for creating new standalone applications using the faciltities of 
+<p>The following example demonstrates a few features for creating new standalone applications using the facilities of 
 of the <em>paul::basegui</em> snit type. The code can be executed directly using the <em>--demo</em> commandline switch.</p>
 
 <pre class='code'><code class='tclcode'>catch { foreach child [winfo children .] { destroy $child } }
@@ -453,7 +453,7 @@ $app addStatusBar
 $app progress 10
 $app message &quot;starting ...&quot;
 after 1000
-$app status progressing... 50
+$app status &quot;progressing...&quot; 50
 after 1000
 $app status finished 100
 set f [$app getFrame]

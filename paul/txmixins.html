@@ -28,7 +28,7 @@
     <div class="document-header">
 <h1 class="title">paul::tx - mixins for the tk::text widget</h1>
 <h2 class="author">Detlef Groth, Schwielowsee, Germany</h2>
-<h2 class="date">2026-07-25</h2>
+<h2 class="date">2026-07-27</h2>
     </div>
 
 <p><center>
@@ -56,10 +56,12 @@
 <ul>
 <li><a href="#txautorep">paul::txautorep</a> - abbreviation tool for text widgets</li>
 <li><a href="#txblocksel">paul::txblocksel</a> - block selection for text widgets</li>
-<li><a href="#txfileproc">paul::txfileproc</a> - file-save, file-new, file-open etc procedures for the text widget</li>
+<li><a href="#txfileproc">paul::txfileproc</a> - file-save, file-new, file-open etc
+ procedures for the text widget</li>
 <li><a href="#txhighlight">paul::txhighlight</a> - syntax highlighting for text widgets</li>
 <li><a href="#txindent">paul::txindent</a> - automatic indentation for text widgets</li>
-<li><a href="#txmatching">paul::txmatching</a> - highlight matching parenthesis, brackets or braces</li>
+<li><a href="#txmatching">paul::txmatching</a> - highlight matching parenthesis,
+brackets or braces</li>
 <li><a href="#txpopup">paul::txpopup</a> - text editor edit menu popup</li>
 <li><a href="#txtemplate">paul::txtemplate</a> - text editor file templates</li>
 <li><a href="#txunicode">paul::txunicode</a> - entering Unicode characters</li></ul>
@@ -100,12 +102,15 @@ pack $txt -side top -fill both -expand yes</code></pre>
 
 <h2><a name='mixins'></a> MIXINS</h2>
 
-<p><a name="txautorep"></a><strong>paul::txautorep</strong> -  <em>oo::objdefine pathName mixin paul::txautorep</em></p>
+<p><a name="txautorep"></a><strong>paul::txautorep</strong> -  <em>oo::objdefine pathName
+  mixin paul::txautorep</em></p>
 
 <blockquote>
-<p>Adds abbreviation support to an existing <em>tkoo::text</em> widget, which is a wrapper for the <em>tk::text</em> widget using the Tk window id <em>pathName</em> .
-The widget replaces abbreviations typed by the user with their expanded forms based on a configurable mapping.
-Based on code in the Wiki page https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.</p>
+<p>Adds abbreviation support to an existing <em>tkoo::text</em> widget, which is a
+wrapper for the <em>tk::text</em> widget using the Tk window id <em>pathName</em>.
+The widget replaces abbreviations typed by the user with their expanded forms
+based on a configurable mapping. Based on code in the Wiki page
+https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.</p>
 
 <p>Example:</p>
 
