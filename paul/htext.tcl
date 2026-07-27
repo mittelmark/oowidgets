@@ -14,7 +14,7 @@
 #' ## NAME
 #'
 #' **paul::htext** - hypertext widget for browsing Markdown like documentation.
-#' This is adaption of the [htext](https://wiki.tcl-lang.org/page/htext) widget 
+#' This is adaptation of the [htext](https://wiki.tcl-lang.org/page/htext) widget 
 #' programmed initially by [Richard Suchenwirth](https://wiki.tcl-lang.org/page/suchenwi).
 #'
 #' ## <a name='toc'></a>Table of Contents
@@ -46,8 +46,8 @@
 #' ## <a name='description'></a>DESCRIPTION
 #' 
 #' **paul::htext** - is a composite widget consisting of a toolbar with button for
-#' naviagation and a text widget with hypertext facilities.
-#' The widget can be used to add help facilitites to your application. It supports the following
+#' navigation and a text widget with hypertext facilities.
+#' The widget can be used to add help facilities to your application. It supports the following
 #' features:
 #' 
 #' __Formatting:__
@@ -73,16 +73,16 @@
 #'
 #' **paul::htext** *pathName ?options?*
 #' 
-#' > Creates and configures a new paul::htextwidget  using the Tk window id _pathName_ and the given *options*. 
+#' > Creates and configures a new paul::htext widget  using the Tk window id _pathName_ and the given *options*. 
 #'  
 #' ## <a name='options'></a>WIDGET OPTIONS
 #' 
-#' The **paul::htext** widget is a composite widget useful for embedding navigating help documents
+#' The **paul::htext** widget is a composite widget useful for navigating embedded help documents
 #' of Tk applications.
-#' It supports the followingt options the following options:
+#' It supports the following options:
 #'
 #' - __-filename__ _STRING_ - the filename from which the documentation should be loaded.
-#' - __-toolbar__ _BOOL_ - should a browser like toolbar been show on top of the widget
+#' - __-toolbar__ _BOOL_ - should a browser like toolbar be shown on top of the widget
 #'
 package require oowidgets
 package require tkoo
@@ -102,7 +102,6 @@ oowidgets::widget ::paul::Htext {
     variable btnback
     variable sections
     variable sectionheader
-    variable 
     constructor {path args} {
         # Create the text widget; turn off its insert cursor
         set app [paul::basegui new -toplevel false]
@@ -329,7 +328,7 @@ oowidgets::widget ::paul::Htext {
                         $w image create end -image $imgname
                         $w tag add centered $end0 end-1c
                     } else {
-                        $w insert end "Error: File '$imgpath' does not exists!" "plain error"
+                        $w insert end "Error: File '$imgpath' does not exist!" "plain error"
                     }
                     set i $after 
                 }
@@ -454,10 +453,10 @@ oowidgets::widget ::paul::Htext {
 #' - sections which are displayed on separate pages are starting with two hash marks `## TITLE`
 #' - subsection within the same page are starting with three hash marks `### SUBSECTION`
 #' - hyperlinks to other pages are embedded within brackets like this `[SECTIONNAME]`
-#' - you can make your document as well Markdown compatible by using [SECTIONAME](#anchorname) syntax
+#' - you can make your document as well Markdown compatible by using [SECTIONNAME](#anchorname) syntax
 #'   and placing HTML anchor tags within your document
 #' - bold text is emphasized using stars or two underlines `*bold*`, `__bold__`
-#' - italic text is emphasized usng the tilde `~italic~` or using a single underline `_italic_`
+#' - italic text is emphasized using the tilde `~italic~` or using a single underline `_italic_`
 #' - typewriter text is emphasized using the backtick character ``typewriter``
 #' - lists are started with stars or minus symbols at the first line
 #' - sub lists are started with 4 spaces at the beginning of a line and thereafter
@@ -551,7 +550,7 @@ oowidgets::widget ::paul::Htext {
 #'
 #' ## <a name='copyright'></a>COPYRIGHT
 #'
-#' Copyright (c) 2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
+#' Copyright (c) 2025-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de
 #' 
 #' ## <a name='license'></a>LICENSE
 #'
@@ -590,7 +589,7 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp htext $argv0]} {
         puts "\n    -------------------------------------"
         puts "     The paul::htext widget for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2025  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
+        puts "Copyright (c) 2025-2026  Detlef Groth, E-mail: dgroth(at)uni(minus)potsdam(dot)de\n"
         puts "License: BSD - License see manual page"
         puts "\nThe paul::htext widget provides a hypertext widget"
         puts "with an optional browser like toolbar."

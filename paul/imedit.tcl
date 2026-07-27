@@ -2,7 +2,7 @@
 #' ---
 #' title: paul::imedit documentation
 #' author: Detlef Groth, University of Potsdam, Germany
-#' date: 2027-07-20
+#' date: 2026-07-20
 #' ---
 #' 
 #' `include paul/header.md`
@@ -10,7 +10,7 @@
 #' ## NAME
 #'
 #' **paul::imedit** - imedit widget for Tk applications based on a paul::labentry for entering
-#' a command line to create an image, tk::text to write the image cde commands and ttk::label
+#' a command line to create an image, tk::text to write the image code commands and ttk::label
 #' to display the image.
 #'
 #' ## <a name='toc'></a>Table of Contents
@@ -47,7 +47,7 @@
 #' **paul::imedit** - is a composite widget consisting of a [paul::labentry](labentry.html) to 
 #' allow the user to enter a command line command to create an image using a terminal tool like
 #' GraphViz dot, PlantUML etc, a [tk::text](https://www.tcl-lang.org/man/tcl8.6/TkCmd/text.htm) 
-#' widget to enter the graphics creation code and a [[ttk::label](https://www.tcl-lang.org/man/tcl8.6/TkCmd/ttk_label.htm)
+#' widget to enter the graphics creation code and a [ttk::label](https://www.tcl-lang.org/man/tcl8.6/TkCmd/ttk_label.htm)
 #' widget to display that image. It is a proof of principle widget that paul widgets can be used as
 #' component of megawidgets, so that we can build megawidgets based on other megawidgets.
 #'
@@ -69,7 +69,7 @@
 #' are delegated to the original widgets. In addition to the default options the following option(s)
 #' are added :
 #'
-#' - __-commandline__ - the text which should be aded to the entry widget as the command line and which is executed if the 
+#' - __-commandline__ - the text which should be added to the entry widget as the command line and which is executed if the 
 #'   code in the text widget is saved
 #' - __-filename__ - the file which should be opened into the text widget to be edited by the user
 #' - __-filetypes__ - the filetypes used for the file open and file save dialogs, default to dot, pml, txt and all files.
@@ -88,7 +88,6 @@ oowidgets::widget ::paul::ImEdit {
     variable lastdir 
     variable pw
     variable defaults 
-    variable pw
     variable pw2
     constructor {path args} {
         # the main widget is the frame
@@ -229,7 +228,7 @@ oowidgets::widget ::paul::ImEdit {
     }
     #' *pathName* **file_new**
     #'
-    #' > Creates a new emtpy file, the internal filename will be configured to new.
+    #' > Creates a new empty file, the internal filename will be configured to new.
     #'
     method file_new {} {
         $txt file_new
@@ -276,10 +275,10 @@ oowidgets::widget ::paul::ImEdit {
         return $filename
     }
     #' 
-    #' *pathName* __file\_save\_as__ *?intialfile?*
-    #'
-    #' > Ask for a new filename and save the content of the text widget to it.
-    #'   If intialfile argument is given sets this as the default for saving.
+#' *pathName* __file\_save\_as__ *?initialfile?*
+#'
+#' > Ask for a new filename and save the content of the text widget to it.
+#'   If initialfile argument is given sets this as the default for saving.
     #'
     method file_save_as {{initialfile ""}} {
         set filename [$txt file_save_as $initialfile]
@@ -327,7 +326,7 @@ oowidgets::widget ::paul::ImEdit {
     #' 
     #' *pathName* **labentry** *?args?*
     #' 
-    #' > Delegates all given methods to the internal pauL::labentry widget, if no argument is
+    #' > Delegates all given methods to the internal paul::labentry widget, if no argument is
     #'   given returns the widget itself
     
     # expose the internal widgets using subcommands
@@ -340,10 +339,10 @@ oowidgets::widget ::paul::ImEdit {
     #'
     #' *pathName* **optfile_init**
     #'
-    #' > Initializes a folder imedit into the user configuation folder, on Unix usually .config
-    #'   where for every file extension .dot, .pml, .r, .pik, .sgf etc an file with the extension
-    #'  opt is created. These files contain the default command line argument for the given
-    #'  file type. Users can place there own defaults in this folder.
+#' > Initializes a folder imedit into the user configuration folder, on Unix usually .config
+#'   where for every file extension .dot, .pml, .r, .pik, .sgf etc an file with the extension
+#'  opt is created. These files contain the default command line argument for the given
+#'  file type. Users can place their own defaults in this folder.
     #'
     method optfile_init {} {
         set configfolder [file join $::env(HOME) .config imedit]
@@ -360,7 +359,7 @@ oowidgets::widget ::paul::ImEdit {
         foreach file [glob -nocomplain $configfolder/*] {
             if  {[file extension $file] eq ".opt"} {
                 if [catch {open $file r} infh] {
-                    return error -code "Cannot open $file: $infh"
+                    error "Cannot open $file: $infh"
                 } else {
                     set cmd [string trim [read $infh]]
                     close $infh
@@ -374,7 +373,7 @@ oowidgets::widget ::paul::ImEdit {
     #'
     #' > Reads for the current loaded file or for the given extension *ext* the default command line
     #'   arguments and fills with this the entry widget. If no defaults are found for the current
-    #'   file type it intializes to `your-command %i %o".
+    #'   file type it initializes to `your-command %i %o`.
     #'
     method optfile_read {{ext ""}} {
         set opt "your-command %i %o"
@@ -392,7 +391,7 @@ oowidgets::widget ::paul::ImEdit {
                 set extension [string range [file extension $filename] 1 end]
                 if {[file exists $optfile]} {
                     if [catch {open $optfile r} infh] {
-                        return error -code "Cannot open $optfile: $infh"
+                        error "Cannot open $optfile: $infh"
                     } else {
                         set opt [string trim [read $infh]]
                         close $infh
@@ -452,7 +451,7 @@ oowidgets::widget ::paul::ImEdit {
 #' - [oowidgets](../oowidgets/oowidgets.html)
 #' - [paul::labentry](labentry.html)
 #' - [ttk::entry](https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_entry.htm)
-#' - [ttk::label](https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_entry.htm)
+#' - [ttk::label](https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_label.htm)
 #' - [ttk::text](https://www.tcl.tk/man/tcl8.6/TkCmd/text.htm)
 #'
 #' ## <a name='authors'></a>AUTHOR
@@ -493,10 +492,10 @@ if {[info exists argv0] && $argv0 eq [info script] && [regexp imedit $argv0]} {
         puts "\n    -------------------------------------"
         puts "     The paul::imedit class for Tcl"
         puts "    -------------------------------------\n"
-        puts "Copyright (c) 2025  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
+        puts "Copyright (c) 2025-2026  Detlef Groth, E-mail: detlef(at)dgroth(dot)de\n"
         puts "License: BSD - License see manual page"
-        puts "\nThe paul::labentry class provides a combined label and entry"
-        puts "                   widget usually used to label an antry widget with text on the left."
+        puts "\nThe paul::imedit class provides a combined label and entry"
+        puts "                   widget usually used to label an entry widget with text on the left."
         puts ""
         puts "Usage: [info nameofexe] [info script] option\n"
         puts "    Valid options are:\n"
