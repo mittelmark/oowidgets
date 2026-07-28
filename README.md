@@ -79,7 +79,9 @@ There is a sample project that uses TclOO and oowidgets to create megawidgets. T
 - [paul::notebook :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/notebook.html) -
   using inheritance to extend a `ttk::notebook` with new functionality to label and to move tabs, [code](paul/notebook.tcl)
 - [paul::rotext :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/rotext.html) -
-  read-only text widget, useful for help pages, [code](paul/rotext.tcl)
+  read-only text widget, useful for simple text based help pages, [code](paul/rotext.tcl)
+- [paul::splittext :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/splittext.html) -
+   split a text widget into different views to edit different parts of a document without loosing focus, [code](paul/splittext.tcl)
 - [paul::statusbar :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/statusbar.html) -
   composite widget based on a `ttk::frame`, a `ttk::label` and a `ttk::progressbar`, [code](paul/statusbar.tcl)
 - [paul::txmixins :blue_book:](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mittelmark/oowidgets/master/paul/txmixins.html) -
