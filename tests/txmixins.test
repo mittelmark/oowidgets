@@ -67,6 +67,35 @@ tcltest::test txhighlight-1.1 {markdown highlighting and tag check} {
     list $hasheader [string length $content]
 } {1 52}
 
+tcltest::test txindent-1.1 {init and close with txindent} {
+    lappend auto_path .
+    package require tkoo
+    package require paul
+    set txt [tkoo::text .txtti -background salmon]
+    oo::objdefine $txt mixin ::paul::txindent
+    $txt txindent
+    destroy .txtti_
+    rename .txtti {}
+    set x 1
+} {1}
+
+tcltest::test txindent-1.2 {indentation after opening brace} {
+    lappend auto_path .
+    package require tkoo
+    package require paul
+    set txt [tkoo::text .txtti2 -background salmon]
+    oo::objdefine $txt mixin ::paul::txindent
+    $txt txindent
+    set brace "\u007B"
+    $txt insert end $brace
+    $txt mark set insert end
+    $txt iindent
+    set result [$txt get 1.0 end-1c]
+    destroy .txtti2_
+    rename .txtti2 {}
+    set result
+} "\u007B\n    "
+
 tcltest::test txfileproc-1.1 {file_exit without modification} {
     lappend auto_path .
     package require tkoo
