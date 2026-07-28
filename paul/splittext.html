@@ -151,6 +151,10 @@ paul::splittext .txts
 .txts text configure -background salmon -undo true
 .txts insert end &quot;# Split Text Example\n\n&quot;
 .txts insert end &quot;This text widget can be split into two views.\n\n&quot;
+.txts insert end &quot;Type (ar) and a space to see auto-replication in action!\n\n&quot;
+.txts insert end &quot;## Markdown highlighting\n\n&quot;
+.txts insert end &quot;&gt; This is a blockquote with _emphasized text_.\n\n&quot;
+.txts insert end &quot;Headers, blockquotes, emphasized text and strings are highlighted.\n\n&quot;
 .txts insert end &quot;Try pressing:\n&quot;
 .txts insert end &quot;  * Control-x 2  for vertical split\n&quot;
 .txts insert end &quot;  * Control-x 3  for horizontal split\n&quot;
@@ -161,7 +165,9 @@ foreach col [list A B C] {
 }
 .txts configure -borderwidth 5 -relief flat
 .txts text mixin -append ::paul::txautorep
-.txts text txautorep [list (ar) auto-replication]
+.txts text mixinInit txautorep [list (ar) auto-replication]
+.txts text mixin -append ::paul::txhighlight
+.txts text mixinInit txhighlight -mode md -highlights {{md header ^#.+} {md comment ^&gt;.+} {md keyword _{1,2}[^_]+_{1,2}} {md string {&quot;[^&quot;]+&quot;}}}
 pack .txts -side top -fill both</code></pre>
 
 <h2><a name='see'></a>SEE ALSO</h2>
