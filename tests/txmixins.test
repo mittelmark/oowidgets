@@ -1,0 +1,39 @@
+#!/usr/bin/env tclsh
+package require tcltest
+
+tcltest::test txautorep-1.1 {init and close tkoo::text with txautorep} {
+    lappend auto_path .
+    package require oowidgets
+    source oowidgets/tkoo.tcl
+    source paul/txmixins.tcl
+    set txt [tkoo::text .txtx -background salmon]
+    oo::objdefine $txt mixin ::paul::txautorep
+    $txt txautorep [list (AB) Abbreviation]
+    update idletasks
+    after 1000
+    destroy .txtx_
+    rename .txtx {}
+    set x 1
+} {1}
+
+tcltest::test txautorep-1.2 {abbreviation expansion} {
+    lappend auto_path .
+    package require oowidgets
+    source oowidgets/tkoo.tcl
+    source paul/txmixins.tcl
+    set txt [tkoo::text .txtx2 -background salmon]
+    oo::objdefine $txt mixin ::paul::txautorep
+    $txt txautorep [list (AB) Abbreviation]
+    $txt insert end "(AB)"
+    set w [$txt widget]
+    oo::objdefine $txt method keyreleased {win} {
+        my Autochange $win
+    }
+    $txt keyreleased $w
+    set result [$txt get 1.0 end-1c]
+    destroy .txtx2_
+    rename .txtx2 {}
+    set result
+} {Abbreviation}
+
+tcltest::cleanupTests
