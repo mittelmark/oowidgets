@@ -3,9 +3,8 @@ package require tcltest
 
 tcltest::test txautorep-1.1 {init and close tkoo::text with txautorep} {
     lappend auto_path .
-    package require oowidgets
-    source oowidgets/tkoo.tcl
-    source paul/txmixins.tcl
+    package require tkoo
+    package require paul
     set txt [tkoo::text .txtx -background salmon]
     oo::objdefine $txt mixin ::paul::txautorep
     $txt txautorep [list (AB) Abbreviation]
@@ -18,9 +17,8 @@ tcltest::test txautorep-1.1 {init and close tkoo::text with txautorep} {
 
 tcltest::test txautorep-1.2 {abbreviation expansion} {
     lappend auto_path .
-    package require oowidgets
-    source oowidgets/tkoo.tcl
-    source paul/txmixins.tcl
+    package require tkoo
+    package require paul
     set txt [tkoo::text .txtx2 -background salmon]
     oo::objdefine $txt mixin ::paul::txautorep
     $txt txautorep [list (AB) Abbreviation]
@@ -38,9 +36,8 @@ tcltest::test txautorep-1.2 {abbreviation expansion} {
 
 tcltest::test txblocksel-1.1 {init and close tkoo::text with txblocksel} {
     lappend auto_path .
-    package require oowidgets
-    source oowidgets/tkoo.tcl
-    source paul/txmixins.tcl
+    package require tkoo
+    package require paul
     set txt [tkoo::text .txtbs -background salmon]
     oo::objdefine $txt mixin ::paul::txblocksel
     $txt txblocksel
