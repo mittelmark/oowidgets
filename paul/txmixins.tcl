@@ -273,7 +273,9 @@ catch { rename ::paul::txfileproc {} }
             set lastdir [file dirname $lastfile]
         }
         set lastfiles [list]
-        bind $win <Destroy> [mymethod file_exit]
+        catch {
+            bind $win <Destroy> [mymethod file_exit]
+        }
     }
     #' - _cmdName_ - **file_exit**
     #' 
@@ -284,6 +286,9 @@ catch { rename ::paul::txfileproc {} }
     #'
     method file_exit {} {
         set win [my widget]
+        if {![winfo exists $win]} {
+            return
+        }
         if {$lastfile in [list "*new*" "new"]} {
             my file_save_as
         }
