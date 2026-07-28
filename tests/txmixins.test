@@ -143,4 +143,21 @@ tcltest::test txpopup-1.1 {init and trigger popup} {
     set hasmenu
 } {1}
 
+tcltest::test txtemplate-1.1 {init and get menus} {
+    lappend auto_path .
+    package require tkoo
+    package require paul
+    set txt [tkoo::text .txttpt -background salmon]
+    oo::objdefine $txt mixin ::paul::txtemplate
+    $txt txtemplate
+    set tmenu [$txt getTemplateMenu]
+    set hasmenu [winfo exists $tmenu]
+    $txt templateMenu
+    update idletasks
+    set menuexists [winfo exists $tmenu]
+    destroy .txttpt_
+    rename .txttpt {}
+    list $hasmenu $menuexists
+} {1 1}
+
 tcltest::cleanupTests
