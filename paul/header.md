@@ -8,6 +8,7 @@
 [labentry](labentry.html) -
 [notebook](notebook.html) -
 [rotext](rotext.html) -
+[splittext](splittext.html) -
 [statusbar](statusbar.html) -
 [tvmixins](tvmixins.html) -
 [txmixins](txmixins.html)
