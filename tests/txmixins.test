@@ -112,4 +112,18 @@ tcltest::test txfileproc-1.1 {file_exit without modification} {
     set result
 } {}
 
+tcltest::test txmatching-1.1 {init and close with txmatching} {
+    lappend auto_path .
+    package require tkoo
+    package require paul
+    set txt [tkoo::text .txttm -background salmon]
+    oo::objdefine $txt mixin ::paul::txmatching
+    $txt matchparen
+    $txt matchbrace
+    $txt matchbracket
+    destroy .txttm_
+    rename .txttm {}
+    set x 1
+} {1}
+
 tcltest::cleanupTests
