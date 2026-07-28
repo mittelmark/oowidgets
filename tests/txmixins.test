@@ -48,6 +48,25 @@ tcltest::test txblocksel-1.1 {init and close tkoo::text with txblocksel} {
     set result
 } "Line one\nLine two\nLine three"
 
+tcltest::test txhighlight-1.1 {markdown highlighting and tag check} {
+    lappend auto_path .
+    package require tkoo
+    package require paul
+    set txt [tkoo::text .txtth -background salmon]
+    oo::objdefine $txt mixin ::paul::txhighlight
+    $txt txhighlight
+    $txt addHighlights [list {md header "^# .+"}]
+    $txt insert end "# Hello World\nSome text here\n## Sub Header\nMore text"
+    $txt mode md
+    set content [$txt get 1.0 end-1c]
+    set tagsat10 [$txt tag names 1.0]
+    set hasheader [expr {"header" in $tagsat10}]
+    bind [$txt widget] <KeyPress> {}
+    destroy .txtth_
+    rename .txtth {}
+    list $hasheader [string length $content]
+} {1 52}
+
 tcltest::test txfileproc-1.1 {file_exit without modification} {
     lappend auto_path .
     package require tkoo
