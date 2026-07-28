@@ -126,4 +126,21 @@ tcltest::test txmatching-1.1 {init and close with txmatching} {
     set x 1
 } {1}
 
+tcltest::test txpopup-1.1 {init and trigger popup} {
+    lappend auto_path .
+    package require tkoo
+    package require paul
+    set txt [tkoo::text .txtpp -background salmon]
+    oo::objdefine $txt mixin ::paul::txpopup
+    $txt txpopup
+    update idletasks
+    event generate .txtpp <Button-3>
+    update idletasks
+    set menu [winfo children .txtpp]
+    set hasmenu [expr {[llength $menu] > 0}]
+    destroy .txtpp_
+    rename .txtpp {}
+    set hasmenu
+} {1}
+
 tcltest::cleanupTests
