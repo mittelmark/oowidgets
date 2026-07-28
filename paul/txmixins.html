@@ -83,7 +83,7 @@ pack $txt</code></pre>
 <pre class='code'><code class='tclcode'>package require paul
 set txt [tkoo::text .txtx -background salmon]
 oo::objdefine $txt mixin ::paul::txautorep
-$txt autorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
+$txt txautorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
 $txt insert end &quot;# Autorep Example\n\n&quot;
 foreach col [list A B C] {
    $txt insert  end &quot;# Header $col\n\n   Some more text.\n\n&quot;
@@ -119,7 +119,7 @@ https://wiki.tcl-lang.org/page/autoreplace started by Richard Suchenwirth.</p>
 package require paul
 set txt [tkoo::text .txta -background salmon]
 oo::objdefine $txt mixin ::paul::txautorep
-$txt autorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
+$txt txautorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
 $txt insert end &quot;# Autorep Example\n\n&quot;
 foreach col [list A B C] {
    $txt insert  end &quot;# Header $col\n\n   Some more text.\n\n&quot;

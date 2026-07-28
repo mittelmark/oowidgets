@@ -160,6 +160,8 @@ foreach col [list A B C] {
    .txts insert end &quot;\n## Section $col\n\nSome text for section $col.\n\n&quot;
 }
 .txts configure -borderwidth 5 -relief flat
+.txts text mixin -append ::paul::txautorep
+.txts text txautorep [list (ar) auto-replication]
 pack .txts -side top -fill both</code></pre>
 
 <h2><a name='see'></a>SEE ALSO</h2>
