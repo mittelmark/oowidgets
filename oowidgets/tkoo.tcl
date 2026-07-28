@@ -139,8 +139,77 @@ oowidgets::widget ::tkoo::SpinBox {
 
 oowidgets::widget ::tkoo::Text {
     constructor {path args} {
-        my install tk::text $path
+        variable widget
+        variable widgetpath
+        variable parentOptions
+        variable peers
+        variable peerMixins
+        variable _mixinInitCalls
+        set peers [list]
+        set peerMixins [list]
+        set _mixinInitCalls [list]
+        set widgetpath $path
+        set widget ${path}_
+        if {[winfo exists $path]} {
+            rename $path $widget
+            foreach opts [$widget configure] {
+                set opt [lindex $opts 0]
+                set val [lindex $opts end]
+                set parentOptions($opt) $val
+            }
+        } else {
+            my install tk::text $path
+        }
         my configure {*}$args
+    }
+
+    method peer {args} {
+        variable widget
+        variable peers
+        variable peerMixins
+        variable _mixinInitCalls
+        if {[lindex $args 0] eq "create" && [llength $args] >= 2} {
+            set peerPath [lindex $args 1]
+            $widget peer create {*}[lrange $args 1 end]
+            ::tkoo::text $peerPath
+            lappend peers $peerPath
+            foreach mx $peerMixins {
+                catch {$peerPath mixin {*}$mx}
+            }
+            foreach _call $_mixinInitCalls {
+                set _method [lindex $_call 0]
+                set _initargs [lrange $_call 1 end]
+                catch {$peerPath $_method {*}$_initargs}
+            }
+            return $peerPath
+        }
+        return [$widget peer {*}$args]
+    }
+
+    method mixin {args} {
+        variable peers
+        variable peerMixins
+        set result [next {*}$args]
+        lappend peerMixins $args
+        foreach p $peers {
+            if {[winfo exists $p]} {
+                catch {$p mixin {*}$args}
+            }
+        }
+        return $result
+    }
+
+    method mixinInit {method args} {
+        variable peers
+        variable _mixinInitCalls
+        lappend _mixinInitCalls [concat [list $method] $args]
+        set result [my $method {*}$args]
+        foreach p $peers {
+            if {[winfo exists $p]} {
+                catch {$p $method {*}$args}
+            }
+        }
+        return $result
     }
 }
 

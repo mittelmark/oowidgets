@@ -570,6 +570,12 @@ catch { rename ::paul::txhighlight {} }
     #' > - *header, comment, highlight, keyword, operator, string, package, class, method, proc*
     #' 
     method txhighlight {args} {
+        variable id
+        variable lastmode
+        variable lastfile
+        variable textw
+        variable tags
+        variable options
         array set options [list \
             -mode "" \
             -highlightcommand "" \
@@ -608,6 +614,9 @@ catch { rename ::paul::txhighlight {} }
         set modified false
         #trace add execution $textw enter [mymethod textenter]
         trace add execution $textw leave [mymethod Textleave]
+        if {$options(-mode) ne ""} {
+            my doHighlights $options(-mode)
+        }
     }
     #' - _cmdName_ - __mode__ _value_
     #' 

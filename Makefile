@@ -40,7 +40,7 @@ paul-demo:
 	TCLLIBPATH=. $(TCLSH) paul/tvmixins.tcl --demo
 	TCLLIBPATH=. $(TCLSH) paul/txmixins.tcl --demo
 test:
-	$(TCLSH) tests/all.test
+	TCLLIBPATH=. $(TCLSH) tests/all.tcl
 record:
 	byzanz-record --delay 4 --duration=13 --x=860 --y=40 --width=1065 \
 		--height=720 out.gif &  pandoc tutorial.md \

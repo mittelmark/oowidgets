@@ -207,6 +207,10 @@ oowidgets::widget ::paul::Splittext {
 #' .txts text configure -background salmon -undo true
 #' .txts insert end "# Split Text Example\n\n"
 #' .txts insert end "This text widget can be split into two views.\n\n"
+#' .txts insert end "Type (ar) and a space to see auto-replication in action!\n\n"
+#' .txts insert end "## Markdown highlighting\n\n"
+#' .txts insert end "> This is a blockquote with _emphasized text_.\n\n"
+#' .txts insert end "Headers, blockquotes, emphasized text and strings are highlighted.\n\n"
 #' .txts insert end "Try pressing:\n"
 #' .txts insert end "  * Control-x 2  for vertical split\n"
 #' .txts insert end "  * Control-x 3  for horizontal split\n"
@@ -217,7 +221,9 @@ oowidgets::widget ::paul::Splittext {
 #' }
 #' .txts configure -borderwidth 5 -relief flat
 #' .txts text mixin -append ::paul::txautorep
-#' .txts text txautorep [list (ar) auto-replication]
+#' .txts text mixinInit txautorep [list (ar) auto-replication]
+#' .txts text mixin -append ::paul::txhighlight
+#' .txts text mixinInit txhighlight -mode md -highlights {{md header ^#.+} {md comment ^>.+} {md keyword _{1,2}[^_]+_{1,2}} {md string {"[^"]+"}}}
 #' pack .txts -side top -fill both
 #' ```
 #'
