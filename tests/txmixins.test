@@ -103,10 +103,10 @@ tcltest::test txfileproc-1.1 {file_exit without modification} {
     set txt [tkoo::text .txtfp -background salmon]
     oo::objdefine $txt mixin ::paul::txfileproc
     $txt txfileproc -filename /tmp/test.txt
+    set result [$txt get 1.0 end-1c]
     set w [$txt widget]
     bind $w <Destroy> {}
     $txt file_exit
-    set result [$txt get 1.0 end-1c]
     destroy .txtfp_
     rename .txtfp {}
     set result

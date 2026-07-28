@@ -223,6 +223,7 @@ oo::class create ::oowidgets::BaseWidget {
           }
       }
       method widget {} {
+          #set p [string trim $widgetpath _]
           return $widgetpath
       }
       method option {key val} {
