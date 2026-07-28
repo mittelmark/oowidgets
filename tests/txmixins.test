@@ -36,4 +36,19 @@ tcltest::test txautorep-1.2 {abbreviation expansion} {
     set result
 } {Abbreviation}
 
+tcltest::test txblocksel-1.1 {init and close tkoo::text with txblocksel} {
+    lappend auto_path .
+    package require oowidgets
+    source oowidgets/tkoo.tcl
+    source paul/txmixins.tcl
+    set txt [tkoo::text .txtbs -background salmon]
+    oo::objdefine $txt mixin ::paul::txblocksel
+    $txt txblocksel
+    $txt insert end "Line one\nLine two\nLine three"
+    set result [string trimright [$txt get 1.0 end] "\n"]
+    destroy .txtbs_
+    rename .txtbs {}
+    set result
+} "Line one\nLine two\nLine three"
+
 tcltest::cleanupTests
