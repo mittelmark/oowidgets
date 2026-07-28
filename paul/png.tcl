@@ -3,9 +3,8 @@
 # Code from the Wiki
 # https://wiki.tcl-lang.org/page/Write+PNG+File+%28without+using+Tk%29
 ##############################################################################
-
+package require Tcl 8.6-
 package provide PNG 1.0
-package require Tcl 8.6
 namespace eval PNG {
     namespace ensemble create -subcommands [list write size]
     # Write a PNG file to disk.

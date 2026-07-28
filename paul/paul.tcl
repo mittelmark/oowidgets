@@ -1,4 +1,4 @@
-package require Tk
+package require Tk 8.6-
 package require TclOO
 package require oowidgets
 package require tkoo
