@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="title" content="Documentation summary">
+<meta name="author" content="NN">
+    
+<title>Documentation summary</title>
+    
+    
+<style>
+    body {
+        padding: 30px;
+        max-width: 1000px;
+        margin: 0 auto;
+}
+    div.document-header {
+        max-width: 800px;
+        text-align: center;
+    }
+    hr { max-width: 800px; }
+    p, ul { max-width: 800px; }        
+    img { margin-left: 25px; }
+
+    h1.title, p.author, p.date, h2.author, h2.date {
+        text-align: center;
+    }
+    a { text-decoration: none ; }
+    pre {
+        padding: 10px ;
+        border-top: 2px solid #CCCCCC;
+        border-bottom: 2px solid #CCCCCC; 
+        font-family: monospace;
+        margin-left: 30px;
+        max-width: 800px;
+    }
+    code { font-size: 80% ;}
+    pre:has(code) {
+        background: #efefef;
+    }
+    pre:has(code.tclcode) {
+        background: cornsilk;   
+    }
+    
+    pre:has(code.tclout) {    
+        background: #CCEEFF;
+    }
+    pre:has(code.tclerr) {    
+        background: #FFCCCC;
+    }
+    pre:has(code.error) {    
+        background: #FFCCCC;
+    }
+    
+    table {    
+        border-collapse: collapse;
+        border-bottom: 2px solid;
+        border-spacing: 5px;
+        min-width: 500px;
+        margin-left: 25px;
+    }
+    table thead tr th { 
+        background-color: #fde9d9;
+        text-align: left; 
+        padding: 5px;
+        border-top: 2px solid;
+        border-bottom: 2px solid;
+    }
+    table tr td { 
+        background-color: #f6f6f6;
+        text-align: left; 
+        padding: 5px;
+    }      
+</style>
+<style>
+</style>
+    
+</head>
+<body>
+    
+
+
+<h1>oowidgets — Packages, Classes, Mixins &amp; Applications</h1>
+
+<h2>Packages</h2>
+
+<table class="table">
+<thead>
+  <tr>
+    <th>Package</th>
+    <th>Version</th>
+    <th>Path</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><code>oowidgets</code></td>
+    <td>0.6.0</td>
+    <td><code>oowidgets/oowidgets.tcl</code></td>
+    <td>Core megawidget framework — <code>BaseWidget</code> + <code>widget</code> factory proc</td>
+  </tr>
+  <tr>
+    <td><code>tkoo</code></td>
+    <td>0.6.0</td>
+    <td><code>oowidgets/tkoo.tcl</code></td>
+    <td>TclOO wrappers for all standard Tk/ttk widgets (22 classes)</td>
+  </tr>
+  <tr>
+    <td><code>paul</code></td>
+    <td>0.6.0</td>
+    <td><code>paul/paul.tcl</code></td>
+    <td>Megawidget library — composite widgets, mixins, application base</td>
+  </tr>
+  <tr>
+    <td><code>inifile</code></td>
+    <td>0.3.3</td>
+    <td><code>inifile/ini.tcl</code></td>
+    <td>INI file parser (vendored from tcllib)</td>
+  </tr>
+  <tr>
+    <td><code>lisi</code></td>
+    <td>0.0.3</td>
+    <td><code>lisi/lisi.tcl</code></td>
+    <td>Graphics editor application</td>
+  </tr>
+  <tr>
+    <td><code>tmedit</code></td>
+    <td>0.0.1</td>
+    <td><code>tmedit/tmedit.tcl</code></td>
+    <td>TM / R Markdown code editor</td>
+  </tr>
+  <tr>
+    <td><code>PNG</code></td>
+    <td>1.0</td>
+    <td><code>paul/png.tcl</code></td>
+    <td>Pure-Tcl PNG writer</td>
+  </tr>
+</tbody>
+</table>
+
+
+<hr />
+
+<h2>Package Dependency Graph</h2>
+
+<pre class='code'><code>Tk 8.6+
+  |
+  +-- oowidgets 0.6.0
+  |     |
+  |     +-- tkoo 0.6.0
+  |           |
+  |           +-- paul 0.6.0
+  |                 |
+  |                 +-- lisi 0.0.3
+  |                 |     +-- inifile 0.3.3
+  |                 |
+  |                 +-- tmedit 0.0.1
+  |                       +-- inifile 0.3.3
+  |
+  +-- PNG 1.0          (standalone, no oowidgets dependency)</code></pre>
+
+<hr />
+
+<h2>Core Framework (<code>oowidgets</code>)</h2>
+
+<h3><code>oowidgets::BaseWidget</code></h3><ul>
+<li><strong>File:</strong> <code>oowidgets/oowidgets.tcl</code></li>
+<li><strong>Role:</strong> Base class for every oowidgets widget</li>
+<li><strong>Key methods:</strong></li>
+<li><code>install tkWidgetType path ?opts?</code> — wraps a real Tk widget, renames the widget command, stores options</li>
+<li><code>configure ?-opt value ...?</code> — merges standard Tk options with custom widget options</li>
+<li><code>cget -option</code> — reads option values</li>
+<li><code>widget</code> — returns the underlying Tk widget path</li>
+<li><code>mixin ?-append? class ?args...?</code> — applies TclOO mixins at the object level</li>
+<li><code>unknown method ?args...?</code> — forwards unhandled calls to the wrapped widget
+</li></ul>
+
+<h3><code>oowidgets::widget</code> (factory proc)</h3><ul>
+<li><strong>File:</strong> <code>oowidgets/oowidgets.tcl</code></li>
+<li><strong>Role:</strong> Creates TclOO widget classes. Auto-injects <code>superclass oowidgets::BaseWidget</code>, creates a lowercase Tk command alias, and ensures the class name contains an uppercase letter.
+</li></ul>
+
+<h3>Helper Procs</h3><ul>
+<li><code>::oo::Helpers::callback</code> / <code>::oo::Helpers::mymethod</code> — create method callbacks for Tcl &lt; 8.7</li>
+<li><code>::oo::Helpers::myvar</code> — returns a fully-qualified object variable name</li>
+<li><code>::oo::define::onconfigure</code> / <code>::oo::define::oncget</code> — configure/cget hooks for custom options
+</li></ul>
+
+<hr />
+
+<h2>tkoo — Tk Widget Wrappers (<code>oowidgets/tkoo.tcl</code>)</h2>
+
+<p>All classes inherit from <code>oowidgets::BaseWidget</code>. Each wraps a single Tk/ttk widget.</p>
+
+<table class="table">
+<thead>
+  <tr>
+    <th>Class</th>
+    <th>Wraps</th>
+    <th>Key Additions</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><code>tkoo::Button</code></td>
+    <td><code>ttk::button</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Canvas</code></td>
+    <td><code>tk::canvas</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::CheckButton</code></td>
+    <td><code>ttk::checkbutton</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::ComboBox</code></td>
+    <td><code>ttk::combobox</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Entry</code></td>
+    <td><code>ttk::entry</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Frame</code></td>
+    <td><code>ttk::frame</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Label</code></td>
+    <td><code>ttk::label</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::LabelFrame</code></td>
+    <td><code>ttk::labelframe</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::ListBox</code></td>
+    <td><code>tk::listbox</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Menu</code></td>
+    <td><code>tk::menu</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::MenuButton</code></td>
+    <td><code>ttk::menubutton</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::NoteBook</code></td>
+    <td><code>ttk::notebook</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::PanedWindow</code></td>
+    <td><code>ttk::panedwindow</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::ProgressBar</code></td>
+    <td><code>ttk::progressbar</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::RadioButton</code></td>
+    <td><code>ttk::radiobutton</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Scale</code></td>
+    <td><code>ttk::scale</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::ScrollBar</code></td>
+    <td><code>ttk::scrollbar</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Separator</code></td>
+    <td><code>ttk::separator</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::SizeGrip</code></td>
+    <td><code>ttk::sizegrip</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::SpinBox</code></td>
+    <td><code>ttk::spinbox</code></td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::Text</code></td>
+    <td><code>tk::text</code></td>
+    <td><code>peer create</code>, <code>mixinInit</code>, auto-propagates mixins to peers</td>
+  </tr>
+  <tr>
+    <td><code>tkoo::TreeView</code></td>
+    <td><code>ttk::treeview</code></td>
+    <td>—</td>
+  </tr>
+</tbody>
+</table>
+
+
+<hr />
+
+<h2>paul — Megawidget Library (<code>paul/paul.tcl</code>)</h2>
+
+<h3>Widget Classes (inherit from <code>oowidgets::BaseWidget</code>)</h3>
+
+<table class="table">
+<thead>
+  <tr>
+    <th>Class</th>
+    <th>File</th>
+    <th>Technique</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><code>paul::Dlabel</code></td>
+    <td><code>paul/dlabel.tcl</code></td>
+    <td>Inheritance</td>
+    <td><code>ttk::label</code> that auto-adjusts font size to fit its text</td>
+  </tr>
+  <tr>
+    <td><code>paul::Htext</code></td>
+    <td><code>paul/htext.tcl</code></td>
+    <td>Composition</td>
+    <td>Hypertext help viewer (toolbar + <code>tk::text</code>) with back/forward/home navigation</td>
+  </tr>
+  <tr>
+    <td><code>paul::ImEdit</code></td>
+    <td><code>paul/imedit.tcl</code></td>
+    <td>Composition</td>
+    <td>Image editor composite — <code>paul::LabEntry</code> + <code>tk::text</code> + preview label</td>
+  </tr>
+  <tr>
+    <td><code>paul::LabEntry</code></td>
+    <td><code>paul/labentry.tcl</code></td>
+    <td>Composition</td>
+    <td><code>ttk::label</code> + <code>ttk::entry</code> in a <code>ttk::frame</code></td>
+  </tr>
+  <tr>
+    <td><code>paul::notebook</code></td>
+    <td><code>paul/notebook.tcl</code></td>
+    <td>Inheritance</td>
+    <td><code>ttk::notebook</code> with extended tab management (relabel, reorder, close)</td>
+  </tr>
+  <tr>
+    <td><code>paul::Rotext</code></td>
+    <td><code>paul/rotext.tcl</code></td>
+    <td>Inheritance</td>
+    <td>Read-only <code>tk::text</code> widget</td>
+  </tr>
+  <tr>
+    <td><code>paul::Splittext</code></td>
+    <td><code>paul/splittext.tcl</code></td>
+    <td>Composition</td>
+    <td><code>ttk::panedwindow</code> containing a <code>tkoo::Text</code> and its peer — split view (vertical/horizontal) via Ctrl-x 2/3/1</td>
+  </tr>
+  <tr>
+    <td><code>paul::Statusbar</code></td>
+    <td><code>paul/statusbar.tcl</code></td>
+    <td>Composition</td>
+    <td><code>ttk::label</code> + <code>ttk::progressbar</code> in a <code>ttk::frame</code></td>
+  </tr>
+</tbody>
+</table>
+
+
+<hr />
+
+<h3>Text Mixins (for <code>tkoo::Text</code> or <code>tk::text</code>)</h3>
+
+<p>Applied at the object level via <code>$widget mixin -append ::paul::tx&lt;mixin&gt;</code>.</p>
+
+<table class="table">
+<thead>
+  <tr>
+    <th>Mixin</th>
+    <th>File</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><code>paul::txautorep</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Auto-replace abbreviations as you type (e.g., <code>(ar)</code> → <code>auto-replication</code>)</td>
+  </tr>
+  <tr>
+    <td><code>paul::txblocksel</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Column/block selection via Ctrl+click+drag</td>
+  </tr>
+  <tr>
+    <td><code>paul::txfileproc</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>File operations — <code>fileNew</code>, <code>fileOpen</code>, <code>fileSave</code>, <code>fileSaveAs</code>, recent files menu</td>
+  </tr>
+  <tr>
+    <td><code>paul::txhighlight</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Syntax highlighting with mode (tcl, md, sql, txt) and custom regex patterns via <code>addHighlights</code></td>
+  </tr>
+  <tr>
+    <td><code>paul::txindent</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Auto-indentation for code editing</td>
+  </tr>
+  <tr>
+    <td><code>paul::txmatching</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Highlights matching parentheses, brackets, and braces</td>
+  </tr>
+  <tr>
+    <td><code>paul::txpopup</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Right-click edit popup menu (cut, copy, paste, select all, undo, redo)</td>
+  </tr>
+  <tr>
+    <td><code>paul::txtemplate</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Code template insertion (reads templates from <code>paul/templates/</code>)</td>
+  </tr>
+  <tr>
+    <td><code>paul::txunicode</code></td>
+    <td><code>paul/txmixins.tcl</code></td>
+    <td>Unicode character picker and insertion</td>
+  </tr>
+</tbody>
+</table>
+
+
+<h3>Treeview Mixins (for <code>tkoo::TreeView</code> or <code>ttk::treeview</code>)</h3>
+
+<table class="table">
+<thead>
+  <tr>
+    <th>Mixin</th>
+    <th>File</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><code>paul::tvband</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>Alternating row colors (striped rows)</td>
+  </tr>
+  <tr>
+    <td><code>paul::tvedit</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>In-place cell editing (single-click or F2)</td>
+  </tr>
+  <tr>
+    <td><code>paul::tvfilebrowser</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>File system browser treeview (directory navigation)</td>
+  </tr>
+  <tr>
+    <td><code>paul::tvoutliner</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>Document outline viewer (headings-based tree)</td>
+  </tr>
+  <tr>
+    <td><code>paul::tvksearch</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>Keyboard incremental search within the treeview</td>
+  </tr>
+  <tr>
+    <td><code>paul::tvsortable</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>Click column header to sort ascending/descending</td>
+  </tr>
+  <tr>
+    <td><code>paul::tvtooltip</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>Hover tooltips for tree items</td>
+  </tr>
+  <tr>
+    <td><code>paul::tvtree</code></td>
+    <td><code>paul/tvmixins.tcl</code></td>
+    <td>Tree structure with icon/button support</td>
+  </tr>
+</tbody>
+</table>
+
+
+<h3>Combobox Mixins (for <code>tkoo::ComboBox</code> or <code>ttk::combobox</code>)</h3>
+
+<table class="table">
+<thead>
+  <tr>
+    <th>Mixin</th>
+    <th>File</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><code>paul::cbfilter</code></td>
+    <td><code>paul/cbmixins.tcl</code></td>
+    <td>Filter dropdown values as user types</td>
+  </tr>
+  <tr>
+    <td><code>paul::cbhistory</code></td>
+    <td><code>paul/cbmixins.tcl</code></td>
+    <td>History-aware combobox (up/down arrows recall previous entries)</td>
+  </tr>
+</tbody>
+</table>
+
+
+<h3>Utility / App Framework Classes</h3>
+
+<table class="table">
+<thead>
+  <tr>
+    <th>Class</th>
+    <th>File</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><code>paul::basegui</code></td>
+    <td><code>paul/basegui.tcl</code></td>
+    <td>Application base class — creates a styled toplevel with menu bar, status bar, autoscroll support, and <code>onexit</code> cleanup</td>
+  </tr>
+  <tr>
+    <td><code>paul::history</code></td>
+    <td><code>paul/history.tcl</code></td>
+    <td>Generic undo/redo stack — <code>add</code>, <code>undo</code>, <code>redo</code>, <code>clear</code>, navigation</td>
+  </tr>
+  <tr>
+    <td><code>paul::Timer</code></td>
+    <td><code>paul/paul.tcl</code></td>
+    <td>Simple elapsed-time timer — <code>start</code>, <code>stop</code>, <code>elapsed</code></td>
+  </tr>
+</tbody>
+</table>
+
+
+<hr />
+
+<h2>Applications</h2>
+
+<h3>lisi — Graphics Editor (<code>lisi/lisi.tcl</code>)</h3><ul>
+<li><strong>Package:</strong> <code>lisi 0.0.3</code></li>
+<li><strong>Run:</strong> <code>tclsh lisi/lisi.tcl [file]</code></li>
+<li><strong>Dependencies:</strong> <code>paul</code>, <code>inifile</code></li>
+<li><strong>Description:</strong> Creates images by scripting external tools (Graphviz dot, PlantUML, ditaa, etc.). Features:</li>
+<li>Uses <code>paul::basegui</code> for the application shell</li>
+<li>Uses <code>tkoo::Text</code> as the main editor with <code>txfileproc</code>, <code>txpopup</code>, <code>txhighlight</code> mixins</li>
+<li>INI file for recent files and settings persistence</li>
+<li>Live preview and export to PNG/SVG
+</li></ul>
+
+<h3>tmedit — TM/R Markdown Editor (<code>tmedit/tmedit.tcl</code>)</h3><ul>
+<li><strong>Package:</strong> <code>tmedit 0.0.1</code></li>
+<li><strong>Run:</strong> <code>tclsh tmedit/tmedit.tcl [file]</code></li>
+<li><strong>Dependencies:</strong> <code>paul</code>, <code>inifile</code></li>
+<li><strong>Description:</strong> Literate programming editor for TM (Tcl Markdown) and R Markdown documents. Features:</li>
+<li>Uses <code>paul::basegui</code> for the application shell</li>
+<li>Uses <code>paul::ImEdit</code> as the main editor widget</li>
+<li>Applies <code>txfileproc</code>, <code>txpopup</code>, <code>txtemplate</code> mixins</li>
+<li>Syntax highlighting, code folding, template insertion</li>
+<li>Document preview via external tools
+</li></ul>
+
+<hr />
+
+<h2>Directory Layout</h2>
+
+<pre class='code'><code>oowidgets/
+  |-- oowidgets/           # Core: oowidgets 0.6.0 + tkoo 0.6.0
+  |     |-- oowidgets.tcl
+  |     |-- tkoo.tcl
+  |     |-- pkgIndex.tcl
+  |
+  |-- paul/                # Megawidget library: paul 0.6.0
+  |     |-- paul.tcl       (sources all sub-files)
+  |     |-- basegui.tcl    (paul::basegui)
+  |     |-- cbmixins.tcl   (combobox mixins)
+  |     |-- dlabel.tcl     (paul::Dlabel)
+  |     |-- history.tcl    (paul::history)
+  |     |-- htext.tcl      (paul::Htext)
+  |     |-- imedit.tcl     (paul::ImEdit)
+  |     |-- labentry.tcl   (paul::LabEntry)
+  |     |-- notebook.tcl   (paul::notebook)
+  |     |-- rotext.tcl     (paul::Rotext)
+  |     |-- splittext.tcl  (paul::Splittext)
+  |     |-- statusbar.tcl  (paul::Statusbar)
+  |     |-- tvmixins.tcl   (treeview mixins)
+  |     |-- txmixins.tcl   (text mixins)
+  |     |-- png.tcl        (PNG writer)
+  |     |-- images.tcl     (embedded icons)
+  |     |-- templates/     (template files for txtemplate)
+  |     |-- pkgIndex.tcl
+  |
+  |-- inifile/             # Vendored: inifile 0.3.3
+  |-- lisi/                # Application: lisi 0.0.3
+  |-- tmedit/              # Application: tmedit 0.0.1
+  |-- samples/             # Demo/example widgets
+  |-- tests/               # tcltest test suite
+  |-- docs/                # Generated documentation</code></pre>
+
+<hr />
+
+<h2>Architecture Patterns</h2>
+
+<ol>
+<li><p><strong>Inheritance</strong> — Single Tk widget wrapped via <code>install</code> (e.g., <code>tkoo::Button</code>, <code>paul::Dlabel</code>, <code>paul::Rotext</code>). All class-level mixins applied via <code>oo::define</code>.</p>
+
+</li>
+<li><p><strong>Composition</strong> — Multiple Tk widgets packed inside a <code>ttk::frame</code> (e.g., <code>paul::LabEntry</code>, <code>paul::Splittext</code>). Sub-widgets exposed via accessor methods.</p>
+
+</li>
+<li><p><strong>Object-level Mixins</strong> — Functionality added to individual widget instances via <code>oo::objdefine</code> (e.g., <code>txhighlight</code> applied to a specific text widget). The <code>mixin</code> method on <code>BaseWidget</code> automates this pattern.</p>
+
+</li>
+<li><p><strong>Peer Propagation</strong> — <code>tkoo::Text</code> tracks peer widgets and auto-propagates <code>mixin</code> and <code>mixinInit</code> calls so mixins (highlights, abbreviations, etc.) work identically across all views.</p>
+
+</li>
+<li><p><strong>Application Base</strong> — <code>paul::basegui</code> provides a standard Tk application skeleton (styled toplevel, menu bar, status bar). Applications compose it rather than inherit from it.</p></li></ol>
+
+
+
+
+
+</body>
+</html>
+
