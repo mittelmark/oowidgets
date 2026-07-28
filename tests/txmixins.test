@@ -160,4 +160,23 @@ tcltest::test txtemplate-1.1 {init and get menus} {
     list $hasmenu $menuexists
 } {1 1}
 
+tcltest::test txunicode-1.1 {unicode smiley insertion} {
+    lappend auto_path .
+    package require tkoo
+    package require paul
+    set txt [tkoo::text .txtuni -background salmon]
+    oo::objdefine $txt mixin ::paul::txunicode
+    $txt unicode
+    set w .txtuni
+    ::paul::unicode::enable_unicode_entry $w
+    catch {::paul::unicode::handle_uc_key $w 2}
+    catch {::paul::unicode::handle_uc_key $w 6}
+    catch {::paul::unicode::handle_uc_key $w 3}
+    catch {::paul::unicode::handle_uc_key $w A}
+    set result [$txt get 1.0 end-1c]
+    destroy .txtuni_
+    rename .txtuni {}
+    set result
+} "\u263A"
+
 tcltest::cleanupTests
