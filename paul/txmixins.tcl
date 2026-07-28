@@ -45,7 +45,7 @@
 #' package require paul
 #' set txt [tkoo::text .txtx -background salmon]
 #' oo::objdefine $txt mixin ::paul::txautorep
-#' $txt autorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
+#' $txt txautorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
 #' $txt insert end "# Autorep Example\n\n"
 #' foreach col [list A B C] {
 #'    $txt insert  end "# Header $col\n\n   Some more text.\n\n"
@@ -83,7 +83,7 @@
 #' package require paul
 #' set txt [tkoo::text .txta -background salmon]
 #' oo::objdefine $txt mixin ::paul::txautorep
-#' $txt autorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
+#' $txt txautorep [list (TM) \u2122 (C) \u00A9 (R) \u00AE (K) \u2654]
 #' $txt insert end "# Autorep Example\n\n"
 #' foreach col [list A B C] {
 #'    $txt insert  end "# Header $col\n\n   Some more text.\n\n"
@@ -101,7 +101,7 @@ catch { rename ::paul::txautorep {} }
 
 ::oo::class create ::paul::txautorep {
     variable automap
-    method autorep {{abbrev ""}} {
+    method txautorep {{abbrev ""}} {
         set w [my widget]
         set automap [list (DG) {Detlef Groth\nUniversity of Potsdam}]
         array set opts $abbrev

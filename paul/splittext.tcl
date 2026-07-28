@@ -110,7 +110,7 @@ oowidgets::widget ::paul::Splittext {
 
         $pwv add $tframe -weight 1
 
-        set textw [tk::text $tframe.text -undo true -wrap none]
+        set textw [tkoo::text $tframe.text -undo true -wrap none]
         $app autoscroll $textw
 
         set peer [$textw peer create $pframe.text]
@@ -216,6 +216,8 @@ oowidgets::widget ::paul::Splittext {
 #'    .txts insert end "\n## Section $col\n\nSome text for section $col.\n\n"
 #' }
 #' .txts configure -borderwidth 5 -relief flat
+#' .txts text mixin -append ::paul::txautorep
+#' .txts text txautorep [list (ar) auto-replication]
 #' pack .txts -side top -fill both
 #' ```
 #'
